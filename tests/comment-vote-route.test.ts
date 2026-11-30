@@ -12,12 +12,12 @@ const { tx, db, count, auth, recompute } = vi.hoisted(() => ({
     $transaction: vi.fn(),
   },
   count: vi.fn(),
-  auth: { user: { id: 'u1', trustScore: 1, createdAt: new Date(0), suspendedUntil: null } as Record<string, unknown> | null },
+  auth: { user: { id: 'u1', trustScore: 1, createdAt: new Date(0), suspendedUntil: null } as Record<string, unknown> | null, suspended: false },
   recompute: vi.fn(),
 }));
 
 vi.mock('@/lib/db', () => ({ prisma: db }));
-vi.mock('@/lib/auth', () => ({ currentUser: async () => auth.user, isSuspended: () => false }));
+vi.mock('@/lib/auth', () => ({ currentUser: async () => auth.user, isSuspended: () => auth.suspended }));
 vi.mock('@/lib/api', async (orig) => ({ ...(await orig<typeof import('@/lib/api')>()), countSince: (...a: unknown[]) => count(...a) }));
 vi.mock('@/lib/scoring-service', () => ({ recomputeItemScore: (...a: unknown[]) => recompute(...a) }));
 
@@ -30,6 +30,7 @@ const voter = (userId: string, createdAt = new Date()) => ({ type: 'UP', weight:
 beforeEach(() => {
   vi.clearAllMocks();
   auth.user = { id: 'u1', trustScore: 1, createdAt: new Date(0), suspendedUntil: null };
+  auth.suspended = false;
   count.mockResolvedValue(0);
   db.$transaction.mockImplementation((fn: (t: typeof tx) => unknown) => fn(tx));
   db.talkComment.findUnique.mockResolvedValue({
@@ -68,9 +69,27 @@ describe('POST /api/talk/[commentId]/vote', () => {
     expect((await call('SIDEWAYS')).status).toBe(400);
   });
 
-  it('시간당 120표를 넘으면 429', async () => {
-    count.mockResolvedValue(120);
+  it('투표 세 종류의 합이 119면 통과하고 120이면 429', async () => {
+    count.mockResolvedValueOnce(100).mockResolvedValueOnce(10).mockResolvedValueOnce(9);
+    expect((await call()).status).toBe(200);
+    count.mockResolvedValueOnce(100).mockResolvedValueOnce(10).mockResolvedValueOnce(10);
     expect((await call()).status).toBe(429);
+  });
+
+  it('제재 중이면 403 이고 쓰기가 없다', async () => {
+    auth.suspended = true;
+    expect((await call()).status).toBe(403);
+    expect(db.$transaction).not.toHaveBeenCalled();
+  });
+
+  it('답글은 표가 모여도 개념글이 되지 않는다', async () => {
+    db.talkComment.findUnique.mockResolvedValueOnce({
+      id: 'c1', itemId: 'i1', parentId: 'c0', authorId: 'u2', createdAt: new Date(), isRemoved: false, conceptAt: null,
+      item: { isRemoved: false, theme: { status: 'ACTIVE' } },
+    });
+    tx.commentVote.findMany.mockResolvedValue(['a', 'b', 'c', 'd', 'e'].map((u) => ({ ...voter(u), weight: 2 })));
+    expect((await (await call()).json()).becameConcept).toBe(false);
+    expect(tx.talkComment.updateMany).not.toHaveBeenCalled();
   });
 
   it('본인 댓글 403, 비ACTIVE 403, 삭제 댓글 404', async () => {
