@@ -39,7 +39,7 @@ export function ProposeThemeForm() {
   return (
     <form onSubmit={submit} className="card flex flex-col gap-4">
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">테마 이름</span>
+        <span className="text-sm font-medium">상황 갤러리 이름</span>
         <input
           className="field"
           value={name}
@@ -57,7 +57,7 @@ export function ProposeThemeForm() {
           className="field min-h-24"
           value={description}
           onChange={(event) => setDescription(event.target.value)}
-          placeholder="어떤 사람에게, 어떤 상황에 필요한 테마인지 적어 주세요."
+          placeholder="어떤 사람에게, 어떤 상황에 필요한 상황 갤러리인지 적어 주세요."
           maxLength={500}
         />
       </label>

@@ -59,10 +59,10 @@ export async function POST(request: Request) {
 
     const body = createBody.parse(await request.json());
     const slug = slugify(body.name);
-    if (!slug) return fail(400, '테마 이름에 사용할 수 있는 문자가 없습니다.');
+    if (!slug) return fail(400, '상황 갤러리 이름에 사용할 수 있는 문자가 없습니다.');
 
     const existing = await prisma.theme.findUnique({ where: { slug }, select: { slug: true } });
-    if (existing) return fail(409, '같은 이름의 테마가 이미 있습니다.', { slug: existing.slug });
+    if (existing) return fail(409, '같은 이름의 분류·상황 갤러리가 이미 있습니다.', { slug: existing.slug });
 
     // 제안자는 자동으로 첫 팔로워가 된다.
     const theme = await prisma.theme.create({

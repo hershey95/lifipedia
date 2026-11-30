@@ -42,6 +42,6 @@ export function validateTierAgainstPeers(
   return {
     ok: false,
     suggestion,
-    message: `이 테마의 가격 분포상 ${priceKrw.toLocaleString('ko-KR')}원은 '${TIER_LABELS[suggestion]}'에 가깝습니다. 그래도 '${TIER_LABELS[tier]}'로 등록하려면 확인이 필요합니다.`,
+    message: `이 분류 갤러리의 가격 분포상 ${priceKrw.toLocaleString('ko-KR')}원은 '${TIER_LABELS[suggestion]}'에 가깝습니다. 그래도 '${TIER_LABELS[tier]}'로 등록하려면 확인이 필요합니다.`,
   };
 }

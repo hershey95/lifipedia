@@ -17,7 +17,7 @@ export async function POST(_request: Request, ctx: { params: Promise<{ slug: str
     if (isSuspended(user)) return fail(403, '제재 중인 계정입니다.');
 
     const theme = await prisma.theme.findUnique({ where: { slug }, select: { id: true, status: true } });
-    if (!theme) return fail(404, '테마를 찾을 수 없습니다.');
+    if (!theme) return fail(404, '분류·상황 갤러리를 찾을 수 없습니다.');
 
     const existing = await prisma.themeFollow.findUnique({
       where: { themeId_userId: { themeId: theme.id, userId: user.id } },

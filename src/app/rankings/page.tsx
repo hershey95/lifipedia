@@ -6,7 +6,7 @@ import { TierBadge } from '@/components/TierBadge';
 
 export const metadata: Metadata = {
   title: '순위 아카이브',
-  description: '매달·매년 박제된 테마별 저가·중가·고가 Top 1 기록. "2024년 여행 인생템 1위는 무엇이었나."',
+  description: '매달·매년 박제된 분류 갤러리별 저가·중가·고가 Top 1 기록. "2024년 여행 인생템 1위는 무엇이었나."',
 };
 
 export const revalidate = 3600;

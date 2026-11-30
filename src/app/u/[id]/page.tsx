@@ -54,7 +54,7 @@ export default async function ProfilePage({ params }: { params: Promise<{ id: st
     { label: '작성한 문서', value: user._count.createdItems },
     { label: '편집', value: user._count.edits },
     { label: '투표', value: user._count.votes },
-    { label: '제안한 테마', value: user._count.proposedThemes },
+    { label: '제안한 상황 갤러리', value: user._count.proposedThemes },
   ];
 
   return (

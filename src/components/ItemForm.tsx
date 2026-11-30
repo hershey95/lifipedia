@@ -253,7 +253,7 @@ export function ItemForm(props: Props) {
         onChange={(val) => set('description', val)}
         required
         maxLength={20000}
-        placeholder="어떤 제품인지, 어떤 점이 좋은지 자유롭게 적어 주세요. [[연관테마]]로 다른 갤러리와 연결할 수 있습니다."
+        placeholder="어떤 제품인지, 어떤 점이 좋은지 자유롭게 적어 주세요. [[문서 이름]]으로 다른 문서에 연결할 수 있습니다."
       />
 
       <MarkdownEditor

@@ -31,7 +31,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
       select: { id: true, isRemoved: true, theme: { select: { id: true, status: true } } },
     });
     if (!item || item.isRemoved) return fail(404, '항목을 찾을 수 없습니다.');
-    if (!canContribute(item.theme.status)) return fail(403, '정식 테마에서만 투표할 수 있습니다.');
+    if (!canContribute(item.theme.status)) return fail(403, '정식 분류 갤러리에서만 투표할 수 있습니다.');
 
     const recentVotes = await countSince(prisma.vote, { userId: user.id }, 3_600);
     const rate = checkRate(recentVotes, ABUSE_LIMITS.VOTES_PER_HOUR, 3_600);

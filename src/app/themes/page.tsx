@@ -4,17 +4,17 @@ import { prisma } from '@/lib/db';
 import { promotionProgress } from '@/lib/theme-lifecycle';
 
 export const metadata: Metadata = {
-  title: '테마 전체',
-  description: '생애주기·상황·취향 등 어떤 기준으로도 만들어지는 Lifipedia 테마 목록.',
+  title: '분류·상황 갤러리 전체',
+  description: '생애주기·상황·취향 등 어떤 기준으로도 만들어지는 Lifipedia 분류·상황 갤러리 목록.',
 };
 
 // DB 조회 페이지라 빌드 타임에 DB 없이도 빌드가 되도록 요청마다 렌더링한다.
 export const dynamic = 'force-dynamic';
 
 const SECTIONS = [
-  { status: 'ACTIVE' as const, title: '정식 테마', hint: '위키 작성·투표·순위 산정이 모두 열려 있습니다.' },
-  { status: 'PROPOSED' as const, title: '제안된 테마', hint: '팔로워가 임계치를 넘으면 자동으로 정식 승격됩니다.' },
-  { status: 'DORMANT' as const, title: '휴면 테마', hint: '오랫동안 활동이 없어 읽기 전용입니다.' },
+  { status: 'ACTIVE' as const, title: '정식 분류·상황 갤러리', hint: '위키 작성·투표·순위 산정이 모두 열려 있습니다.' },
+  { status: 'PROPOSED' as const, title: '제안된 상황 갤러리', hint: '팔로워가 임계치를 넘으면 자동으로 정식 승격됩니다.' },
+  { status: 'DORMANT' as const, title: '휴면 분류·상황 갤러리', hint: '오랫동안 활동이 없어 읽기 전용입니다.' },
 ];
 
 export default async function ThemesPage({ searchParams }: { searchParams: Promise<{ category?: string | string[] }> }) {
@@ -39,10 +39,10 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold">테마</h1>
-          <p className="mt-1 text-sm text-ink/60">테마는 수요가 모이면 유기적으로 생겨나고 승격됩니다.</p>
+          <h1 className="text-2xl font-extrabold">분류·상황 갤러리</h1>
+          <p className="mt-1 text-sm text-ink/60">상황 갤러리는 수요가 모이면 유기적으로 생겨나고 승격됩니다.</p>
         </div>
-        <Link href="/themes/new" className="btn-primary no-underline">테마 제안</Link>
+        <Link href="/themes/new" className="btn-primary no-underline">상황 갤러리 제안</Link>
       </header>
 
       <nav aria-label="분류" className="flex flex-wrap gap-2 text-sm">
@@ -60,7 +60,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
         )}
       </nav>
 
-      {category && themes.length === 0 ? <p className="card text-sm text-ink/60">이 분류에 테마가 없습니다.</p> : null}
+      {category && themes.length === 0 ? <p className="card text-sm text-ink/60">이 분류에 해당하는 분류·상황 갤러리가 없습니다.</p> : null}
 
       {SECTIONS.map((section) => {
         const list = themes.filter((theme) => theme.status === section.status);

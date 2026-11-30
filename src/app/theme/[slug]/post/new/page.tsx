@@ -24,8 +24,8 @@ export default async function NewPostPage({ params }: { params: Promise<{ slug: 
     return (
       <div className="card">
         <p className="text-sm">
-          아직 정식 승격되지 않은 갤러리입니다. 팔로워가 임계치를 넘으면 글쓰기가 열립니다.{' '}
-          <Link href={`/theme/${theme.slug}`}>갤러리로 돌아가기</Link>
+          아직 정식 승격되지 않은 분류·상황 갤러리입니다. 팔로워가 임계치를 넘으면 글쓰기가 열립니다.{' '}
+          <Link href={`/theme/${theme.slug}`}>분류·상황 갤러리로 돌아가기</Link>
         </p>
       </div>
     );

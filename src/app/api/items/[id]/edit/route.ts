@@ -47,7 +47,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
       include: { theme: { select: { id: true, status: true } } },
     });
     if (!item || item.isRemoved) return fail(404, '항목을 찾을 수 없습니다.');
-    if (!canContribute(item.theme.status)) return fail(403, '정식 테마에서만 편집할 수 있습니다.');
+    if (!canContribute(item.theme.status)) return fail(403, '정식 분류 갤러리에서만 편집할 수 있습니다.');
 
     const p = await loadProtection(item);
     const mine = userLevel(user);

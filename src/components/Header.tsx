@@ -59,7 +59,7 @@ export function Header({ unreadCount = 0 }: { unreadCount?: number }) {
           >
             알림
             {unreadCount > 0 ? (
-              <span className="ml-1 rounded-full bg-accent px-1.5 text-[10px] font-bold text-white">
+              <span className="ml-1 rounded-full bg-accent px-1.5 text-xs font-bold text-white">
                 {unreadCount > 99 ? '99+' : unreadCount}
               </span>
             ) : null}

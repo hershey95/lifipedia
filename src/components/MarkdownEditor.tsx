@@ -26,16 +26,15 @@ const WIKI_TEMPLATE = `## 📌 개요
 | 전원 | 220V 무선 |
 | 무게 | 1.2kg |
 
-## 🔗 연관 테마
-- [[30대 이직·육아·독립 갤러리]]
-- [[데스크테리어 갤러리]]
+## 🔗 연관 문서
+- [[문서 이름]]
 `;
 
 export function MarkdownEditor({
   label,
   value,
   onChange,
-  placeholder = '마크다운 서식을 지원합니다. [[연관테마명]]을 써서 교차 링크를 생성해보세요.',
+  placeholder = '마크다운 서식을 지원합니다. [[문서 이름]]을 써서 다른 문서로 연결해 보세요.',
   required = false,
   rows = 8,
   maxLength = 20000,

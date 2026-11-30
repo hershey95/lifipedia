@@ -46,7 +46,7 @@ export function FollowButton({ themeSlug, initialFollowing, initialCount, thresh
       </button>
       {status === 'PROPOSED' ? (
         <p className="text-xs text-ink/60">
-          {promoted ? '정식 테마로 승격되었습니다!' : `정식 승격까지 ${remaining}명 남았습니다.`}
+          {promoted ? '정식으로 승격되었습니다!' : `정식 승격까지 ${remaining}명 남았습니다.`}
         </p>
       ) : null}
     </div>

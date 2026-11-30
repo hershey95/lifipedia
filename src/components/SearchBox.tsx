@@ -18,7 +18,7 @@ export function SearchBox() {
     >
       <input
         type="search"
-        aria-label="테마·제품 검색"
+        aria-label="분류·상황 갤러리·문서 검색"
         placeholder="검색"
         value={value}
         onChange={(event) => setValue(event.target.value)}

@@ -94,7 +94,7 @@ export default function HowRankingWorksPage() {
       <Section title="4. 어뷰징 방지">
         <ul className="flex list-disc flex-col gap-2 pl-5 text-ink/75">
           <li>한 유저는 한 항목에 한 표만 가집니다. 같은 버튼을 다시 누르면 투표가 취소됩니다.</li>
-          <li>시간당 투표 {ABUSE_LIMITS.VOTES_PER_HOUR}회, 편집 {ABUSE_LIMITS.EDITS_PER_HOUR}회, 하루 테마 제안 {ABUSE_LIMITS.THEME_PROPOSALS_PER_DAY}회로 제한합니다.</li>
+          <li>시간당 투표 {ABUSE_LIMITS.VOTES_PER_HOUR}회, 편집 {ABUSE_LIMITS.EDITS_PER_HOUR}회, 하루 상황 갤러리 제안{ABUSE_LIMITS.THEME_PROPOSALS_PER_DAY}회로 제한합니다.</li>
           <li>
             가입 {RANKING_CONSTANTS.NEW_ACCOUNT_DAYS}일 미만 계정의 표는 {RANKING_CONSTANTS.NEW_ACCOUNT_MULTIPLIER}배로 축소됩니다.
             계정을 대량 생성해도 순위를 흔들 수 없습니다.
@@ -107,10 +107,10 @@ export default function HowRankingWorksPage() {
         </ul>
       </Section>
 
-      <Section title="5. 테마는 어떻게 정식이 되나요">
+      <Section title="5. 상황 갤러리는 어떻게 정식이 되나요">
         <p className="text-ink/75">
-          누구나 테마를 제안할 수 있습니다. 팔로워가 <strong>{promotionThreshold()}명</strong>에 도달하는 순간
-          운영자 승인 없이 자동으로 정식 테마가 되고, 위키 작성·투표·순위 산정이 열립니다.
+          누구나 상황 갤러리를 제안할 수 있습니다. 팔로워가 <strong>{promotionThreshold()}명</strong>에 도달하는 순간
+          운영자 승인 없이 자동으로 정식 상황 갤러리가 되고, 위키 작성·투표·순위 산정이 열립니다.
           {THEME_LIFECYCLE.dormantAfterDays}일 동안 활동이 없으면 휴면 처리되어 읽기 전용이 됩니다.
         </p>
       </Section>

@@ -63,10 +63,10 @@ export default async function SearchPage({
       ) : null}
 
       <section>
-        <h2 className="mb-2 text-lg font-bold">테마 {themes.length}</h2>
+        <h2 className="mb-2 text-lg font-bold">분류·상황 갤러리 {themes.length}</h2>
         {themes.length === 0 ? (
           <p className="card text-sm text-ink/60">
-            일치하는 테마가 없습니다. <Link href="/themes/new">이 주제로 테마를 제안해 보세요.</Link>
+            일치하는 분류·상황 갤러리가 없습니다. <Link href="/themes/new">이 주제로 상황 갤러리를 제안해 보세요.</Link>
           </p>
         ) : (
           <ul className="flex flex-wrap gap-2">

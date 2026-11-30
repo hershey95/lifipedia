@@ -90,11 +90,11 @@ export default async function RecentPage({
             '조건에 맞는 새 문서가 없습니다.'
           ) : !following ? (
             <>
-              아직 변경 내역이 없습니다. <Link href="/">테마 둘러보기</Link>
+              아직 변경 내역이 없습니다. <Link href="/">분류·상황 갤러리 둘러보기</Link>
             </>
           ) : followCount === 0 ? (
             <>
-              팔로우한 갤러리가 없습니다. <Link href="/themes">갤러리 둘러보기</Link>
+              팔로우한 분류·상황 갤러리가 없습니다. <Link href="/themes">분류·상황 갤러리 둘러보기</Link>
             </>
           ) : (
             '팔로우한 갤러리에 다른 사람의 변경이 아직 없습니다.'

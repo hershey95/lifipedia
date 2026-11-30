@@ -145,7 +145,7 @@ export default async function MePage() {
         </h2>
         {activity.length === 0 ? (
           <p className="card text-sm text-slate-400">
-            아직 기여가 없습니다. 문서를 쓰거나 고치면 기여 1건이 됩니다. <Link href="/themes">갤러리 둘러보기</Link>
+            아직 기여가 없습니다. 문서를 쓰거나 고치면 기여 1건이 됩니다. <Link href="/themes">분류·상황 갤러리 둘러보기</Link>
           </p>
         ) : (
           <ul className="flex flex-col gap-2">
@@ -185,14 +185,14 @@ export default async function MePage() {
 
       <section aria-labelledby="follow-h">
         <h2 id="follow-h" className="mb-2 text-lg font-bold">
-          팔로우한 테마
+          팔로우한 분류·상황 갤러리
         </h2>
         <p className="mb-2 text-sm">
-          <Link href="/recent?scope=following">팔로우한 갤러리의 최근 변경 →</Link>
+          <Link href="/recent?scope=following">팔로우한 분류·상황 갤러리의 최근 변경 →</Link>
         </p>
         {follows.length === 0 ? (
           <p className="card text-sm text-slate-400">
-            팔로우한 테마가 없습니다. <Link href="/themes">갤러리 둘러보기</Link>
+            팔로우한 분류·상황 갤러리가 없습니다. <Link href="/themes">분류·상황 갤러리 둘러보기</Link>
           </p>
         ) : (
           <ul className="flex flex-wrap gap-2">

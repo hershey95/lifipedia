@@ -48,9 +48,9 @@ export async function POST(request: Request) {
       where: { slug: body.themeSlug },
       select: { id: true, status: true },
     });
-    if (!theme) return fail(404, '테마를 찾을 수 없습니다.');
+    if (!theme) return fail(404, '분류 갤러리를 찾을 수 없습니다.');
     if (!canContribute(theme.status)) {
-      return fail(403, '정식 승격된 테마에서만 위키를 작성할 수 있습니다.', { status: theme.status });
+      return fail(403, '정식 승격된 분류 갤러리에서만 위키를 작성할 수 있습니다.', { status: theme.status });
     }
 
     const siblings = await prisma.item.findMany({
