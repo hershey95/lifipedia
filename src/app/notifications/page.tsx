@@ -28,7 +28,8 @@ export default async function NotificationsPage() {
       })
     : [];
   const byId = new Map(items.map((i) => [i.id, i]));
-  const unread = rows.filter((r) => !r.readAt).length;
+  // 목록(최근 50개) 밖의 안 읽은 알림도 "모두 읽음" 대상이다. 헤더 배지(layout.tsx)와 같은 조건.
+  const unread = await prisma.notification.count({ where: { userId: me.id, readAt: null } });
 
   return (
     <div className="flex flex-col gap-4">
