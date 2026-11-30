@@ -1,4 +1,17 @@
-/** 리비전 쿼리(`?rev=`, `?from=&to=`) 검증 — 순수 함수. */
+/** 리비전 쿼리(`?rev=`, `?from=&to=`)와 옛 스냅샷 링크 검증 — 순수 함수. */
+import { httpUrl } from '@/lib/api';
+import { isBlockedUrl } from '@/lib/edit-filter';
+
+/** 옛 스냅샷에서 렌더·저장해도 되는 URL: http(s) 이고 차단 도메인이 아니다. */
+export const isAllowedUrl = (u: unknown): u is string => typeof u === 'string' && httpUrl.safeParse(u).success && !isBlockedUrl(u);
+
+/** 스냅샷의 purchaseLinks(JSON, 모양 보장 없음) 중 지금 규칙을 통과하는 것만. */
+export function safeSnapshotLinks(raw: unknown): { label: string; url: string }[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter(
+    (l): l is { label: string; url: string } => typeof l?.label === 'string' && l.label !== '' && isAllowedUrl(l.url),
+  );
+}
 
 /** 1..max 의 십진 정수 문자열만 받는다. 아니면 null. */
 export function parseRev(v: string | string[] | undefined, max: number): number | null {

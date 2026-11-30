@@ -1,5 +1,26 @@
 import { describe, expect, it } from 'vitest';
-import { parseRev, parseRevRange, revertedRevisions } from '@/lib/revision';
+import { parseRev, parseRevRange, revertedRevisions, safeSnapshotLinks } from '@/lib/revision';
+
+describe('safeSnapshotLinks', () => {
+  const ok = { label: '판매처', url: 'https://example.com/a' };
+  it('http(s) 이고 차단 도메인이 아닌 링크만 남긴다', () => {
+    expect(
+      safeSnapshotLinks([
+        ok,
+        { label: 'x', url: 'javascript:alert(1)' },
+        { label: '단축', url: 'https://bit.ly/abc' },
+        { label: '', url: 'https://example.com' },
+        { label: 3, url: 'https://example.com' },
+        { label: 'url 없음' },
+        null,
+        'https://example.com',
+      ]),
+    ).toEqual([ok]);
+  });
+  it('배열이 아니면 빈 배열', () => {
+    for (const raw of [null, undefined, 'x', { label: 'a', url: 'https://a.com' }]) expect(safeSnapshotLinks(raw)).toEqual([]);
+  });
+});
 
 describe('revertedRevisions', () => {
   const revert = (revision: number, to: number) => ({ revision, revertOfRevision: to });

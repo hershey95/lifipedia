@@ -16,9 +16,8 @@ import { ViewBeacon } from '@/components/ViewBeacon';
 import { WikiMarkdown } from '@/components/WikiMarkdown';
 import { extractToc } from '@/lib/markdown';
 import { stubReasons } from '@/lib/upkeep';
-import { parseRev } from '@/lib/revision';
-import { httpUrl, safeDecode } from '@/lib/api';
-import { isBlockedUrl } from '@/lib/edit-filter';
+import { isAllowedUrl, parseRev, safeSnapshotLinks } from '@/lib/revision';
+import { safeDecode } from '@/lib/api';
 import { buildWikiResolver, findBacklinks } from '@/lib/wikilinks';
 import { loadDocInfo } from '@/lib/doc-info';
 import { pastItemView, toSnapshot, type ItemSnapshot } from '@/lib/wiki';
@@ -82,11 +81,8 @@ export default async function ItemPage({ params, searchParams }: Params) {
     if (!past) notFound();
     const snap = toSnapshot(past.snapshot as unknown as ItemSnapshot);
     // 옛 스냅샷은 느슨한 검증 시절의 URL(javascript: 등)을 담을 수 있다 → 현재 규칙으로 다시 거른다.
-    const allowed = (u: unknown): u is string => typeof u === 'string' && httpUrl.safeParse(u).success && !isBlockedUrl(u);
-    const safeImage = allowed(snap.imageUrl) ? snap.imageUrl : null;
-    const safeLinks = (Array.isArray(snap.purchaseLinks) ? (snap.purchaseLinks as { label: string; url: string }[]) : []).filter(
-      (l) => allowed(l?.url),
-    );
+    const safeImage = isAllowedUrl(snap.imageUrl) ? snap.imageUrl : null;
+    const safeLinks = safeSnapshotLinks(snap.purchaseLinks);
     // 스냅샷에 없는 필드는 지어내지 않는다: 본문은 빈 값, name·tier 는 현재 값.
     item = { ...current, ...pastItemView(snap, current), imageUrl: safeImage, purchaseLinks: safeLinks } as typeof current;
     pastRevision = revNo;
@@ -278,8 +274,8 @@ export default async function ItemPage({ params, searchParams }: Params) {
               <div>
                 <h3 className="mb-1 text-xs font-bold">구매 링크</h3>
                 <ul className="flex flex-wrap gap-2">
-                  {links.map((link) => (
-                    <li key={link.url}>
+                  {links.map((link, i) => (
+                    <li key={`${i}-${link.url}`}>
                       <a
                         href={link.url}
                         target="_blank"
