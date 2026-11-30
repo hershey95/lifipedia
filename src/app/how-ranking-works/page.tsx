@@ -110,7 +110,7 @@ export default function HowRankingWorksPage() {
       <Section title="5. 상황 갤러리는 어떻게 정식이 되나요">
         <p className="text-ink/75">
           누구나 상황 갤러리를 제안할 수 있습니다. 팔로워가 <strong>{promotionThreshold()}명</strong>에 도달하는 순간
-          운영자 승인 없이 자동으로 정식 상황 갤러리가 되고, 위키 작성·투표·순위 산정이 열립니다.
+          운영자 승인 없이 자동으로 정식 상황 갤러리가 되고, 게시판 글쓰기가 열립니다.
           {THEME_LIFECYCLE.dormantAfterDays}일 동안 활동이 없으면 휴면 처리되어 읽기 전용이 됩니다.
         </p>
       </Section>

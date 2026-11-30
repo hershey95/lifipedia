@@ -269,7 +269,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
         <div className="card bg-accent/5">
           <p className="text-sm">
             이 {galleryName}는 아직 <strong>제안 단계</strong>입니다. 팔로워 {progress.threshold}명을 모으면 자동으로
-            정식 승격되어 위키 작성과 순위 산정이 열립니다. 현재 {progress.followerCount}명 —{' '}
+            정식 승격되어 {theme.kind === 'CATEGORY' ? '위키 작성과 순위 산정이' : '게시판 글쓰기가'} 열립니다. 현재 {progress.followerCount}명 —{' '}
             <strong>{progress.remaining}명</strong> 남았습니다.
           </p>
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-black/10">

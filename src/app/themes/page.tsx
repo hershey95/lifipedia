@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export const dynamic = 'force-dynamic';
 
 const SECTIONS = [
-  { status: 'ACTIVE' as const, title: '정식 분류·상황 갤러리', hint: '위키 작성·투표·순위 산정이 모두 열려 있습니다.' },
+  { status: 'ACTIVE' as const, title: '정식 분류·상황 갤러리', hint: '분류 갤러리는 위키 작성·투표·순위 산정이, 상황 갤러리는 게시판 글쓰기가 열려 있습니다.' },
   { status: 'PROPOSED' as const, title: '제안된 상황 갤러리', hint: '팔로워가 임계치를 넘으면 자동으로 정식 승격됩니다.' },
   { status: 'DORMANT' as const, title: '휴면 분류·상황 갤러리', hint: '오랫동안 활동이 없어 읽기 전용입니다.' },
 ];
