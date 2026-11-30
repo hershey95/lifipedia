@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
+import { safeDecode } from '@/lib/api';
 import { currentUser } from '@/lib/auth';
 import { POST_KIND_LABEL, isAnswer, itemTallyForPost } from '@/lib/board';
 import { buildCommentTree, COMMENT_RULES, parseCommentSort, type CommentNode } from '@/lib/comments';
@@ -42,7 +43,7 @@ export default async function PostPage({ params, searchParams }: Params) {
     },
   });
   // 글의 갤러리가 URL 과 다르면 없는 글로 본다
-  if (!post || post.isRemoved || post.theme.slug !== decodeURIComponent(slug)) notFound();
+  if (!post || post.isRemoved || post.theme.slug !== safeDecode(slug)) notFound();
 
   const rows = await prisma.postComment.findMany({
     where: { postId },

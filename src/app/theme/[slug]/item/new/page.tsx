@@ -2,14 +2,17 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
+import { safeDecode } from '@/lib/api';
 import { ItemForm } from '@/components/ItemForm';
 
 export const metadata: Metadata = { title: '제품 위키 작성', robots: { index: false } };
 
 export default async function NewItemPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
+  const decoded = safeDecode(slug);
+  if (decoded === null) notFound();
   const theme = await prisma.theme.findUnique({
-    where: { slug: decodeURIComponent(slug) },
+    where: { slug: decoded },
     select: { slug: true, name: true, status: true },
   });
   if (!theme) notFound();
@@ -18,8 +21,8 @@ export default async function NewItemPage({ params }: { params: Promise<{ slug: 
     return (
       <div className="card">
         <p className="text-sm">
-          아직 정식 승격되지 않은 테마입니다. 팔로워가 임계치를 넘으면 위키 작성이 열립니다.{' '}
-          <Link href={`/theme/${theme.slug}`}>테마로 돌아가기</Link>
+          아직 정식 승격되지 않은 분류 갤러리입니다. 팔로워가 임계치를 넘으면 위키 작성이 열립니다.{' '}
+          <Link href={`/theme/${theme.slug}`}>분류 갤러리로 돌아가기</Link>
         </p>
       </div>
     );

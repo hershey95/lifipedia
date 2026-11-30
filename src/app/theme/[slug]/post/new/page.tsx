@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound, redirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
+import { safeDecode } from '@/lib/api';
 import { currentUser } from '@/lib/auth';
 import { canContribute } from '@/lib/theme-lifecycle';
 import { PostForm } from '@/components/PostForm';
@@ -11,7 +12,8 @@ export const dynamic = 'force-dynamic';
 
 export default async function NewPostPage({ params }: { params: Promise<{ slug: string }> }) {
   const { slug } = await params;
-  const decoded = decodeURIComponent(slug);
+  const decoded = safeDecode(slug);
+  if (decoded === null) notFound();
   const theme = await prisma.theme.findUnique({ where: { slug: decoded }, select: { slug: true, name: true, status: true } });
   if (!theme) notFound();
 

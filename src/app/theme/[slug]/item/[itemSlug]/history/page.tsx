@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
+import { safeDecode } from '@/lib/api';
 import { currentUser, isSuspended } from '@/lib/auth';
 import { buildDiff, toSnapshot, type ItemSnapshot } from '@/lib/wiki';
 import { parseRevRange } from '@/lib/revision';
@@ -22,8 +23,12 @@ export default async function HistoryPage({ params, searchParams }: Params) {
   const { slug, itemSlug } = await params;
   const sp = await searchParams;
 
+  const docSlug = safeDecode(itemSlug);
+  const themeSlug = safeDecode(slug);
+  if (docSlug === null || themeSlug === null) notFound();
+
   const item = await prisma.item.findFirst({
-    where: { slug: decodeURIComponent(itemSlug), isRemoved: false, theme: { slug: decodeURIComponent(slug) } },
+    where: { slug: docSlug, isRemoved: false, theme: { slug: themeSlug } },
     select: {
       id: true, name: true, slug: true, revision: true, themeId: true, tier: true,
       theme: { select: { slug: true, name: true } },

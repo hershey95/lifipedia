@@ -1,5 +1,14 @@
 import { describe, expect, it } from 'vitest';
-import { httpUrl } from '@/lib/api';
+import { httpUrl, safeDecode } from '@/lib/api';
+
+describe('safeDecode', () => {
+  it('정상 인코딩과 평문은 풀고, 잘못된 % 는 null', () => {
+    expect(safeDecode('%EC%BA%A0%ED%95%91')).toBe('캠핑');
+    expect(safeDecode('camping')).toBe('camping');
+    expect(safeDecode('%E0%A4%A')).toBeNull();
+    expect(safeDecode('%')).toBeNull();
+  });
+});
 
 describe('httpUrl', () => {
   it('http(s) 주소만 통과', () => {

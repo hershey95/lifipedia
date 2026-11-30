@@ -17,7 +17,7 @@ import { WikiMarkdown } from '@/components/WikiMarkdown';
 import { extractToc } from '@/lib/markdown';
 import { stubReasons } from '@/lib/upkeep';
 import { parseRev } from '@/lib/revision';
-import { httpUrl } from '@/lib/api';
+import { httpUrl, safeDecode } from '@/lib/api';
 import { isBlockedUrl } from '@/lib/edit-filter';
 import { buildWikiResolver, findBacklinks } from '@/lib/wikilinks';
 import { loadDocInfo } from '@/lib/doc-info';
@@ -29,10 +29,13 @@ type Params = {
 };
 
 async function loadItem(themeSlug: string, itemSlug: string) {
+  const slug = safeDecode(itemSlug);
+  const theme = safeDecode(themeSlug);
+  if (slug === null || theme === null) return null;
   return prisma.item.findFirst({
     where: {
-      slug: decodeURIComponent(itemSlug),
-      theme: { slug: decodeURIComponent(themeSlug) },
+      slug,
+      theme: { slug: theme },
       isRemoved: false,
     },
     include: {

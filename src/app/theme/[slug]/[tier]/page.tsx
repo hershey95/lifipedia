@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
+import { safeDecode } from '@/lib/api';
 import { rankTier } from '@/lib/scoring-service';
 import { TIER_LABELS, TIER_SLUGS, tierFromSlug } from '@/lib/tier';
 import { RANKING_CONSTANTS } from '@/lib/ranking';
@@ -14,10 +15,11 @@ type Params = { params: Promise<{ slug: string; tier: string }> };
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug, tier } = await params;
   const tierEnum = tierFromSlug(tier);
-  const theme = await prisma.theme.findUnique({
-    where: { slug: decodeURIComponent(slug) },
-    select: { name: true, slug: true },
-  });
+  const decoded = safeDecode(slug);
+  const theme =
+    decoded === null
+      ? null
+      : await prisma.theme.findUnique({ where: { slug: decoded }, select: { name: true, slug: true } });
   if (!theme || !tierEnum) return { title: '찾을 수 없음' };
 
   return {
@@ -30,10 +32,11 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
 export default async function TierRankingPage({ params }: Params) {
   const { slug, tier } = await params;
   const tierEnum = tierFromSlug(tier);
-  if (!tierEnum) notFound();
+  const decoded = safeDecode(slug);
+  if (!tierEnum || decoded === null) notFound();
 
   const theme = await prisma.theme.findUnique({
-    where: { slug: decodeURIComponent(slug) },
+    where: { slug: decoded },
     select: { id: true, slug: true, name: true, status: true },
   });
   if (!theme || theme.status !== 'ACTIVE') notFound();
@@ -50,7 +53,7 @@ export default async function TierRankingPage({ params }: Params) {
   return (
     <div className="flex flex-col gap-6">
       <nav className="text-sm text-ink/50">
-        <Link href="/themes">테마</Link> / <Link href={`/theme/${theme.slug}`}>{theme.name}</Link> /{' '}
+        <Link href="/themes">분류·상황 갤러리</Link> /<Link href={`/theme/${theme.slug}`}>{theme.name}</Link> /{' '}
         {TIER_LABELS[tierEnum]}
       </nav>
 

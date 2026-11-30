@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
+import { safeDecode } from '@/lib/api';
 import { currentUser } from '@/lib/auth';
 import { COMMENT_RULES, buildCommentTree, parseCommentSort, rootOrphans } from '@/lib/comments';
 import { TalkThread } from '@/components/TalkThread';
@@ -20,8 +21,12 @@ export default async function TalkPage({ params, searchParams }: Params) {
   const sort = parseCommentSort((await searchParams).sort);
   const me = await currentUser();
 
+  const docSlug = safeDecode(itemSlug);
+  const themeSlug = safeDecode(slug);
+  if (docSlug === null || themeSlug === null) notFound();
+
   const item = await prisma.item.findFirst({
-    where: { slug: decodeURIComponent(itemSlug), theme: { slug: decodeURIComponent(slug) } },
+    where: { slug: docSlug, theme: { slug: themeSlug } },
     select: {
       id: true, name: true, slug: true,
       theme: { select: { slug: true, name: true } },

@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
+import { safeDecode } from '@/lib/api';
 import { currentUser } from '@/lib/auth';
 import { canEditAt, protectionMessage, reasonText, userLevel } from '@/lib/protection';
 import { loadProtection } from '@/lib/protection-service';
@@ -12,8 +13,12 @@ export const metadata: Metadata = { title: '문서 편집', robots: { index: fal
 export default async function EditItemPage({ params }: { params: Promise<{ slug: string; itemSlug: string }> }) {
   const { slug, itemSlug } = await params;
 
+  const docSlug = safeDecode(itemSlug);
+  const themeSlug = safeDecode(slug);
+  if (docSlug === null || themeSlug === null) notFound();
+
   const item = await prisma.item.findFirst({
-    where: { slug: decodeURIComponent(itemSlug), theme: { slug: decodeURIComponent(slug) }, isRemoved: false },
+    where: { slug: docSlug, theme: { slug: themeSlug }, isRemoved: false },
     include: { theme: { select: { slug: true, name: true, status: true } } },
   });
   if (!item) notFound();
@@ -21,7 +26,7 @@ export default async function EditItemPage({ params }: { params: Promise<{ slug:
   if (item.theme.status !== 'ACTIVE') {
     return (
       <div className="card text-sm">
-        휴면 테마의 문서는 편집할 수 없습니다.{' '}
+        휴면 분류 갤러리의 문서는 편집할 수 없습니다.{' '}
         <Link href={`/theme/${item.theme.slug}/item/${item.slug}`}>문서로 돌아가기</Link>
       </div>
     );

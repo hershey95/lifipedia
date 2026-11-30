@@ -36,6 +36,15 @@ export async function countSince(
   return model.count({ where: { ...where, createdAt: { gte: new Date(Date.now() - seconds * 1000) } } });
 }
 
+/** 경로 조각 디코딩. 잘못된 `%` 는 예외 대신 null — 호출자는 notFound() 로 보낸다. */
+export function safeDecode(s: string): string | null {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return null;
+  }
+}
+
 /** 사용자가 입력하는 외부 링크(구매 링크·이미지)는 http(s) 만 허용한다. javascript:/data:/file: 차단. */
 export const httpUrl = z
   .string()

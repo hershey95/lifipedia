@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import { unstable_cache } from 'next/cache';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
+import { safeDecode } from '@/lib/api';
 import { currentUser } from '@/lib/auth';
 import { rankTier } from '@/lib/scoring-service';
 import { TIERS, TIER_LABELS, TIER_SLUGS } from '@/lib/tier';
@@ -29,8 +30,10 @@ const LIST_MAX = 100;
 const fmt = (d: Date) => d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' });
 
 async function loadTheme(slug: string) {
+  const decoded = safeDecode(slug);
+  if (decoded === null) return null;
   return prisma.theme.findUnique({
-    where: { slug: decodeURIComponent(slug) },
+    where: { slug: decoded },
     select: {
       id: true, slug: true, name: true, description: true, status: true, category: true, kind: true,
       followerCount: true, createdAt: true,
@@ -116,7 +119,7 @@ const loadSituationCards = unstable_cache(
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const theme = await loadTheme(slug);
-  if (!theme) return { title: '테마를 찾을 수 없음' };
+  if (!theme) return { title: '분류·상황 갤러리를 찾을 수 없음' };
 
   return {
     title: theme.name,
@@ -209,6 +212,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
 
   const progress = promotionProgress(theme.followerCount, promotionThreshold());
   const isActive = theme.status === 'ACTIVE';
+  const galleryName = theme.kind === 'CATEGORY' ? '분류 갤러리' : '상황 갤러리';
 
   return (
     <div className="flex flex-col gap-8">
@@ -264,7 +268,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
       {theme.status === 'PROPOSED' ? (
         <div className="card bg-accent/5">
           <p className="text-sm">
-            이 테마는 아직 <strong>제안 단계</strong>입니다. 팔로워 {progress.threshold}명을 모으면 자동으로
+            이 {galleryName}는 아직 <strong>제안 단계</strong>입니다. 팔로워 {progress.threshold}명을 모으면 자동으로
             정식 승격되어 위키 작성과 순위 산정이 열립니다. 현재 {progress.followerCount}명 —{' '}
             <strong>{progress.remaining}명</strong> 남았습니다.
           </p>
@@ -276,7 +280,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
 
       {theme.status === 'DORMANT' ? (
         <p className="card bg-black/[0.03] text-sm text-ink/70">
-          활동이 없어 휴면 처리된 테마입니다. 다시 팔로우가 모이면 활성화됩니다.
+          활동이 없어 휴면 처리된 {galleryName}입니다. 다시 팔로우가 모이면 활성화됩니다.
         </p>
       ) : null}
 
