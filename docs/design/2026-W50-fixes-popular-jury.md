@@ -45,7 +45,7 @@ W49 설계서 10.1 #6 은 운영자가 글을 가리는 라우트를 "운영자 
   - 선택 규칙: 문서에 대한 것(편집·되돌리기·투표·문서 생성·티어)은 **분류 갤러리**(ADR 0002). 제안은 **상황 갤러리**(`api/themes` POST 는 `kind` 를 넣지 않고 스키마 기본값이 `SITUATION`). 둘이 섞이는 목록·오류는 **분류·상황 갤러리**. `[[…]]` 설명은 "문서"(W2 부터 문서로 간다).
 - **"테마" 문구**: 화면과 API 오류 문구의 "테마"를 **분류 갤러리** 또는 **상황 갤러리**로 바꾼다. 어느 쪽인지 알 수 없는 곳(두 종류를 함께 다루는 목록·오류)은 "갤러리"를 단독으로 쓰지 않고 "분류·상황 갤러리"로 쓴다.
   - 범위: `search/page.tsx:66,69`, `theme/[slug]/page.tsx`(119 메타데이터, 267 제안 단계, 279 휴면), `themes/page.tsx:7,42,45`, `themes/new/page.tsx:10`, `not-found.tsx:11~12`, `me/page.tsx:188`, `signin/page.tsx:22`, `how-ranking-works/page.tsx:110~113`, `FollowButton.tsx:49`, `api/items/route.ts:51~53`. 마지막에 `grep -rn "테마" src --include=*.tsx --include=*.ts` 결과를 dev 보고에 붙인다.
-  - **제외**: 안 쓰는 컴포넌트 5개(`FullScreenInteractiveUniverse`·`MindMapCanvas`·`MindMapDrawer`·`ThemeExplorer`·`GalleryFeed`). 삭제를 사용자에게 묻는 중이다(6절 결정 3). 코드 식별자(`Theme`, `/themes` 라우트)와 주석은 바꾸지 않는다.
+  - **제외**: 안 쓰는 컴포넌트 5개(`FullScreenInteractiveUniverse`·`MindMapCanvas`·`MindMapDrawer`·`ThemeExplorer`·`GalleryFeed`). 2026-12-02 사용자 승인으로 삭제했다(6절 결정 3). 코드 식별자(`Theme`, `/themes` 라우트)와 주석은 바꾸지 않는다.
 - **배지**: `Header.tsx:62` 알림 배지의 `text-[10px]` 를 `text-xs` 로 바꾼다. 다른 `text-[9~11px]` 34줄은 범위 밖이다(BACKLOG P2 대비 항목).
 - **테스트(먼저)**: `safeDecode('%E0%A4%A')` 는 `null`, `safeDecode('%EC%BA%A0%ED%95%91')` 은 `'캠핑'`, 평문은 그대로 돌려준다. 페이지 `notFound()` 연결은 라우트 테스트를 새로 만들지 않고 타입과 build 로 확인한다.
 - **커밋**: `safeDecode` 하나, 문구·배지 하나로 나눈다.
@@ -197,7 +197,7 @@ A0 는 한 줄이라 A 와 같은 칸(PROGRESS 의 같은 줄)에 둔다. 칸이
 ## 6. 사용자 결정 필요 (기본값으로 진행한다)
 1. **E1 의 `db:push` 시점**(회고 4절 #8, BACKLOG 권고 3). 기본값: W51 월요일 아침에 사람이 `dev.db` 를 백업하고 `db:push` 한다. 그 전까지 E1 은 임시 DB 로 코드와 테스트만 한다. E1 이 더 밀려도 **따로 임시 조치 수단은 만들지 않는다.** E1 이 바로 그 운영자 판정 경로이고, 두 번 만드는 셈이기 때문이다. 급한 권리침해 글은 그때까지 사람이 DB 에서 직접 `isRemoved` 를 바꾼다(법적 임시조치, plan 6.5). 이것은 블라인드가 아니라 **삭제**이고 `AuditLog` 가 아직 없다. 한 사람은 날짜·대상 id·사유를 `docs/reviews/daily/<날짜>-takedown.md` 에 적고, E1 이 생기면 `AuditLog` 로 옮긴다(EGM M7).
 2. **처리방침·약관**에 필요한 사실 4가지(책임자 연락처, 서버 위치, OAuth 제공자, 백업 주기). 기본값: 대기한다. 공개 운영 전에는 반드시 있어야 한다.
-3. **안 쓰는 컴포넌트 5개(약 2,000줄) 삭제**. 권고: 삭제한다. 승인하면 대화형 세션이 K 전에 지운다.
+3. **안 쓰는 컴포넌트 5개(약 2,000줄) 삭제**. 권고: 삭제한다. 승인하면 대화형 세션이 K 전에 지운다. **해결: 2026-12-02 승인, 삭제 완료.**
 4. **OAuth 토큰 컬럼 비우기**. 권고: 로그인에만 쓴다면 비운다. 설계는 결정 뒤에 한다.
 5. **11-23 EGM 결정 1·3·4·5·6**(`reviews/egm/2026-W49-wiki-features/response.md:35`): 지금 쓰는 임시 기본값을 확정할지.
 6. (점검 보고에서 넘어온 것) 디시인사이드를 쓸지(권고: 쓰지 않는다), `imageUrl` 방침(권고: 권리를 확인한 이미지만).

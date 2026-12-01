@@ -17,6 +17,10 @@ norm = lambda s: re.sub(r"[^0-9a-z가-힣]", "", s.lower().replace("×", "x"))
 def fetch(url):
     if url in cache:
         return cache[url]
+    # robots.txt 가 AI 봇을 막는 사이트는 요청하지 않는다. 인용은 사람이 직접 확인한다.
+    if re.match(r"https?://([\w-]+\.)*dcinside\.com([/:?#]|$)", url):
+        cache[url] = ("SKIP_ROBOTS", "", "")
+        return cache[url]
     # 코스트코 상세 페이지는 JS 로 그리는 SPA 라 정적 HTML 에 상품 텍스트가 없다. 같은 상품의 공개 REST JSON 으로 대신 읽는다.
     m = re.search(r"costco\.co\.kr/.*?/p/(\d+)", url)
     fetch_url = f"https://www.costco.co.kr/rest/v2/korea/products/{m.group(1)}?fields=FULL" if m else url
@@ -54,7 +58,7 @@ for path in sys.argv[1:]:
                 print(f"- 인용 출처번호 오류: {e}")
                 continue
             code, _, text = fetch(it["sources"][n - 1]["url"])
-            res = "FETCH_FAIL" if code in ("FAIL", "000") or not text.strip() else ("FOUND" if norm(e["quote"]) in norm(text) else ("NOT_FOUND(JS의심)" if len(text.strip()) < 1500 else "NOT_FOUND"))
+            res = "SKIP_ROBOTS(사람 확인)" if code == "SKIP_ROBOTS" else "FETCH_FAIL" if code in ("FAIL", "000") or not text.strip() else ("FOUND" if norm(e["quote"]) in norm(text) else ("NOT_FOUND(JS의심)" if len(text.strip()) < 1500 else "NOT_FOUND"))
             # 문장이 달라도 숫자가 페이지에 있으면 표기만 다른 것일 수 있다 (숫자까지 없으면 사실 근거가 없는 인용)
             nums = [x.replace(",", "") for x in re.findall(r"\d[\d,]*\.?\d*", e["quote"])]
             page = text.replace(",", "")
