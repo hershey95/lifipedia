@@ -264,6 +264,64 @@ export default async function ThemePage({ params, searchParams }: Params) {
   const isActive = theme.status === 'ACTIVE';
   const galleryName = theme.kind === 'CATEGORY' ? '분류 갤러리' : '상황 갤러리';
 
+  const tierSection = isActive && tab === 'rank' ? (
+        <section className="flex flex-col gap-6">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 className="text-xl font-bold">가격대별 1위</h2>
+            <Link href="/how-ranking-works" className="text-sm">순위는 어떻게 정해지나요?</Link>
+          </div>
+
+          {TIERS.map((tier, index) => {
+            const ranked = tierTops[index];
+            return (
+              <div key={tier}>
+                <div className="mb-2 flex items-center justify-between">
+                  <h3 className="flex items-center gap-2 font-bold">
+                    <TierBadge tier={tier} /> {TIER_LABELS[tier]} 1위
+                  </h3>
+                  <Link href={`/theme/${theme.slug}/${TIER_SLUGS[tier]}`} className="text-sm">전체 보기</Link>
+                </div>
+
+                {ranked.length === 0 ? (
+                  <p className="card text-sm text-ink/60">
+                    아직 등록된 문서가 없습니다.{' '}
+                    <Link href={`/theme/${theme.slug}/item/new`}>첫 문서를 작성해 보세요.</Link>
+                  </p>
+                ) : (
+                  <ol className="flex flex-col gap-2">
+                    {ranked.map((entry) => (
+                      <li key={entry.item.id} className="card flex items-center gap-3">
+                        <div className="min-w-0 flex-1">
+                          <Link
+                            href={`/theme/${theme.slug}/item/${entry.item.slug}`}
+                            className="block truncate font-semibold no-underline"
+                          >
+                            {entry.item.name}
+                          </Link>
+                          <p className="text-xs text-ink/50">
+                            {entry.item.priceKrw ? `${entry.item.priceKrw.toLocaleString('ko-KR')}원 · ` : ''}
+                            참여 {entry.breakdown.distinctVoters}명 · 점수 {entry.breakdown.score.toFixed(1)}
+                          </p>
+                        </div>
+                        {entry.rank === 1 && entry.breakdown.isProvisional ? (
+                          <span className="chip bg-black/5 text-ink/50">미정</span>
+                        ) : null}
+                      </li>
+                    ))}
+                  </ol>
+                )}
+
+                {ranked[0]?.breakdown.isProvisional ? (
+                  <p className="mt-1 text-xs text-ink/50">
+                    참여자가 {RANKING_CONSTANTS.MIN_DISTINCT_VOTERS}명 미만이라 1위는 아직 &lsquo;미정&rsquo;입니다.
+                  </p>
+                ) : null}
+              </div>
+            );
+          })}
+        </section>
+      ) : null;
+
   return (
     <div className="flex flex-col gap-8">
       <ViewBeacon targetType="THEME" targetId={theme.id} />
@@ -319,7 +377,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
         <div className="card bg-accent/5">
           <p className="text-sm">
             이 {galleryName}는 아직 <strong>제안 단계</strong>입니다. 팔로워 {progress.threshold}명을 모으면 자동으로
-            정식 승격되어 {theme.kind === 'CATEGORY' ? '위키 작성과 순위 산정이' : '게시판 글쓰기가'} 열립니다. 현재 {progress.followerCount}명 —{' '}
+            정식 승격되어 위키 작성과 순위 산정{theme.kind === 'CATEGORY' ? '이' : ', 게시판 글쓰기가'} 열립니다. 현재 {progress.followerCount}명 —{' '}
             <strong>{progress.remaining}명</strong> 남았습니다.
           </p>
           <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-black/10">
@@ -344,6 +402,8 @@ export default async function ThemePage({ params, searchParams }: Params) {
           ))}
         </nav>
       ) : null}
+
+      {theme.kind === 'SITUATION' ? tierSection : null}
 
       {monthly ? (
         <section aria-labelledby="monthly-h" className="flex flex-col gap-3">
@@ -615,63 +675,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
         />
       ) : null}
 
-      {isActive && tab === 'rank' ? (
-        <section className="flex flex-col gap-6">
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h2 className="text-xl font-bold">가격대별 1위</h2>
-            <Link href="/how-ranking-works" className="text-sm">순위는 어떻게 정해지나요?</Link>
-          </div>
-
-          {TIERS.map((tier, index) => {
-            const ranked = tierTops[index];
-            return (
-              <div key={tier}>
-                <div className="mb-2 flex items-center justify-between">
-                  <h3 className="flex items-center gap-2 font-bold">
-                    <TierBadge tier={tier} /> {TIER_LABELS[tier]} 1위
-                  </h3>
-                  <Link href={`/theme/${theme.slug}/${TIER_SLUGS[tier]}`} className="text-sm">전체 보기</Link>
-                </div>
-
-                {ranked.length === 0 ? (
-                  <p className="card text-sm text-ink/60">
-                    아직 등록된 문서가 없습니다.{' '}
-                    <Link href={`/theme/${theme.slug}/item/new`}>첫 문서를 작성해 보세요.</Link>
-                  </p>
-                ) : (
-                  <ol className="flex flex-col gap-2">
-                    {ranked.map((entry) => (
-                      <li key={entry.item.id} className="card flex items-center gap-3">
-                        <div className="min-w-0 flex-1">
-                          <Link
-                            href={`/theme/${theme.slug}/item/${entry.item.slug}`}
-                            className="block truncate font-semibold no-underline"
-                          >
-                            {entry.item.name}
-                          </Link>
-                          <p className="text-xs text-ink/50">
-                            {entry.item.priceKrw ? `${entry.item.priceKrw.toLocaleString('ko-KR')}원 · ` : ''}
-                            참여 {entry.breakdown.distinctVoters}명 · 점수 {entry.breakdown.score.toFixed(1)}
-                          </p>
-                        </div>
-                        {entry.rank === 1 && entry.breakdown.isProvisional ? (
-                          <span className="chip bg-black/5 text-ink/50">미정</span>
-                        ) : null}
-                      </li>
-                    ))}
-                  </ol>
-                )}
-
-                {ranked[0]?.breakdown.isProvisional ? (
-                  <p className="mt-1 text-xs text-ink/50">
-                    참여자가 {RANKING_CONSTANTS.MIN_DISTINCT_VOTERS}명 미만이라 1위는 아직 &lsquo;미정&rsquo;입니다.
-                  </p>
-                ) : null}
-              </div>
-            );
-          })}
-        </section>
-      ) : null}
+      {theme.kind === 'CATEGORY' ? tierSection : null}
 
       <section aria-labelledby="recent-h">
         <div className="mb-2 flex items-baseline justify-between">

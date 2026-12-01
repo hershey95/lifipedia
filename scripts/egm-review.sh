@@ -16,7 +16,7 @@ OUT="docs/reviews/egm/$(basename "$DOC" .md)"
 mkdir -p "$OUT"
 PROMPT="/egm:egm-review $DOC
 Step: uninterrupted
-GoldfishContext: GLOSSARY.md, docs/adr/0001-views-do-not-affect-score.md, docs/adr/0002-situation-galleries-own-no-documents.md, docs/design/ROADMAP.md
+GoldfishContext: GLOSSARY.md, docs/adr/0001-views-do-not-affect-score.md, docs/adr/0005-situation-galleries-own-documents.md, docs/design/ROADMAP.md
 EGM artifact directory: $OUT
 무인 실행이다. 질문하지 말고 기본값으로 진행한다. 범위 밖 링크와 URL 은 모두 뺀다. 설계서는 수정하지 않고 $OUT 에 보고서만 쓴다. 마지막에 $OUT/consolidated_review_report.md 의 경로를 한 줄로 알린다."
 
