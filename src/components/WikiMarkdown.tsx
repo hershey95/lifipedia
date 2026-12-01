@@ -2,7 +2,8 @@ import { isValidElement, type ReactNode } from 'react';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { headingId, linkKind, wikiLinksToMarkdown,type WikiResolver } from '@/lib/markdown';
+import { isBlockedUrl } from '@/lib/edit-filter';
+import { headingId, linkKind,wikiLinksToMarkdown,type WikiResolver } from '@/lib/markdown';
 
 const textOf = (node: ReactNode): string =>
   typeof node === 'string' || typeof node === 'number'
@@ -43,8 +44,11 @@ export function WikiMarkdown({ source, ids = true, resolve }: { source: string; 
                 <Link href={href!}>{children}</Link>
               );
             }
+            const url = href!.startsWith('//') ? `https:${href}` : href!;
+            // 저장 차단은 원문 정규식이라 이스케이프로 피할 수 있다. 해석된 주소를 여기서 한 번 더 본다.
+            if (isBlockedUrl(url)) return <>{children}</>;
             return (
-              <a href={href!.startsWith('//') ? `https:${href}` : href} target="_blank" rel="noopener noreferrer nofollow ugc">
+              <a href={url} target="_blank" rel="noopener noreferrer nofollow ugc">
                 {children} <span aria-hidden>↗</span>
                 <span className="sr-only">(새 창)</span>
               </a>

@@ -65,6 +65,12 @@ describe('linkKind', () => {
     expect(out).not.toContain('target="_blank"');
     expect(out).not.toContain('↗');
   });
+  it.each(['[글](https:\\/\\/bit.ly/x)', '[글](https&#58;//bit.ly/x)', '[글](//bit.ly/x)'])(
+    '저장 차단을 피해 간 단축 URL %s 도 링크로 만들지 않는다',
+    (md) => {
+      expect(html(md)).not.toContain('<a');
+    },
+  );
   it('위험한 링크는 글자만 남긴다', () => {
     expect(html('[글자](javascript:alert(1))')).not.toContain('<a');
     expect(html('[글자](javascript:alert(1))')).toContain('글자');
