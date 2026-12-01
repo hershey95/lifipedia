@@ -5,7 +5,8 @@ import { PROTECTION_RULES } from '@/lib/protection';
 import { ABUSE_LIMITS } from '@/lib/abuse';
 import { BADGE_THRESHOLDS } from '@/lib/trust';
 import { POPULARITY_RULES } from '@/lib/popularity';
-import { BLOCKED_DOMAINS, MASS_DELETE_MIN_BODY, MASS_DELETE_RATIO, PRICE_SWING_RATIO } from '@/lib/edit-filter';
+import { MONTHLY_POPULAR_RULES } from '@/lib/situation';
+import { BLOCKED_DOMAINS,MASS_DELETE_MIN_BODY, MASS_DELETE_RATIO, PRICE_SWING_RATIO } from '@/lib/edit-filter';
 import { THEME_LIFECYCLE, promotionThreshold } from '@/lib/theme-lifecycle';
 
 export const metadata: Metadata = {
@@ -155,6 +156,20 @@ export default function HowRankingWorksPage() {
             조회는 1회당 {POPULARITY_RULES.VIEW_WEIGHT}점이며, 조회 지표가 {POPULARITY_RULES.VIEW_MIN_TRACKED_DAYS}일 이상 쌓인 뒤부터 반영합니다.
           </li>
           <li>동점은 팔로워 수로 가릅니다. 운영자 가점은 없습니다.</li>
+        </ul>
+      </Section>
+
+      <Section title="이번 달 인기 문서 (중·대분류)" id="monthly-popular">
+        <p className="text-fg-muted">
+          순위가 아니며 문서 점수를 바꾸지 않습니다. 위의 &lsquo;인기&rsquo;와도 다른 지표입니다.
+        </p>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-fg-muted">
+          <li>
+            티어마다 하위 소분류 문서 가운데, 최근 {MONTHLY_POPULAR_RULES.WINDOW_DAYS}일 안에 처음 던진 표의 가중 (추천 −
+            비추천) 합이 가장 큰 문서 1개를 보여 줍니다.
+          </li>
+          <li>합이 0 이하인 티어는 비웁니다. 합이 같으면 점수가 높은 문서가 앞섭니다.</li>
+          <li>조회수는 넣지 않습니다. 함께 적는 순위는 그 소분류 안의 현재 순위입니다.</li>
         </ul>
       </Section>
 

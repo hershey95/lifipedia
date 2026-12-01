@@ -16,7 +16,15 @@ import { categoryPath } from '@/lib/taxonomy';
 import { POPULARITY_RULES } from '@/lib/popularity';
 import { viewDay } from '@/lib/views';
 import { ViewBeacon } from '@/components/ViewBeacon';
-import { buildBestItems, buildSituationCards, summarizeChildren, type BestItem, type SituationCard } from '@/lib/situation';
+import {
+  buildBestItems,
+  buildSituationCards,
+  MONTHLY_POPULAR_RULES,
+  pickMonthlyPopular,
+  summarizeChildren,
+  type BestItem,
+  type SituationCard,
+} from '@/lib/situation';
 import { FEED_ORDER_BY, feedHref, parseFeedParams } from '@/lib/feed';
 import { parseBoardParams } from '@/lib/board';
 import { Board } from '@/components/Board';
@@ -116,6 +124,47 @@ const loadSituationCards = unstable_cache(
   { revalidate: 60 },
 );
 
+type MonthlyCard = { tier: (typeof TIERS)[number]; name: string; href: string; rankLabel: string };
+
+/** 중·대분류의 "이번 달 인기 문서". 60초 캐시, asOf 는 안에서 만든다(loadSituationCards 와 같은 이유). */
+const loadMonthlyPopular = unstable_cache(
+  async (parentId: string): Promise<MonthlyCard[]> => {
+    const asOf = new Date();
+    const since = new Date(asOf.getTime() - MONTHLY_POPULAR_RULES.WINDOW_DAYS * 86_400_000);
+    const cats = await prisma.theme.findMany({
+      where: { kind: 'CATEGORY' },
+      select: { id: true, slug: true, name: true, parentId: true },
+    });
+    const themeId = { in: cats.map((c) => c.id) };
+    const [items, votes] = await Promise.all([
+      prisma.item.findMany({
+        where: { themeId, isRemoved: false },
+        select: { id: true, name: true, slug: true, themeId: true, tier: true, score: true, isRemoved: true },
+      }),
+      prisma.vote.findMany({
+        where: { createdAt: { gte: since }, item: { themeId, isRemoved: false } },
+        select: { itemId: true, type: true, weight: true, createdAt: true },
+      }),
+    ]);
+    const byId = new Map(cats.map((c) => [c.id, c]));
+    return Promise.all(
+      pickMonthlyPopular({ parentId, cats, items, votes, asOf }).map(async ({ tier, item }) => {
+        const cat = byId.get(item.themeId)!;
+        const entry = (await rankTier({ themeId: item.themeId, tier })).find((e) => e.item.id === item.id);
+        const rank = !entry ? '50위 밖' : entry.breakdown.isProvisional ? '순위 미정' : `${entry.rank}위`;
+        return {
+          tier,
+          name: item.name,
+          href: `/theme/${cat.slug}/item/${item.slug}`,
+          rankLabel: `${cat.name} ${TIER_LABELS[tier]} ${rank}`,
+        };
+      }),
+    );
+  },
+  ['monthly-popular'],
+  { revalidate: 60 },
+);
+
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { slug } = await params;
   const theme = await loadTheme(slug);
@@ -199,6 +248,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
       childSummary = summarizeChildren({ parentId: theme.id, cats, items });
     }
   }
+  const monthly = children.length > 0 ? await loadMonthlyPopular(theme.id) : null;
 
   // 상황 갤러리: 연결된 분류를 인기순 카드로 (설계 W47-taxonomy 3절)
   let cards: SituationCard[] | null = null;
@@ -293,6 +343,33 @@ export default async function ThemePage({ params, searchParams }: Params) {
             </Link>
           ))}
         </nav>
+      ) : null}
+
+      {monthly ? (
+        <section aria-labelledby="monthly-h" className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="monthly-h" className="text-xl font-bold">이번 달 인기 문서</h2>
+            <span className="text-xs text-fg-subtle">
+              최근 {MONTHLY_POPULAR_RULES.WINDOW_DAYS}일 추천 − 비추천 가중 합 기준, 조회수 미포함 ·{' '}
+              <Link href="/how-ranking-works#monthly-popular">산정 방식</Link>
+            </span>
+          </div>
+          {monthly.length === 0 ? (
+            <p className="card text-sm text-fg-muted">
+              최근 {MONTHLY_POPULAR_RULES.WINDOW_DAYS}일 동안 추천이 더 많은 문서가 아직 없습니다.
+            </p>
+          ) : (
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {monthly.map((m) => (
+                <li key={m.tier} className="card flex min-w-0 flex-col gap-1">
+                  <p><TierBadge tier={m.tier} /></p>
+                  <Link href={m.href} className="font-semibold no-underline [overflow-wrap:anywhere]">{m.name}</Link>
+                  <p className="text-xs text-fg-muted">{m.rankLabel}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </section>
       ) : null}
 
       {childSummary && (childSummary.ranked.length > 0 || childSummary.merged.length > 0) ? (

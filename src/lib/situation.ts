@@ -156,6 +156,40 @@ export function buildBestItems(input: {
     .map(({ id, name, slug, themeSlug, score }) => ({ id, name, slug, themeSlug, score }));
 }
 
+export const MONTHLY_POPULAR_RULES = { WINDOW_DAYS: 30 } as const;
+const TIER_ORDER = ['BUDGET', 'MID', 'PREMIUM'] as const;
+type ItemTier = (typeof TIER_ORDER)[number];
+
+/**
+ * 중·대분류 "이번 달 인기 문서": 티어마다 하위 문서 중 최근 30일 가중 (추천 − 비추천) 합이 가장 큰 1개.
+ * 합이 0 이하면 비운다. 조회수는 넣지 않는다(ADR 0001).
+ */
+export function pickMonthlyPopular(input: {
+  parentId: string;
+  cats: { id: string; parentId: string | null }[];
+  items: { id: string; name: string; slug: string; themeId: string; tier: ItemTier; score: number; isRemoved: boolean }[];
+  votes: { itemId: string; type: 'UP' | 'DOWN'; weight: number; createdAt: Date }[];
+  asOf: Date;
+}): { tier: ItemTier; item: { id: string; name: string; slug: string; themeId: string }; sum: number }[] {
+  const ids = subtree(input.cats, input.parentId);
+  const since = input.asOf.getTime() - MONTHLY_POPULAR_RULES.WINDOW_DAYS * 86_400_000;
+  const sums = new Map<string, number>();
+  // ponytail: createdAt 창, 창 밖에서 방향만 바꾼 표는 빠진다. 바꾼 시점까지 셀 필요가 생기면 updatedAt
+  for (const v of input.votes) {
+    const t = v.createdAt.getTime();
+    if (t < since || t > input.asOf.getTime()) continue;
+    sums.set(v.itemId, (sums.get(v.itemId) ?? 0) + (v.type === 'UP' ? v.weight : -v.weight));
+  }
+  return TIER_ORDER.flatMap((tier) => {
+    const [top] = input.items
+      .filter((i) => i.tier === tier && !i.isRemoved && ids.has(i.themeId) && (sums.get(i.id) ?? 0) > 0)
+      .sort((a, b) => sums.get(b.id)! - sums.get(a.id)! || byScore(a, b));
+    if (!top) return [];
+    const { id, name, slug, themeId } = top;
+    return [{ tier, item: { id, name, slug, themeId }, sum: sums.get(id)! }];
+  });
+}
+
 export type TaxonomySeed = {
   categories: { slug: string; name: string; parent: string | null }[];
   situations: { slug: string; name: string; categories: string[] }[];
