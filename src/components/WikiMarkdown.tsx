@@ -29,7 +29,8 @@ export function WikiMarkdown({ source, ids = true, resolve }: { source: string; 
           h1: ({ children }) => <h3>{children}</h3>,
           h2: ({ children }) => <h3 id={ids ? headingId(textOf(children), seen) : undefined}>{children}</h3>,
           h3: ({ children }) => <h4 id={ids ? headingId(textOf(children), seen) : undefined}>{children}</h4>,
-          a: ({ node: _node, href, children, ...rest }) => {
+          a: ({ href, children, ...rest }) => {
+            delete rest.node; // DOM 속성이 아니다
             const kind = linkKind(href);
             if (kind === 'unsafe') return <>{children}</>;
             // 각주 왕복에 id·aria 속성이 필요하다.

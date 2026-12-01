@@ -5,6 +5,7 @@ import { PROTECTION_RULES } from '@/lib/protection';
 import { ABUSE_LIMITS } from '@/lib/abuse';
 import { BADGE_THRESHOLDS } from '@/lib/trust';
 import { POPULARITY_RULES } from '@/lib/popularity';
+import { BLOCKED_DOMAINS, MASS_DELETE_MIN_BODY, MASS_DELETE_RATIO, PRICE_SWING_RATIO } from '@/lib/edit-filter';
 import { THEME_LIFECYCLE, promotionThreshold } from '@/lib/theme-lifecycle';
 
 export const metadata: Metadata = {
@@ -155,6 +156,24 @@ export default function HowRankingWorksPage() {
           </li>
           <li>동점은 팔로워 수로 가릅니다. 운영자 가점은 없습니다.</li>
         </ul>
+      </Section>
+
+      <Section title="편집 필터" id="edit-filter">
+        <p className="text-fg-muted">편집 필터는 저장하려는 내용만 보고 계산하며, 걸린 기록을 따로 저장하지 않습니다.</p>
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-fg-muted">
+          <li>
+            <strong>차단</strong>: 아래 단축 URL 을 구매 링크·문서 본문에 새로 넣거나, 게시판 글·댓글·토론에 쓰면 저장하지 않습니다.
+            그런 주소가 되살아나는 되돌리기도 막습니다.
+          </li>
+          <li>
+            <strong>확인</strong>: 가격이 {PRICE_SWING_RATIO * 100}% 넘게 바뀌거나 지워질 때, 본문({MASS_DELETE_MIN_BODY}자 이상)이{' '}
+            {MASS_DELETE_RATIO * 100}% 넘게 줄 때는 한 번 더 확인합니다. 되돌리기에는 적용하지 않습니다.
+          </li>
+          <li>
+            <strong>안내</strong>: 가격을 바꾸면서 새 출처 URL 을 붙이지 않으면 저장한 뒤 알려 드립니다.
+          </li>
+        </ul>
+        <p className="mt-3 text-sm text-fg-muted [overflow-wrap:anywhere]">차단하는 도메인(하위 도메인 포함): {BLOCKED_DOMAINS.join(', ')}</p>
       </Section>
 
       <p className="rounded-xl bg-accent/5 p-4 text-sm text-ink/70">
