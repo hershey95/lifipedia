@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { WikiMarkdown } from '@/components/WikiMarkdown';
-import { extractToc, extractWikiLinks } from '@/lib/markdown';
+import { extractToc, extractWikiLinks, linkKind } from '@/lib/markdown';
 
 const html = (s: string) => renderToStaticMarkup(WikiMarkdown({ source: s }));
 
@@ -36,6 +36,38 @@ describe('WikiMarkdown', () => {
     expect(out).toContain('missing=1');
     expect(out).toContain('title="문서 없음"');
     expect(out).toContain('wiki-red');
+  });
+});
+
+describe('linkKind', () => {
+  it.each([
+    ['/a', 'internal'],
+    ['//evil.com', 'external'],
+    ['/\\evil', 'unsafe'],
+    ['#fn-1', 'anchor'],
+    ['https://x', 'external'],
+    ['javascript:alert(1)', 'unsafe'],
+    ['', 'unsafe'],
+    [undefined, 'unsafe'],
+  ])('%s → %s', (href, kind) => {
+    expect(linkKind(href)).toBe(kind);
+  });
+
+  it('//host 는 외부 링크(https, 새 창)로 렌더한다', () => {
+    const out = html('[x](//evil.com/p)');
+    expect(out).toContain('href="https://evil.com/p"');
+    expect(out).toContain('rel="noopener noreferrer nofollow ugc"');
+  });
+  it('각주는 같은 창에서 열고 ↗ 를 붙이지 않으며 되돌아올 id 를 지킨다', () => {
+    const out = html('본문[^1]\n\n[^1]: 근거');
+    expect(out).toContain('href="#user-content-fn-1"');
+    expect(out).toContain('id="user-content-fnref-1"');
+    expect(out).not.toContain('target="_blank"');
+    expect(out).not.toContain('↗');
+  });
+  it('위험한 링크는 글자만 남긴다', () => {
+    expect(html('[글자](javascript:alert(1))')).not.toContain('<a');
+    expect(html('[글자](javascript:alert(1))')).toContain('글자');
   });
 });
 

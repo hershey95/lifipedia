@@ -2,7 +2,7 @@ import { isValidElement, type ReactNode } from 'react';
 import Link from 'next/link';
 import ReactMarkdown from 'react-markdown';
 import remarkGfm from 'remark-gfm';
-import { headingId, wikiLinksToMarkdown, type WikiResolver } from '@/lib/markdown';
+import { headingId, linkKind, wikiLinksToMarkdown,type WikiResolver } from '@/lib/markdown';
 
 const textOf = (node: ReactNode): string =>
   typeof node === 'string' || typeof node === 'number'
@@ -29,20 +29,26 @@ export function WikiMarkdown({ source, ids = true, resolve }: { source: string; 
           h1: ({ children }) => <h3>{children}</h3>,
           h2: ({ children }) => <h3 id={ids ? headingId(textOf(children), seen) : undefined}>{children}</h3>,
           h3: ({ children }) => <h4 id={ids ? headingId(textOf(children), seen) : undefined}>{children}</h4>,
-          a: ({ href, children }) =>
-            href?.startsWith('/') ? (
+          a: ({ node: _node, href, children, ...rest }) => {
+            const kind = linkKind(href);
+            if (kind === 'unsafe') return <>{children}</>;
+            // 각주 왕복에 id·aria 속성이 필요하다.
+            if (kind === 'anchor') return <a {...rest} href={href}>{children}</a>;
+            if (kind === 'internal') {
               // 빨간 링크는 색만으로 구분하지 않는다: title 과 점선 밑줄(wiki-red)도 쓴다.
-              href.includes('&missing=1') ? (
-                <Link href={href} className="wiki-red" title="문서 없음">{children}</Link>
+              return href!.includes('&missing=1') ? (
+                <Link href={href!} className="wiki-red" title="문서 없음">{children}</Link>
               ) : (
-                <Link href={href}>{children}</Link>
-              )
-            ) : (
-              <a href={href} target="_blank" rel="noopener noreferrer nofollow ugc">
+                <Link href={href!}>{children}</Link>
+              );
+            }
+            return (
+              <a href={href!.startsWith('//') ? `https:${href}` : href} target="_blank" rel="noopener noreferrer nofollow ugc">
                 {children} <span aria-hidden>↗</span>
                 <span className="sr-only">(새 창)</span>
               </a>
-            ),
+            );
+          },
           table: ({ children }) => (
             <div className="wiki-md-table" tabIndex={0} role="region" aria-label="표">
               <table>{children}</table>

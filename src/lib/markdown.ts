@@ -1,4 +1,5 @@
 /** 문서 마크다운 보조 함수 — 목차 추출, 위키링크 변환. 렌더는 WikiMarkdown 컴포넌트가 한다. */
+import { httpUrl } from '@/lib/api';
 
 export type TocEntry = { id: string; text: string; depth: 2 | 3 };
 
@@ -29,6 +30,17 @@ export function extractToc(md: string): TocEntry[] {
     out.push({ id: headingId(text, seen), text, depth: m[1].length as 2 | 3 });
   }
   return out;
+}
+
+export type LinkKind = 'internal' | 'anchor' | 'external' | 'unsafe';
+
+/** 본문 링크 분류. `//host` 는 내부 경로가 아니라 외부 링크다. */
+export function linkKind(href: string | undefined): LinkKind {
+  if (!href) return 'unsafe';
+  if (href.startsWith('#')) return 'anchor';
+  if (href.startsWith('/\\')) return 'unsafe';
+  if (href.startsWith('/') && !href.startsWith('//')) return 'internal';
+  return httpUrl.safeParse(href.startsWith('//') ? `https:${href}` : href).success ? 'external' : 'unsafe';
 }
 
 /** `[[제목]]` 해석 결과. one: 문서 하나, many: 동명 문서 목록, none: 문서 없음(빨간 링크). */
