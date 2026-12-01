@@ -84,7 +84,7 @@
 - [x] (0b7ae62) C 중·대분류 티어별 "이번 달 인기 문서" (`plan-reward-jury.md` 7.1, 스키마 없음, 조회수 미포함, "1위"라고 쓰지 않는다) (2.5) — 화
 - [ ] D 신고 사유 "AI 생성" 추가: `api/reports/route.ts` 의 zod 목록과 `ReportButton.tsx` (스키마 없음. 판정 흐름은 E) + `reports-route` 테스트 (2.6) — 수
 - [ ] E0 `src/lib/jury-rules.ts` 순수 함수 1a 분만: `shouldOpenCase`·`penaltyStep`·`shouldBanReporter` 와 `CaseStatus`·`Outcome` 타입(자격·추첨·집계는 1b) — 스키마 없음 (2.7) — 수
-- [ ] K 그룹 ① `ink` 치환 (2.8 파일 목록) — 목
+- [ ] K 그룹 ① `ink` 치환 (2.8 파일 목록) — 목. 안 쓰는 컴포넌트 5개: 삭제 승인 2026-12-02, 대화형 세션이 삭제함
 - [ ] K 그룹 ② `ink` 치환 (2.8 파일 목록) — 목. ③·④·가드 1번·K-삭제는 W51
 - [~] E 기여 보상 1a: 운영자 판정·블라인드·제재 (`plan-reward-jury.md` 12절) — 스키마 추가. 코드·테스트는 임시 DB 로 할 수 있고, `dev.db` 반영(`db:push`)만 사람. **= E1, W51 첫 칸**(설계서 2.9, 사용자 결정 1: `db:push` 시점). W50 남는 칸에서는 집지 않으므로 `[~]` 로 둔다. W51 설계 세션이 `[ ]` 로 되돌린다
 - [~] V 첫 화면 점검 — **대화형·사람만**. G-대화형 ②③ 선행, 기준 DB 는 이 워크트리 `.env` 의 DB (2.10)
