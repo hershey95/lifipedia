@@ -53,6 +53,15 @@ describe('linkKind', () => {
     expect(linkKind(href)).toBe(kind);
   });
 
+  // 브라우저는 URL 의 raw 탭·개행을 지우지만, 마크다운이 먼저 % 인코딩하므로 같은 사이트 경로로 남아야 한다.
+  it.each(['[x](/&#9;/evil.com)', '[x](/&#10;/evil.com)', '[x](/&#13;/evil.com)', '[x](</\t/evil.com>)'])(
+    '%j 의 같은 창 링크는 사이트를 벗어나지 않는다',
+    (md) => {
+      const [, href] = html(md).match(/<a href="([^"]*)"/)!;
+      expect(new URL(href, 'https://site.test').host).toBe('site.test');
+    },
+  );
+
   it('//host 는 외부 링크(https, 새 창)로 렌더한다', () => {
     const out = html('[x](//evil.com/p)');
     expect(out).toContain('href="https://evil.com/p"');
