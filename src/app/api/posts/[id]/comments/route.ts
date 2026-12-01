@@ -4,6 +4,7 @@ import { currentUser, isSuspended } from '@/lib/auth';
 import { ok, fail, handleError, countSince } from '@/lib/api';
 import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
 import { ANSWER_RULES, BOARD_RULES, isAnswer } from '@/lib/board';
+import { blockedBodyUrls } from '@/lib/edit-filter';
 
 export const dynamic = 'force-dynamic';
 
@@ -28,6 +29,8 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
 
     const payload = body.parse(await request.json());
     const itemIds = [...new Set(payload.itemIds)];
+    const block = blockedBodyUrls([payload.bodyText]);
+    if (block.length) return fail(422, 'blocked', { block });
 
     const post = await prisma.post.findUnique({ where: { id: postId }, select: { id: true, kind: true, isRemoved: true } });
     if (!post || post.isRemoved) return fail(404, '글을 찾을 수 없습니다.');

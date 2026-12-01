@@ -29,7 +29,7 @@ export function PostForm({ themeSlug }: { themeSlug: string }) {
           });
           const data = await response.json();
           if (!response.ok) {
-            setError(data.error ?? '등록에 실패했습니다.');
+            setError(data.block?.join(' ') ?? data.error ?? '등록에 실패했습니다.');
             return;
           }
           router.push(`/theme/${encodeURIComponent(themeSlug)}/post/${data.post.id}`);

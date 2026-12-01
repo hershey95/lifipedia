@@ -53,6 +53,21 @@ describe('checkEdit', () => {
     expect(r.block[0]).toContain('tinyurl.com');
   });
 
+  it.each(['description', 'specSummary', 'recommendReason'])('%s 에 새로 넣은 단축 URL 은 block', (field) => {
+    const r = checkEdit(snap(), snap({ [field]: `${body} [x](https://bit.ly/n)` }));
+    expect(r.block).toEqual(['단축 URL 은 쓸 수 없습니다: bit.ly']);
+  });
+
+  it.each(['HTTPS://BIT.LY/x', '//bit.ly/x', 'www.bit.ly/x'])('본문의 %s 도 잡는다', (url) => {
+    expect(checkEdit(snap(), snap({ description: `${body} ${url}` })).block).toHaveLength(1);
+  });
+
+  it('이미 있던 본문 단축 URL 은 통과하고, 다른 필드로 옮겨도 통과한다', () => {
+    const before = snap({ description: `${body} https://bit.ly/old` });
+    expect(checkEdit(before, before).block).toEqual([]);
+    expect(checkEdit(before, snap({ recommendReason: 'https://bit.ly/old' })).block).toEqual([]);
+  });
+
   it('가격을 바꾸고 본문에 새 출처 URL 이 없으면 hint', () => {
     expect(checkEdit(snap(), snap({ priceKrw: 11_000 })).hint).toHaveLength(1);
     const withSource = snap({ priceKrw: 11_000, description: `${body}\nhttps://shop.example.com/p` });

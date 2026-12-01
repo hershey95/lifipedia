@@ -69,6 +69,12 @@ describe('POST /api/themes/[slug]/posts', () => {
     expect((await res.json()).post.id).toBe('p1');
     expect(db.post.create.mock.calls[0][0].data).toMatchObject({ themeId: 't1', authorId: 'u1', kind: 'QUESTION' });
   });
+  it('본문에 단축 URL 이 있으면 422 이고 저장하지 않는다', async () => {
+    const res = await call({ ...validPost, body: '여기 //bit.ly/x' });
+    expect(res.status).toBe(422);
+    expect(await res.json()).toEqual({ error: 'blocked', block: ['단축 URL 은 쓸 수 없습니다: bit.ly'] });
+    expect(db.post.create).not.toHaveBeenCalled();
+  });
   it('가입 7일 미만 계정은 하루 3개: 4번째 429', async () => {
     auth.user = { id: 'u1', trustScore: 1, createdAt: new Date(NOW - 86_400_000), suspendedUntil: null };
     count.mockResolvedValue(3);
@@ -154,6 +160,10 @@ describe('POST /api/posts/[id]/comments', () => {
   it('성공 201', async () => {
     expect((await call()).status).toBe(201);
     expect(tx.answerItem.createMany).not.toHaveBeenCalled();
+  });
+  it('댓글의 단축 URL 은 422', async () => {
+    expect((await call({ bodyText: 'https://tinyurl.com/a' })).status).toBe(422);
+    expect(tx.postComment.create).not.toHaveBeenCalled();
   });
   it('다른 글의 parentId 는 400', async () => {
     db.postComment.findUnique.mockResolvedValue({ postId: 'other' });

@@ -4,6 +4,7 @@ import { currentUser, isSuspended } from '@/lib/auth';
 import { ok, fail, handleError, countSince } from '@/lib/api';
 import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
 import { notificationsFor } from '@/lib/notify';
+import { blockedBodyUrls } from '@/lib/edit-filter';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,6 +26,8 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     if (!rate.allowed) return fail(429, rate.reason!);
 
     const payload = body.parse(await request.json());
+    const block = blockedBodyUrls([payload.bodyText]);
+    if (block.length) return fail(422, 'blocked', { block });
 
     const item = await prisma.item.findUnique({ where: { id: itemId }, select: { id: true, isRemoved: true } });
     if (!item || item.isRemoved) return fail(404, '항목을 찾을 수 없습니다.');

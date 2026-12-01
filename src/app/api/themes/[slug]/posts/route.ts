@@ -3,6 +3,7 @@ import { currentUser, isSuspended } from '@/lib/auth';
 import { ok, fail, handleError, countSince } from '@/lib/api';
 import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
 import { postBody } from '@/lib/board';
+import { blockedBodyUrls } from '@/lib/edit-filter';
 import { RANKING_CONSTANTS } from '@/lib/ranking';
 import { canContribute } from '@/lib/theme-lifecycle';
 
@@ -23,6 +24,8 @@ export async function POST(request: Request, ctx: { params: Promise<{ slug: stri
     if (!rate.allowed) return fail(429, rate.reason!, { retryAfterSeconds: rate.retryAfterSeconds });
 
     const payload = postBody.parse(await request.json());
+    const block = blockedBodyUrls([payload.body]);
+    if (block.length) return fail(422, 'blocked', { block });
 
     const theme = await prisma.theme.findUnique({ where: { slug }, select: { id: true, status: true } });
     if (!theme) return fail(404, '갤러리를 찾을 수 없습니다.');

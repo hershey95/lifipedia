@@ -4,6 +4,7 @@ import { currentUser, isSuspended } from '@/lib/auth';
 import { ok, fail, handleError, countSince, httpUrl } from '@/lib/api';
 import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
 import { canContribute } from '@/lib/theme-lifecycle';
+import { checkEdit } from '@/lib/edit-filter';
 import { recordEdit, voidRevertedContributions } from '@/lib/contribution';
 import { CONTRIBUTION_RULES, REVERT_LOOKBACK_REVISIONS } from '@/lib/contribution-rules';
 import { notificationsFor } from '@/lib/notify';
@@ -71,6 +72,9 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     if (!urls.every((u) => httpUrl.safeParse(u).success)) {
       return fail(400, '복원할 스냅샷에 허용되지 않는 링크가 있어 되돌릴 수 없습니다. 직접 편집해 주세요.');
     }
+    // 되살아나는 차단 URL 만 막는다. confirm 은 보지 않는다(반달 복구가 막히면 안 된다).
+    const { block } = checkEdit(current, restored);
+    if (block.length) return fail(422, 'blocked', { block });
     const fields = changedFields(current, restored);
     if (fields.length === 0) return fail(400, '현재 내용과 같아 되돌릴 것이 없습니다.');
 

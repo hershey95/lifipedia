@@ -28,12 +28,31 @@ export function isBlockedUrl(url: string): boolean {
   return BLOCKED_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
 }
 
-type Snap = Partial<Record<'priceKrw' | 'description' | 'purchaseLinks', unknown>>;
+type Snap = Partial<Record<'priceKrw' | 'description' | 'specSummary' | 'recommendReason' | 'purchaseLinks', unknown>>;
 
 const text = (v: unknown) => (typeof v === 'string' ? v : '');
 const linkUrls = (v: unknown): string[] =>
   Array.isArray(v) ? v.map((l: { url?: unknown } | null) => text(l?.url)).filter(Boolean) : [];
-const sourceUrls = (v: unknown): string[] => text(v).match(/https?:\/\/[^\s)\]>"']+/g) ?? [];
+/**
+ * 평문·마크다운 속 URL. `//host` 와 `www.` 에는 https 를 붙인다.
+ * ponytail: 정규식 추출(HTML 엔티티로 쓴 주소는 놓친다), 마크다운 파서 수준이 필요하면 remark AST
+ */
+const sourceUrls = (v: unknown): string[] =>
+  (text(v).match(/(?:https?:\/\/|\/\/|www\.)[^\s()\[\]<>"'`*|,]+/gi) ?? []).map((u) =>
+    u.startsWith('//') ? `https:${u}` : /^www\./i.test(u) ? `https://${u}` : u,
+  );
+
+/** 본문들에 새로 들어온 차단 URL 의 안내 문장. before 가 없으면 전체를 새 것으로 본다. */
+export function blockedBodyUrls(after: unknown[], before: unknown[] = []): string[] {
+  const old = new Set(before.flatMap(sourceUrls));
+  const hosts = after
+    .flatMap(sourceUrls)
+    .filter((u) => !old.has(u) && isBlockedUrl(u))
+    .map((u) => new URL(u).hostname);
+  return [...new Set(hosts)].map((h) => `단축 URL 은 쓸 수 없습니다: ${h}`);
+}
+
+const bodies = (s: Snap) => [s.description, s.specSummary, s.recommendReason];
 
 function priceSwing(before: Snap, after: Snap): boolean {
   const from = before.priceKrw;
@@ -51,7 +70,8 @@ export function checkEdit(before: Snap, after: Snap): { block: string[]; confirm
   const old = new Set(linkUrls(before.purchaseLinks));
   const block = linkUrls(after.purchaseLinks)
     .filter((u) => !old.has(u) && isBlockedUrl(u))
-    .map((u) => `단축 URL 은 구매 링크로 쓸 수 없습니다: ${new URL(u).hostname}`);
+    .map((u) => `단축 URL 은 구매 링크로 쓸 수 없습니다: ${new URL(u).hostname}`)
+    .concat(blockedBodyUrls(bodies(after), bodies(before)));
 
   const confirm: string[] = [];
   if (priceSwing(before, after)) confirm.push(`가격이 ${PRICE_SWING_RATIO * 100}% 넘게 바뀌거나 지워집니다.`);

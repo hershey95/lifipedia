@@ -90,6 +90,17 @@ beforeEach(() => {
   });
 });
 
+describe('되돌리기 편집 필터', () => {
+  it('단축 URL 이 되살아나는 되돌리기는 422 이고 쓰기가 없다', async () => {
+    protect.mockResolvedValue({ level: 'NONE', reasons: [], signals: sig() });
+    db.editHistory.findUnique.mockResolvedValue({ snapshot: { name: 'n', description: '옛 본문 https://bit.ly/x' } });
+    const res = await post(revert, { toRevision: 1, baseRevision: 2 });
+    expect(res.status).toBe(422);
+    expect((await res.json()).block).toEqual(['단축 URL 은 쓸 수 없습니다: bit.ly']);
+    expect(db.$transaction).not.toHaveBeenCalled();
+  });
+});
+
 describe('보호 수준 403', () => {
   // me: 계정 0일 → userLevel NONE
   for (const [name, route, body] of [

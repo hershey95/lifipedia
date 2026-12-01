@@ -259,7 +259,8 @@ function CommentForm({ postId, parentId, canAttach, onDone }: { postId: string; 
             }),
           });
           if (!response.ok) {
-            setError((await response.json()).error ?? '등록에 실패했습니다.');
+            const data = await response.json();
+            setError(data.block?.join(' ') ?? data.error ?? '등록에 실패했습니다.');
             return;
           }
           setBody('');

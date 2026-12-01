@@ -23,8 +23,8 @@ export function RevertButton({ itemId, toRevision, baseRevision }: { itemId: str
         router.refresh();
         return;
       }
-      const data = (await res.json().catch(() => null)) as { error?: string; message?: string } | null;
-      setError(data?.error ?? data?.message ?? '되돌리지 못했습니다.');
+      const data = (await res.json().catch(() => null)) as { error?: string; message?: string; block?: string[] } | null;
+      setError(data?.block?.join(' ') ?? data?.error ?? data?.message ?? '되돌리지 못했습니다.');
     } catch {
       setError('네트워크 오류로 되돌리지 못했습니다.');
     } finally {
