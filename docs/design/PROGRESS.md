@@ -82,8 +82,8 @@
 - [x] (7f25cdb, a90e88b, 57e93ae, 02991f5) B 수용해 둔 수정 2: 알림 "모두 읽음" 조건을 전체 미읽음 수 기준으로 · 되돌림·lifecycle 알림 라우트 테스트 · `?rev=` 의 `safeLinks` 검증 테스트 · 투표 라우트 테스트(댓글 투표: 제재 403·119/120 경계·답글 개념글 제외, 2.3) — 월
 - [x] (5c64b6a, e99315d, 8739db8, aff8c28) L 링크 안전: `//host`·`#` 링크 분류(`linkKind`) · 본문 링크 차단 도메인(문서 필드 + 게시판·토론 생성 라우트) · 편집 필터 규칙 공개 문단 · 되돌리기 422 (2.4) — 화. S 의 선행
 - [x] (0b7ae62) C 중·대분류 티어별 "이번 달 인기 문서" (`plan-reward-jury.md` 7.1, 스키마 없음, 조회수 미포함, "1위"라고 쓰지 않는다) (2.5) — 화
-- [ ] D 신고 사유 "AI 생성" 추가: `api/reports/route.ts` 의 zod 목록과 `ReportButton.tsx` (스키마 없음. 판정 흐름은 E) + `reports-route` 테스트 (2.6) — 수
-- [ ] E0 `src/lib/jury-rules.ts` 순수 함수 1a 분만: `shouldOpenCase`·`penaltyStep`·`shouldBanReporter` 와 `CaseStatus`·`Outcome` 타입(자격·추첨·집계는 1b) — 스키마 없음 (2.7) — 수
+- [x] (c5f85a9) D 신고 사유 "AI 생성" 추가: `api/reports/route.ts` 의 zod 목록과 `ReportButton.tsx` (스키마 없음. 판정 흐름은 E) + `reports-route` 테스트 (2.6) — 수
+- [x] (3479011) E0 `src/lib/jury-rules.ts` 순수 함수 1a 분만: `shouldOpenCase`·`penaltyStep`·`shouldBanReporter` 와 `CaseStatus`·`Outcome` 타입(자격·추첨·집계는 1b) — 스키마 없음 (2.7) — 수
 - [ ] K 그룹 ① `ink` 치환 (2.8 파일 목록) — 목. 안 쓰는 컴포넌트 5개: 삭제 승인 2026-12-02, 대화형 세션이 삭제함
 - [ ] K 그룹 ② `ink` 치환 (2.8 파일 목록) — 목. ③·④·가드 1번·K-삭제는 W51
 - [~] E 기여 보상 1a: 운영자 판정·블라인드·제재 (`plan-reward-jury.md` 12절) — 스키마 추가. 코드·테스트는 임시 DB 로 할 수 있고, `dev.db` 반영(`db:push`)만 사람. **= E1, W51 첫 칸**(설계서 2.9, 사용자 결정 1: `db:push` 시점). W50 남는 칸에서는 집지 않으므로 `[~]` 로 둔다. W51 설계 세션이 `[ ]` 로 되돌린다
