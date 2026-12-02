@@ -9,6 +9,7 @@ const REASONS = [
   { value: 'VOTE_MANIPULATION', label: '투표 조작 의심' },
   { value: 'ABUSIVE', label: '욕설/비방' },
   { value: 'COPYRIGHT', label: '저작권 침해' },
+  { value: 'AI_GENERATED', label: 'AI 생성 의심' },
   { value: 'OTHER', label: '기타' },
 ] as const;
 

@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 const body = z.object({
   targetType: z.enum(['ITEM', 'COMMENT', 'THEME', 'POST', 'POST_COMMENT']),
   targetId: z.string().min(1),
-  reason: z.enum(['SPAM', 'ADVERTISING', 'VOTE_MANIPULATION', 'ABUSIVE', 'COPYRIGHT', 'OTHER']),
+  reason: z.enum(['SPAM', 'ADVERTISING', 'VOTE_MANIPULATION', 'ABUSIVE', 'COPYRIGHT', 'AI_GENERATED', 'OTHER']),
   detail: z.string().trim().max(2_000).optional(),
 });
 
