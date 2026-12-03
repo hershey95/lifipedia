@@ -32,6 +32,25 @@ else
 fi
 log "dispatch done status=$STATUS"
 
+# 영상 안티(탭 이름에 "영상")에게 오늘 할 일(docs/reviews/video/NEXT.md)을 Orca 메일로 보낸다. 기다리지 않는다.
+if [ "${DRY:-0}" != 1 ] && [ -f "$WORK/docs/reviews/video/NEXT.md" ]; then
+  VH=$(orca terminal list --json 2>/dev/null | python3 -c '
+import json, sys
+try:
+    r = json.load(sys.stdin).get("result", {})
+except Exception:
+    sys.exit(0)
+for t in r.get("terminals", []):
+    if t.get("agentIdentity") == "antigravity" and "/worktrees/Lifipedia/" in (t.get("worktreePath") or "") + "/" and "영상" in (t.get("title") or ""):
+        print(t["handle"]); break
+')
+  if [ -n "$VH" ]; then
+    orca orchestration send --to "$VH" --type dispatch --subject "일일 영상 지시 $DATE" --body-file "$WORK/docs/reviews/video/NEXT.md" --json >> "$LOG" 2>&1 && log "영상 안티에게 지시 전달: $VH" || log "영상 안티 전달 실패"
+  else
+    log "영상 안티 터미널 없음(탭 이름 '안티-영상' 확인)"
+  fi
+fi
+
 cd "$WORK" || exit 1
 mkdir -p docs/reviews/daily
 FACTS="docs/reviews/daily/$DATE-facts.txt"
@@ -44,16 +63,16 @@ FACTS="docs/reviews/daily/$DATE-facts.txt"
   echo; echo "## 원문 대조 관찰값 (scripts/collect-facts.py)"; python3 scripts/collect-facts.py "$GEM"/content/*.json
 } > "$FACTS" 2>&1
 
-claude -p "docs/reviews/RELAY.md 의 '무인 실행 모드', '정성 평가', '상호 피드백 시퀀스'를 따라 오늘($DATE) 점검·보고해라. Gemini 상태: $STATUS. 시작 전 Gemini 클론 BASE: $BASE. 스크립트가 수집한 사실 파일: $FACTS (먼저 읽을 것). Gemini 의 리뷰·답신은 $GEM/docs/reviews/inbox/claude/ 에서 읽는다. 보고서: docs/reviews/daily/$DATE-daily-report.md (맨 위 '중요 보고'에 사용자 결정이 필요한 것만). 피드백: docs/reviews/inbox/gemini/$DATE-feedback.md, 수용 답신: docs/reviews/inbox/gemini/$DATE-feedback-response.md. 사용자 승인을 기다리지 말고 판단해서 조치해라." \
+claude -p "docs/reviews/RELAY.md 의 '무인 실행 모드', '정성 평가', '상호 피드백 시퀀스'를 따라 오늘($DATE) 점검·보고해라. Gemini 상태: $STATUS. 시작 전 Gemini 클론 BASE: $BASE. 스크립트가 수집한 사실 파일: $FACTS (먼저 읽을 것). Gemini 의 리뷰·답신은 $GEM/docs/reviews/inbox/claude/ 에서 읽는다. 영상 프로젝트: docs/reviews/video/PLAN.md 의 오늘 칸을 안티 산출물(클론 content/·inbox/claude/)과 대조해 상태를 갱신하고 내일 안티-영상 지시를 docs/reviews/video/NEXT.md 에 쓴다(보고서에는 한 줄). 보고서: docs/reviews/daily/$DATE-daily-report.md (맨 위 '중요 보고'에 사용자 결정이 필요한 것만). 피드백: docs/reviews/inbox/gemini/$DATE-feedback.md, 수용 답신: docs/reviews/inbox/gemini/$DATE-feedback-response.md. 사용자 승인을 기다리지 말고 판단해서 조치해라." \
   --model sonnet --permission-mode dontAsk --add-dir "$GEM" \
-  --allowedTools "Read" "WebFetch" "Edit(docs/reviews/daily/**)" "Edit(docs/reviews/inbox/gemini/**)" \
+  --allowedTools "Read" "WebFetch" "Edit(docs/reviews/daily/**)" "Edit(docs/reviews/inbox/gemini/**)" "Edit(docs/reviews/video/**)" \
     "Bash(/Users/macmini/.gemini/antigravity/worktrees/Lifipedia/lifipedia-nas-deployment-setup/scripts/gemini-send.sh:*)" \
   --disallowedTools "Bash(git push:*)" "Bash(rm:*)" >> "$LOG" 2>&1
 log "claude inspect exit=$?"
 
 # 발행: 보고서·피드백 문서만 커밋해 push (기계적 단계). 코드나 규칙 문서는 건드리지 않는다.
 if [ "$(git branch --show-current)" = "$BRANCH" ]; then
-  git add -- docs/reviews/daily docs/reviews/inbox >> "$LOG" 2>&1
+  git add -- docs/reviews/daily docs/reviews/inbox docs/reviews/video >> "$LOG" 2>&1
   if ! git diff --cached --quiet -- docs/reviews; then
     git commit -q -m "docs: $DATE 일일 점검 보고와 피드백 (자동)" -m "Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>" -- docs/reviews >> "$LOG" 2>&1
     git push -q origin "$BRANCH" >> "$LOG" 2>&1 && log "발행 완료" || log "발행 push 실패"
