@@ -22,13 +22,13 @@ export function ReportButton({ targetType, targetId }: Props) {
   const [detail, setDetail] = useState('');
   const [done, setDone] = useState(false);
 
-  if (done) return <span className="text-xs text-ink/50">신고 접수됨</span>;
+  if (done) return <span className="text-xs text-fg-subtle">신고 접수됨</span>;
 
   if (!open) {
     return (
       <button
         type="button"
-        className="btn-ghost text-ink/50"
+        className="btn-ghost text-fg-subtle"
         onClick={() => (status === 'authenticated' ? setOpen(true) : void signIn())}
       >
         신고
@@ -63,7 +63,7 @@ export function ReportButton({ targetType, targetId }: Props) {
         onChange={(event) => setDetail(event.target.value)}
         maxLength={2000}
       />
-      <p className="text-xs text-ink/50">
+      <p className="text-xs text-fg-subtle">
         운영자는 규칙 위반 여부만 판단하며, 콘텐츠의 옳고 그름이나 순위에는 개입하지 않습니다.
       </p>
       <div className="flex gap-2">

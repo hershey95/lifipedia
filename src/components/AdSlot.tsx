@@ -10,7 +10,7 @@ export function AdSlot({ slot, className = '' }: { slot: 'theme-top' | 'theme-in
     <aside
       data-ad-slot={slot}
       aria-label="광고"
-      className={`flex min-h-[90px] items-center justify-center rounded-xl border border-dashed border-black/15 bg-black/[0.02] text-xs text-ink/35 ${className}`}
+      className={`flex min-h-[90px] items-center justify-center rounded-xl border border-dashed border-black/15 bg-black/[0.02] text-xs text-fg-subtle ${className}`}
     >
     </aside>
   );

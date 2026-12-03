@@ -72,7 +72,7 @@ export function VoteButtons({ itemId, initialUp, initialDown, initialMyVote, dis
         </button>
         <button
           type="button"
-          className={`${base} ${shown.mine === 'DOWN' ? 'border-black/40 text-ink' : ''}`}
+          className={`${base} ${shown.mine === 'DOWN' ? 'border-black/40 text-fg' : ''}`}
           onClick={() => cast('DOWN')}
           disabled={disabled || busy}
           aria-pressed={shown.mine === 'DOWN'}

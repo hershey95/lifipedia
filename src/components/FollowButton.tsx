@@ -45,7 +45,7 @@ export function FollowButton({ themeSlug, initialFollowing, initialCount, thresh
         {following ? '팔로우 중' : '팔로우'} · {count.toLocaleString('ko-KR')}
       </button>
       {status === 'PROPOSED' ? (
-        <p className="text-xs text-ink/60">
+        <p className="text-xs text-fg-muted">
           {promoted ? '정식으로 승격되었습니다!' : `정식 승격까지 ${remaining}명 남았습니다.`}
         </p>
       ) : null}
