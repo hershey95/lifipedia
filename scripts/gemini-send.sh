@@ -26,7 +26,8 @@ if not isinstance(ts, list):
     print("orca terminal list 응답 이상: " + json.dumps(d, ensure_ascii=False)[:300], file=sys.stderr)
     sys.exit(0)
 for t in ts:
-    if t.get("agentIdentity") == "antigravity" and "/worktrees/Lifipedia/" in (t.get("worktreePath") or "") + "/":
+    # 영상 작업 안티(탭 이름에 "영상")는 정기 지시를 받지 않는다. 정기 작업 안티만 고른다.
+    if t.get("agentIdentity") == "antigravity" and "/worktrees/Lifipedia/" in (t.get("worktreePath") or "") + "/" and "영상" not in (t.get("title") or ""):
         print(t["handle"]); break
 ')
 [ -n "$HANDLE" ] || { echo "Gemini 터미널을 찾지 못함(Orca 미실행 또는 agy 세션 없음)"; exit 2; }
