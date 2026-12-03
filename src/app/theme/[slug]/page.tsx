@@ -283,7 +283,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
                 </div>
 
                 {ranked.length === 0 ? (
-                  <p className="card text-sm text-ink/60">
+                  <p className="card text-sm text-fg-muted">
                     아직 등록된 문서가 없습니다.{' '}
                     <Link href={`/theme/${theme.slug}/item/new`}>첫 문서를 작성해 보세요.</Link>
                   </p>
@@ -298,13 +298,13 @@ export default async function ThemePage({ params, searchParams }: Params) {
                           >
                             {entry.item.name}
                           </Link>
-                          <p className="text-xs text-ink/50">
+                          <p className="text-xs text-fg-subtle">
                             {entry.item.priceKrw ? `${entry.item.priceKrw.toLocaleString('ko-KR')}원 · ` : ''}
                             참여 {entry.breakdown.distinctVoters}명 · 점수 {entry.breakdown.score.toFixed(1)}
                           </p>
                         </div>
                         {entry.rank === 1 && entry.breakdown.isProvisional ? (
-                          <span className="chip bg-black/5 text-ink/50">미정</span>
+                          <span className="chip bg-black/5 text-fg-subtle">미정</span>
                         ) : null}
                       </li>
                     ))}
@@ -312,7 +312,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
                 )}
 
                 {ranked[0]?.breakdown.isProvisional ? (
-                  <p className="mt-1 text-xs text-ink/50">
+                  <p className="mt-1 text-xs text-fg-subtle">
                     참여자가 {RANKING_CONSTANTS.MIN_DISTINCT_VOTERS}명 미만이라 1위는 아직 &lsquo;미정&rsquo;입니다.
                   </p>
                 ) : null}
@@ -328,7 +328,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           {crumbs.length > 0 ? (
-            <nav aria-label="분류 경로" className="mb-1 text-xs text-ink/60">
+            <nav aria-label="분류 경로" className="mb-1 text-xs text-fg-muted">
               <Link href="/">홈</Link>
               {crumbs.map((c, i) => (
                 <span key={c.slug}>
@@ -346,8 +346,8 @@ export default async function ThemePage({ params, searchParams }: Params) {
             <h1 className="text-2xl font-extrabold">{theme.name}</h1>
             <StatusChip status={theme.status} />
           </div>
-          {theme.description ? <p className="mt-2 max-w-2xl text-ink/70">{theme.description}</p> : null}
-          <p className="mt-2 text-xs text-ink/50">
+          {theme.description ? <p className="mt-2 max-w-2xl text-fg">{theme.description}</p> : null}
+          <p className="mt-2 text-xs text-fg-subtle">
             {theme.category ? (
               <>
                 <Link href={`/themes?category=${encodeURIComponent(theme.category)}`}>#{theme.category}</Link> ·{' '}
@@ -387,14 +387,14 @@ export default async function ThemePage({ params, searchParams }: Params) {
       ) : null}
 
       {theme.status === 'DORMANT' ? (
-        <p className="card bg-black/[0.03] text-sm text-ink/70">
+        <p className="card bg-black/[0.03] text-sm text-fg">
           활동이 없어 휴면 처리된 {galleryName}입니다. 다시 팔로우가 모이면 활성화됩니다.
         </p>
       ) : null}
 
       {children.length > 0 ? (
         <nav aria-label="하위 분류" className="flex flex-wrap items-center gap-2 text-sm">
-          <span className="text-ink/60">하위 분류</span>
+          <span className="text-fg-muted">하위 분류</span>
           {children.map((c) => (
             <Link key={c.slug} href={`/theme/${c.slug}`} className="chip no-underline">
               {c.name}
@@ -564,7 +564,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
         <section className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <p className="flex flex-wrap items-center gap-2">
-              <span className="text-ink/60">정렬</span>
+              <span className="text-fg-muted">정렬</span>
               {(['hot', 'new', 'top'] as const).map((s) => (
                 <Link
                   key={s}
@@ -577,7 +577,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
               ))}
             </p>
             <p className="flex flex-wrap items-center gap-2">
-              <span className="text-ink/60">가격대</span>
+              <span className="text-fg-muted">가격대</span>
               {[null, ...TIERS].map((t) => (
                 <Link
                   key={t ?? 'all'}
@@ -590,16 +590,16 @@ export default async function ThemePage({ params, searchParams }: Params) {
               ))}
             </p>
           </div>
-          <p className="text-xs text-ink/50">인기 = 마지막 투표 시점의 점수입니다. 순위 탭과 순서가 다를 수 있습니다.</p>
+          <p className="text-xs text-fg-subtle">인기 = 마지막 투표 시점의 점수입니다. 순위 탭과 순서가 다를 수 있습니다.</p>
           {listItems.length === 0 ? (
-            <p className="card text-sm text-ink/60">
+            <p className="card text-sm text-fg-muted">
               아직 문서가 없습니다. <Link href={`/theme/${theme.slug}/item/new`}>첫 문서를 작성해 보세요.</Link>
             </p>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-sm">
                 <caption className="sr-only">{theme.name} 문서 목록</caption>
-                <thead className="text-left text-xs text-ink/60">
+                <thead className="text-left text-xs text-fg-muted">
                   <tr>
                     <th scope="col" className="py-1 pr-2">번호</th>
                     <th scope="col" className="py-1 pr-2">가격대</th>
@@ -612,11 +612,11 @@ export default async function ThemePage({ params, searchParams }: Params) {
                 <tbody className="divide-y divide-white/10">
                   {listItems.map((it, i) => (
                     <tr key={it.id}>
-                      <td className="py-2 pr-2 tabular-nums text-ink/50">{i + 1}</td>
+                      <td className="py-2 pr-2 tabular-nums text-fg-subtle">{i + 1}</td>
                       <td className="py-2 pr-2"><TierBadge tier={it.tier} /></td>
                       <td className="py-2 pr-2">
                         <Link href={`/theme/${theme.slug}/item/${it.slug}`} className="font-semibold">{it.name}</Link>{' '}
-                        <Link href={`/theme/${theme.slug}/item/${it.slug}/talk`} className="text-xs text-ink/50">
+                        <Link href={`/theme/${theme.slug}/item/${it.slug}/talk`} className="text-xs text-fg-subtle">
                           [{it._count.comments}]
                         </Link>
                       </td>
@@ -624,7 +624,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
                         {it.priceKrw ? `${it.priceKrw.toLocaleString('ko-KR')}원` : '-'}
                       </td>
                       <td className="py-2 pr-2 text-right tabular-nums">{it.upCount.toLocaleString('ko-KR')}</td>
-                      <td className="py-2 text-xs text-ink/60">{fmt(it.updatedAt)}</td>
+                      <td className="py-2 text-xs text-fg-muted">{fmt(it.updatedAt)}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -632,7 +632,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
             </div>
           )}
           {listItems.length >= LIST_MAX ? (
-            <p className="text-xs text-ink/50">상위 {LIST_MAX}개만 표시합니다.</p>
+            <p className="text-xs text-fg-subtle">상위 {LIST_MAX}개만 표시합니다.</p>
           ) : null}
         </section>
       ) : null}
@@ -646,16 +646,16 @@ export default async function ThemePage({ params, searchParams }: Params) {
             </Link>
           </div>
           {talkRows.length === 0 ? (
-            <p className="card text-sm text-ink/60">{bestOnly ?'아직 개념글이 없습니다.' : '아직 토론이 없습니다.'}</p>
+            <p className="card text-sm text-fg-muted">{bestOnly ?'아직 개념글이 없습니다.' : '아직 토론이 없습니다.'}</p>
           ) : (
             <ul className="flex flex-col divide-y divide-white/10 rounded-xl border border-white/10">
               {talkRows.map((c) => (
                 <li key={c.id} className="px-4 py-3 text-sm">
                   <Link href={`/theme/${theme.slug}/item/${c.item.slug}/talk`} className="font-semibold">{c.item.name}</Link>
-                  <span className="text-xs text-ink/50">
+                  <span className="text-xs text-fg-subtle">
                     {' '}· {c.author?.name ?? '탈퇴한 사용자'} · {fmt(c.createdAt)}
                   </span>
-                  <p className="mt-1 text-ink/70 [overflow-wrap:anywhere]">
+                  <p className="mt-1 text-fg [overflow-wrap:anywhere]">
                     {c.body.length > 120 ? `${c.body.slice(0, 120)}…` : c.body}
                   </p>
                 </li>
@@ -683,9 +683,9 @@ export default async function ThemePage({ params, searchParams }: Params) {
           <Link href="/recent" className="text-xs">전체 보기</Link>
         </div>
         {recent.length === 0 ? (
-          <p className="text-xs text-ink/50">아직 변경이 없습니다.</p>
+          <p className="text-xs text-fg-subtle">아직 변경이 없습니다.</p>
         ) : (
-          <ul className="flex flex-col gap-1 text-xs text-ink/70">
+          <ul className="flex flex-col gap-1 text-xs text-fg">
             {recent.map((r) => (
               <li key={r.id}>
                 <time dateTime={r.createdAt.toISOString()}>{fmt(r.createdAt)}</time> ·{' '}
@@ -705,7 +705,7 @@ function StatusChip({ status }: { status: 'PROPOSED' | 'ACTIVE' | 'DORMANT' }) {
   const map = {
     PROPOSED: ['제안됨', 'bg-mid/10 text-mid'],
     ACTIVE: ['정식', 'bg-budget/10 text-budget'],
-    DORMANT: ['휴면', 'bg-black/10 text-ink/50'],
+    DORMANT: ['휴면', 'bg-black/10 text-fg-subtle'],
   } as const;
   const [label, className] = map[status];
   return <span className={`chip ${className}`}>{label}</span>;

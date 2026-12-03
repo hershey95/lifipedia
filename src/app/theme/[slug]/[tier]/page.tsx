@@ -52,7 +52,7 @@ export default async function TierRankingPage({ params }: Params) {
 
   return (
     <div className="flex flex-col gap-6">
-      <nav className="text-sm text-ink/50">
+      <nav className="text-sm text-fg-subtle">
         <Link href="/themes">분류·상황 갤러리</Link> /<Link href={`/theme/${theme.slug}`}>{theme.name}</Link> /{' '}
         {TIER_LABELS[tierEnum]}
       </nav>
@@ -61,7 +61,7 @@ export default async function TierRankingPage({ params }: Params) {
         <h1 className="flex items-center gap-2 text-2xl font-extrabold">
           <TierBadge tier={tierEnum} /> {theme.name} · {TIER_LABELS[tierEnum]} 순위
         </h1>
-        <p className="mt-2 text-sm text-ink/60">
+        <p className="mt-2 text-sm text-fg-muted">
           현재 시점 기준 실시간 순위입니다. 오래된 추천은 점차 가벼워지고(반감기{' '}
           {RANKING_CONSTANTS.VOTE_HALF_LIFE_DAYS}일), 매달 1일에 지난달 Top이 아카이브에 박제됩니다.{' '}
           <Link href="/how-ranking-works">산정식 보기</Link>
@@ -79,7 +79,7 @@ export default async function TierRankingPage({ params }: Params) {
       <AdSlot slot="theme-top" />
 
       {ranked.length === 0 ? (
-        <p className="card text-sm text-ink/60">
+        <p className="card text-sm text-fg-muted">
           아직 이 가격대에 등록된 항목이 없습니다.{' '}
           <Link href={`/theme/${theme.slug}/item/new`}>첫 항목을 작성해 보세요.</Link>
         </p>
@@ -87,7 +87,7 @@ export default async function TierRankingPage({ params }: Params) {
         <ol className="flex flex-col gap-3">
           {ranked.map((entry) => (
             <li key={entry.item.id} className="card flex flex-col gap-3 sm:flex-row sm:items-center">
-              <span className="w-8 shrink-0 text-2xl font-extrabold text-ink/25">{entry.rank}</span>
+              <span className="w-8 shrink-0 text-2xl font-extrabold text-fg-subtle">{entry.rank}</span>
 
               <div className="min-w-0 flex-1">
                 <Link
@@ -96,8 +96,8 @@ export default async function TierRankingPage({ params }: Params) {
                 >
                   {entry.item.name}
                 </Link>
-                <p className="mt-1 line-clamp-2 text-sm text-ink/60">{entry.item.description}</p>
-                <p className="mt-1 text-xs text-ink/50">
+                <p className="mt-1 line-clamp-2 text-sm text-fg-muted">{entry.item.description}</p>
+                <p className="mt-1 text-xs text-fg-subtle">
                   {entry.item.priceKrw ? `${entry.item.priceKrw.toLocaleString('ko-KR')}원 · ` : ''}
                   참여 {entry.breakdown.distinctVoters}명 · 유효 찬성비 {(entry.breakdown.upRatio * 100).toFixed(0)}%
                 </p>
@@ -105,7 +105,7 @@ export default async function TierRankingPage({ params }: Params) {
 
               <div className="shrink-0 text-right">
                 <p className="text-lg font-bold tabular-nums">{entry.breakdown.score.toFixed(1)}</p>
-                <p className="text-xs text-ink/45">점수</p>
+                <p className="text-xs text-fg-subtle">점수</p>
               </div>
             </li>
           ))}
@@ -113,13 +113,13 @@ export default async function TierRankingPage({ params }: Params) {
       )}
 
       {ranked[0]?.breakdown.isProvisional ? (
-        <p className="text-sm text-ink/55">
+        <p className="text-sm text-fg-muted">
           참여자가 {RANKING_CONSTANTS.MIN_DISTINCT_VOTERS}명 미만인 가격대의 Top 1은 &lsquo;미정&rsquo;으로 둡니다.
           소수의 표로 1위가 정해지는 것을 막기 위한 장치입니다.
         </p>
       ) : null}
 
-      <p className="text-xs text-ink/40">집계 시각 {monthKey(new Date())} 기준 실시간</p>
+      <p className="text-xs text-fg-subtle">집계 시각 {monthKey(new Date())} 기준 실시간</p>
 
       <AdSlot slot="item-bottom" />
     </div>

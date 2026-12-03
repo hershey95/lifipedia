@@ -83,17 +83,17 @@ export default async function HistoryPage({ params, searchParams }: Params) {
 
   return (
     <div className="flex flex-col gap-6">
-      <nav className="text-sm text-ink/50">
+      <nav className="text-sm text-fg-subtle">
         <Link href={`/theme/${item.theme.slug}`}>{item.theme.name}</Link> /{' '}
         <Link href={base}>{item.name}</Link> / 편집 이력
       </nav>
 
       <header>
         <h1 className="text-2xl font-extrabold">{item.name} — 편집 이력</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-fg-muted">
           누가 무엇을 바꿨는지 전부 공개됩니다. 현재 리비전 {item.revision}.
         </p>
-        {revertNote ? <p className="mt-1 text-xs text-ink/50">{revertNote}</p> : null}
+        {revertNote ? <p className="mt-1 text-xs text-fg-subtle">{revertNote}</p> : null}
       </header>
 
       {compare ? (
@@ -115,7 +115,7 @@ export default async function HistoryPage({ params, searchParams }: Params) {
       <form method="get" className="flex min-w-0 flex-col gap-4">
         <div>
           <button type="submit" className="btn-primary">선택한 두 리비전 비교</button>
-          <span className="ml-2 text-xs text-ink/50">왼쪽(from)과 오른쪽(to)에서 하나씩 고릅니다.</span>
+          <span className="ml-2 text-xs text-fg-subtle">왼쪽(from)과 오른쪽(to)에서 하나씩 고릅니다.</span>
         </div>
         <ol className="flex flex-col gap-4">
           {item.edits.map((edit, i) => {
@@ -141,9 +141,9 @@ export default async function HistoryPage({ params, searchParams }: Params) {
                     {tags.map((tag) => (
                       <span key={tag} className="chip ml-2 bg-warn-bg text-warn-fg">{tag}</span>
                     ))}
-                    {edit.summary ? <span className="ml-2 font-normal text-ink/70">{edit.summary}</span> : null}
+                    {edit.summary ? <span className="ml-2 font-normal text-fg">{edit.summary}</span> : null}
                   </h2>
-                  <p className="text-xs text-ink/50">
+                  <p className="text-xs text-fg-subtle">
                     {edit.editor ? (
                       <Link href={`/u/${edit.editor.id}`}>{edit.editor.name ?? '이름 없음'}</Link>
                     ) : (

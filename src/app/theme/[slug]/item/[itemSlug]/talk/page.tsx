@@ -51,20 +51,20 @@ export default async function TalkPage({ params, searchParams }: Params) {
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
-      <nav className="text-sm text-ink/50">
+      <nav className="text-sm text-fg-subtle">
         <Link href={`/theme/${item.theme.slug}`}>{item.theme.name}</Link> /{' '}
         <Link href={`/theme/${item.theme.slug}/item/${item.slug}`}>{item.name}</Link> / 토론
       </nav>
 
       <header>
         <h1 className="text-2xl font-extrabold">{item.name} — 토론</h1>
-        <p className="mt-1 text-sm text-ink/60">
+        <p className="mt-1 text-sm text-fg-muted">
           편집 근거를 설명하거나 다른 의견에 반박하는 곳입니다. 본문 편집은 문서에서 직접 해 주세요.
         </p>
       </header>
 
       <nav aria-label="정렬" className="flex flex-wrap items-center gap-3 text-sm">
-        <span className="text-ink/60">정렬</span>
+        <span className="text-fg-muted">정렬</span>
         {(['best', 'new', 'old'] as const).map((s) => (
           <Link
             key={s}
@@ -96,7 +96,7 @@ export default async function TalkPage({ params, searchParams }: Params) {
         }))}
       />
       {item.comments.length >= COMMENT_RULES.MAX_PER_ITEM_FETCH ? (
-        <p className="text-xs text-ink/50">오래된 {COMMENT_RULES.MAX_PER_ITEM_FETCH}개까지만 표시합니다.</p>
+        <p className="text-xs text-fg-subtle">오래된 {COMMENT_RULES.MAX_PER_ITEM_FETCH}개까지만 표시합니다.</p>
       ) : null}
     </div>
   );

@@ -41,7 +41,7 @@ export function TalkThread({ itemId, comments }: { itemId: string; comments: Tal
       <ul className={depth === 0 ? 'flex flex-col gap-3' : 'mt-3 flex flex-col gap-3 border-l border-black/10 pl-4'}>
         {list.map((comment) => (
           <li key={comment.id} id={`c-${comment.id}`} className={depth === 0 ? 'card' : ''}>
-            <p className="text-xs text-ink/50">
+            <p className="text-xs text-fg-subtle">
               {comment.authorId ? (
                 <Link href={`/u/${comment.authorId}`}>{comment.authorName}</Link>
               ) : (
@@ -90,7 +90,7 @@ export function TalkThread({ itemId, comments }: { itemId: string; comments: Tal
     <div className="flex flex-col gap-6">
       <CommentForm itemId={itemId} parentId={null} />
       {comments.length === 0 ? (
-        <p className="card text-sm text-ink/60">아직 토론이 없습니다. 첫 의견을 남겨 주세요.</p>
+        <p className="card text-sm text-fg-muted">아직 토론이 없습니다. 첫 의견을 남겨 주세요.</p>
       ) : (
         renderLevel(null, 0)
       )}

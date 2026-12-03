@@ -40,7 +40,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="text-2xl font-extrabold">분류·상황 갤러리</h1>
-          <p className="mt-1 text-sm text-ink/60">상황 갤러리는 수요가 모이면 유기적으로 생겨나고 승격됩니다.</p>
+          <p className="mt-1 text-sm text-fg-muted">상황 갤러리는 수요가 모이면 유기적으로 생겨나고 승격됩니다.</p>
         </div>
         <Link href="/themes/new" className="btn-primary no-underline">상황 갤러리 제안</Link>
       </header>
@@ -60,18 +60,18 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
         )}
       </nav>
 
-      {category && themes.length === 0 ? <p className="card text-sm text-ink/60">이 분류에 해당하는 분류·상황 갤러리가 없습니다.</p> : null}
+      {category && themes.length === 0 ? <p className="card text-sm text-fg-muted">이 분류에 해당하는 분류·상황 갤러리가 없습니다.</p> : null}
 
       {SECTIONS.map((section) => {
         const list = themes.filter((theme) => theme.status === section.status);
         return (
           <section key={section.status}>
             <h2 className="text-lg font-bold">
-              {section.title} <span className="text-sm font-normal text-ink/40">{list.length}</span>
+              {section.title} <span className="text-sm font-normal text-fg-subtle">{list.length}</span>
             </h2>
-            <p className="mb-3 text-sm text-ink/55">{section.hint}</p>
+            <p className="mb-3 text-sm text-fg-muted">{section.hint}</p>
             {list.length === 0 ? (
-              <p className="card text-sm text-ink/60">아직 없습니다.</p>
+              <p className="card text-sm text-fg-muted">아직 없습니다.</p>
             ) : (
               <ul className="grid gap-3 sm:grid-cols-2">
                 {list.map((theme) => {
@@ -80,9 +80,9 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
                     <li key={theme.slug} className="card">
                       <Link href={`/theme/${theme.slug}`} className="font-semibold no-underline">{theme.name}</Link>
                       {theme.description ? (
-                        <p className="mt-1 line-clamp-2 text-sm text-ink/60">{theme.description}</p>
+                        <p className="mt-1 line-clamp-2 text-sm text-fg-muted">{theme.description}</p>
                       ) : null}
-                      <p className="mt-2 text-xs text-ink/50">
+                      <p className="mt-2 text-xs text-fg-subtle">
                         팔로워 {theme.followerCount.toLocaleString('ko-KR')} · 항목 {theme._count.items.toLocaleString('ko-KR')}
                       </p>
                       {theme.status === 'PROPOSED' ? (
@@ -90,7 +90,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
                           <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/10">
                             <div className="h-full bg-accent" style={{ width: `${progress.ratio * 100}%` }} />
                           </div>
-                          <p className="mt-1 text-xs text-ink/50">승격까지 {progress.remaining}명</p>
+                          <p className="mt-1 text-xs text-fg-subtle">승격까지 {progress.remaining}명</p>
                         </div>
                       ) : null}
                     </li>

@@ -122,7 +122,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
           <Link href="/contribute">기여할 거리</Link>
         </p>
       ) : null}
-      <nav aria-label="경로" className="text-sm text-ink/60">
+      <nav aria-label="경로" className="text-sm text-fg-muted">
         {item.theme.category ? (
           <Link href={`/themes?category=${encodeURIComponent(item.theme.category)}`}>{item.theme.category}</Link>
         ) : (
@@ -147,7 +147,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
               <Link href="/how-ranking-works#protection">보호 규칙</Link>
             </p>
           )}
-          <p className="mt-2 text-sm text-ink/55">
+          <p className="mt-2 text-sm text-fg-muted">
             {item.priceKrw ? `${item.priceKrw.toLocaleString('ko-KR')}원 · ` : ''}
             리비전 {item.revision} · 작성 {item.createdBy?.name ?? '작성자 정보 없음'} ·{' '}
             <Link href={`/theme/${item.theme.slug}/item/${item.slug}/history`}>
@@ -219,11 +219,11 @@ export default async function ItemPage({ params, searchParams }: Params) {
                 {backlinks.map((b) => (
                   <li key={`${b.theme.slug}/${b.slug}`}>
                     <Link href={`/theme/${b.theme.slug}/item/${b.slug}`}>{b.name}</Link>
-                    <span className="ml-2 text-xs text-ink/50">{b.theme.name}</span>
+                    <span className="ml-2 text-xs text-fg-subtle">{b.theme.name}</span>
                   </li>
                 ))}
               </ul>
-              <p className="mt-2 text-xs text-ink/50">역링크 수는 점수·인기에 반영되지 않습니다.</p>
+              <p className="mt-2 text-xs text-fg-subtle">역링크 수는 점수·인기에 반영되지 않습니다.</p>
             </Section>
           ) : null}
 
@@ -241,13 +241,13 @@ export default async function ItemPage({ params, searchParams }: Params) {
                 <Image src={item.imageUrl} alt={item.name} fill className="object-contain" unoptimized />
               </div>
             ) : null}
-            <dl className="flex flex-col gap-1 text-xs text-ink/60">
+            <dl className="flex flex-col gap-1 text-xs text-fg-muted">
               <Row label="가격대" value={TIER_LABELS[item.tier]} />
               <Row label="가격" value={item.priceKrw ? `${item.priceKrw.toLocaleString('ko-KR')}원` : '-'} />
               <Row label="참여자" value={`${breakdown.distinctVoters}명`} />
               <Row label="점수" value={breakdown.score.toFixed(1)} />
             </dl>
-            <details className="text-xs text-ink/60">
+            <details className="text-xs text-fg-muted">
               <summary className="cursor-pointer font-semibold">점수 상세</summary>
               <dl className="mt-2 flex flex-col gap-1">
                 <Row label="유효 찬성" value={breakdown.effectiveUp.toFixed(2)} />
@@ -287,12 +287,12 @@ export default async function ItemPage({ params, searchParams }: Params) {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-2 text-xs text-ink/60">
+                <p className="mt-2 text-xs text-fg-muted">
                   구매는 외부 사이트에서 이루어집니다. Lifipedia 는 결제를 취급하지 않습니다.
                 </p>
               </div>
             ) : null}
-            <p className="text-xs text-ink/60">
+            <p className="text-xs text-fg-muted">
               모든 항목은 공개된 동일한 식으로 계산됩니다. <Link href="/how-ranking-works">산정 방식</Link>
             </p>
           </div>

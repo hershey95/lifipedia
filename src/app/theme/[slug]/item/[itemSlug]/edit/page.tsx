@@ -55,12 +55,12 @@ export default async function EditItemPage({ params }: { params: Promise<{ slug:
 
   return (
     <div className="mx-auto max-w-3xl">
-      <nav className="text-sm text-ink/50">
+      <nav className="text-sm text-fg-subtle">
         <Link href={`/theme/${item.theme.slug}`}>{item.theme.name}</Link> /{' '}
         <Link href={`/theme/${item.theme.slug}/item/${item.slug}`}>{item.name}</Link> / 편집
       </nav>
       <h1 className="mt-2 text-2xl font-extrabold">{item.name} 편집</h1>
-      <p className="mt-1 text-sm text-ink/60">
+      <p className="mt-1 text-sm text-fg-muted">
         리비전 {item.revision} 기준으로 편집합니다. 저장하는 사이 다른 사람이 같은 항목을 고치면
         충돌을 알려드리고, 서로 다른 항목만 고쳤다면 자동으로 병합됩니다.
       </p>
