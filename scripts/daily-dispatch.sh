@@ -34,6 +34,17 @@ log "dispatch done status=$STATUS"
 
 # 영상 안티(탭 이름에 "영상")에게 오늘 할 일(docs/reviews/video/NEXT.md)을 Orca 메일로 보낸다. 기다리지 않는다.
 if [ "${DRY:-0}" != 1 ] && [ -f "$WORK/docs/reviews/video/NEXT.md" ]; then
+  # 발신자(--from)는 Orca 밖에서 실행되면 필요하다. 대화형 Claude 터미널을 발신자로 쓰므로 영상 안티의 답장은 그 터미널로 간다.
+  CH=$(orca terminal list --json 2>/dev/null | python3 -c '
+import json, sys
+try:
+    r = json.load(sys.stdin).get("result", {})
+except Exception:
+    sys.exit(0)
+for t in r.get("terminals", []):
+    if t.get("agentIdentity") == "claude" and "/worktrees/Lifipedia/" in (t.get("worktreePath") or "") + "/":
+        print(t["handle"]); break
+')
   VH=$(orca terminal list --json 2>/dev/null | python3 -c '
 import json, sys
 try:
@@ -44,10 +55,10 @@ for t in r.get("terminals", []):
     if t.get("agentIdentity") == "antigravity" and "/worktrees/Lifipedia/" in (t.get("worktreePath") or "") + "/" and "영상" in (t.get("title") or ""):
         print(t["handle"]); break
 ')
-  if [ -n "$VH" ]; then
-    orca orchestration send --to "$VH" --type dispatch --subject "일일 영상 지시 $DATE" --body-file "$WORK/docs/reviews/video/NEXT.md" --json >> "$LOG" 2>&1 && log "영상 안티에게 지시 전달: $VH" || log "영상 안티 전달 실패"
+  if [ -n "$VH" ] && [ -n "$CH" ]; then
+    orca orchestration send --from "$CH" --to "$VH" --type dispatch --subject "일일 영상 지시 $DATE" --body-file "$WORK/docs/reviews/video/NEXT.md" --json >> "$LOG" 2>&1 && log "영상 안티에게 지시 전달: $VH" || log "영상 안티 전달 실패"
   else
-    log "영상 안티 터미널 없음(탭 이름 '안티-영상' 확인)"
+    log "영상 안티 전달 건너뜀: 영상 안티 터미널(탭 이름 '안티-영상')=${VH:-없음}, Claude 발신 터미널=${CH:-없음}"
   fi
 fi
 
