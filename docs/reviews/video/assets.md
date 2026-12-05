@@ -1,27 +1,36 @@
-# 캠핑·차박 전기 영상 공식 소스 수집 목록 (`assets.md`)
+# 캠핑·차박 전기 영상 공식 소스 및 제작 자산 목록 (`assets.md`)
 
 > **로컬 저장 폴더** (git 커밋 제외): `/Users/macmini/Movies/lifipedia-video-assets/camping-power/`
-> **수집일**: 2026-12-05
+> **최종 갱신**: 2026-12-05 (사용자 지시로 Lifipedia 화면 녹화 생략 → 공식 영상 다운로드 + `edge-tts` + 4K 자체 그래픽으로 Gap 없이 완성)
 > **저작권 고지**: 사진·영상 저작권은 각 제조사(Anker Korea, EcoFlow, Jackery)에 있음.
 
 ---
 
-## 1. 수집 완료 파일 목록
+## 1. 공식 사진·영상 소스 (다운로드 완료)
 
-| 구분 | 로컬 파일명 | 용도 (샷 번호) | 파일 크기 | 원본 출처 URL |
-| :--- | :--- | :--- | :---: | :--- |
-| **저가 (A1695)** | `anker_a1695_main.jpg` | S01, S03, S04, S05 (Ken Burns 줌·패닝) | `100,133 bytes` (~98 KB) | `https://ankerkorea.co.kr/web/product/big/202607/e818e0c9ac6d34304ba5e7727d962879.jpg` (페이지: `https://ankerkorea.co.kr/product/detail.html?product_no=30`) |
-| **중가 (RIVER 2)** | `ecoflow_river2_main.webp` | S07 (제품 사진 + 스펙 카드) | `146,820 bytes` (~143 KB) | `https://cdn.shopify.com/s/files/1/0611/8024/8233/products/power-station-portatile-river-2-ecoflow-38454370697457_1500x_73761fbd-5c71-4e43-aac0-b447d52cf51a.webp?v=1761186024` (페이지: `https://kr.ecoflow.com/products/river-2-portable-power-station`) |
-| **중가 (RIVER 2)** | `ecoflow_river2_clip1.mp4` | S01, S06, S08 (공식 홍보 영상) | `7,382,848 bytes` (~7.0 MB) | `https://cdn.shopify.com/videos/c/o/v/67dd2855649e4e7d841715ce53aa425c.mp4` |
-| **중가 (RIVER 2)** | `ecoflow_river2_clip2.mp4` | S06, S08 (공식 홍보 영상) | `623,590 bytes` (~609 KB) | `https://cdn.shopify.com/videos/c/o/v/f95d4b4be2d7461d842a80a705f24e67.mp4` |
-| **고가 대안 (Jackery)** | `jackery_1000plus_main.webp` | S11 (대안 1컷) | `82,765 bytes` (~81 KB) | `https://www.jackery.com/cdn/shop/files/jackery-portable-power-station-explorer-1000-plus-8235297.webp?v=1787333664` (페이지: `https://www.jackery.com/products/jackery-explorer-1000-plus-portable-power-station`) |
+| 구분 | 로컬 파일명 | 규격 / 용도 | 원본 출처 URL |
+| :--- | :--- | :--- | :--- |
+| **저가 (A1695)** | `anker_a1695_main.jpg` | `1024×1024` (S01, S03, S05, 숏폼) | `https://ankerkorea.co.kr/web/product/big/202607/e818e0c9ac6d34304ba5e7727d962879.jpg` |
+| **중가 (RIVER 2)** | `ecoflow_river2_main.png` (`.webp`) | `1500×1500` (S08) | `https://kr.ecoflow.com/products/river-2-portable-power-station` |
+| **중가 (RIVER 2)** | `ecoflow_river2_clip1.mp4` | `3840×2160` 4K, 3.04s (S01, S06, 숏폼) | `https://cdn.shopify.com/videos/c/o/v/67dd2855649e4e7d841715ce53aa425c.mp4` |
+| **중가 (RIVER 2)** | `ecoflow_river2_clip2.mp4` | `2300×1080`, 1.64s (S06) | `https://cdn.shopify.com/videos/c/o/v/f95d4b4be2d7461d842a80a705f24e67.mp4` |
+| **고가 (DELTA 2 Max)** | `ecoflow_delta2max_official.mp4` | `1920×1080` 30fps, 137.1s (S01, S09, 숏폼) | `https://www.youtube.com/watch?v=VX5w3uIldNg` (EcoFlow US 공식 페이지 임베드) |
+| **고가 대안 (Jackery)** | `jackery_1000plus_main.png` (`.webp`) | `1600×1600` (보조 스틸) | `https://www.jackery.com/products/jackery-explorer-1000-plus-portable-power-station` |
+| **고가 대안 (Jackery)** | `jackery_1000plus_official.mp4` | `1920×1080` 60fps, 1058.6s (S11) | `https://www.youtube.com/watch?v=bxTwN-V5kxw` (Jackery 공식 페이지 임베드) |
 
 ---
 
-## 2. 미확인 / 추가 확보 필요 항목
+## 2. 자체 제작 4K 그래픽 (`graphics/`) & `edge-tts` 오디오 (`tts/`)
 
-| 구분 | 항목 | 상태 | 사유 및 대안 |
-| :--- | :--- | :---: | :--- |
-| **고가 (DELTA 2 Max)** | 공식 이미지·MP4 직접 파일 | **미확인** | `kr.ecoflow.com/products/delta-2-max-portable-power-station.json` 404 및 `kr.ecoflow.com` 429 제한으로 직접 다운로드 중단. US 공식 페이지(`https://www.ecoflow.com/us/delta-2-max-portable-power-station`)의 YouTube 임베드(`VX5w3uIldNg`)만 확인됨. **S09~S11은 Lifipedia 문서 화면 녹화 + 자체 제작 그래픽으로 우선 구성하고, 필요 시 사용자가 공식 페이지에서 이미지 1~2장 수동 저장.** |
-| **전 공통** | Lifipedia 화면 녹화 (`camping-power`, `camping`) | **직접 녹화 필요** | S02, S04, S07, S10 구간용 로컬 화면 녹화 (`4K/Retina`) |
-| **전 공통** | AI 보이스(TTS) 오디오 파일 | **생성 필요** | `docs/reviews/video/script-draft.md` 기준 약 3분 22초 분량 |
+* **4K 그래픽 (`3840×2160` PNG, Headless Chrome 렌더링)**:
+  * `opening_lineup.png` (S02) · `spec_a1695.png` (S04) · `spec_river2.png` (S07) · `spec_delta2max.png` (S10) · `safety_warning.png` (S12) · `summary_table.png` (S13)
+* **`edge-tts` 한국어 내레이션 (`ko-KR-SunHiNeural`, `48kHz stereo WAV`, `-14 LUFS` 정규화)**:
+  * 롱폼 6트랙 (`01_opening.wav` 19.42s ~ `06_outro.wav` 24.55s, 총 **211.0s**)
+  * 숏폼 1트랙 (`short_all.wav` **49.82s**)
+
+---
+
+## 3. Final Cut Pro 타임라인 (`.fcpxml` v1.10, Gap 없음)
+
+* **롱폼 (4K 30fps, 3분 31초)**: `/Users/macmini/Movies/lifipedia-video-assets/camping-power/camping-power-3way-longform.fcpxml`
+* **숏폼 (9:16 `1080×1920` 30fps, 50초)**: `/Users/macmini/Movies/lifipedia-video-assets/camping-power/camping-power-3way-shortform.fcpxml`
