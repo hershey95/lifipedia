@@ -1,7 +1,43 @@
 # BACKLOG (Claude 관리, 토요일 격차 분석으로 갱신)
 > 4주 통합 로드맵: `docs/design/ROADMAP.md` (W43~W46), 진행: `docs/design/PROGRESS.md`. 아래는 로드맵 밖 항목과 격차 분석 결과.
 > 우선순위 P0 즉시 / P1 2주 / P2 분기. 규모 S<½일, M 1~2일, L 3일+.
-> 최종 갱신: 2026-11-28 (격차 분석, 코드 미수정. 근거는 파일:줄). **11-28 절이 최신이다.** 11-21 이전 절은 이력이며, 낡은 항목은 11-28 절 "이전 항목 상태"에서 정정한다.
+> 최종 갱신: 2026-12-05 (격차 분석, 코드 미수정. 근거는 파일:줄). **12-05 절이 최신이다.** 11-28 이전 절은 이력이며, 낡은 항목은 최신 절 "이전 항목 상태"에서 정정한다.
+
+## 격차 분석 2026-12-05 (W50 토요일)
+Read/Grep/Glob 으로 대조했다. `tsc`·`vitest`·`build` 는 이 세션에서 돌리지 않았다(12-04 회고의 통과 기록: HEAD `85600f9`, 415건). 화면은 보지 않았다. `ref-*.md` 는 11-28 대조 결과를 이어받고 다시 읽지 않았다. W51 큐(E1·S·K③④·W3 목록·W5-6, `PROGRESS.md:89~91,101~103`)는 다시 적지 않는다.
+
+### 이전 항목 상태 (11-28 대비 정정)
+- **해결(W50):** `//host` 링크·본문 링크 차단(L), `safeDecode`(A, `src` 사용 확인), "테마" 문구(화면 `.tsx` 0건. `src` 전체 16건은 모두 API·lib 문자열이라 아래 P2), `.dockerignore` `**/*.db`(`.dockerignore:16`), 안 쓰는 컴포넌트 5개 삭제, `ink` 104→32곳·7파일(`how-ranking-works` 13, `rankings`·`search` 각 6, `ItemForm` 3 외. K ③④ 대상), 신고 사유 AI 생성(D), `jury-rules.ts`(E0).
+- **그대로:** 신고 처리 수단 없음(아래 P0), 처리방침·약관 라우트 0(`src/app/{privacy,terms,policy,legal}*` Glob 0건), `Item.sources`·`tags` 컬럼 없음(`schema.prisma` grep 0건), 모바일 검색 진입점 없음(`Header.tsx:35` `hidden sm:block`), `/recent`·`/contribute` 모바일 숨김(`Header.tsx:52,67`), CSP `'unsafe-inline'`(`next.config.mjs:19~20`), `loading.tsx` 0개, OAuth 토큰 비우는 코드 0건(`src` grep 0건), 라우트 테스트 reports 만 있고 follow·search·cron 은 파일 없음(`tests/` Glob).
+- **정정:** 11-28 의 "`WikiTextRenderer` 사용처 홈·편집 미리보기"는 여전히 맞다(`page.tsx:207`, `MarkdownEditor.tsx:201`). 안 쓰는 컴포넌트가 삭제돼 사용처는 둘뿐이다.
+
+### P0
+- **[P0·M] 신고 처리 수단 없음(5주째).** `isRemoved: true` 를 쓰는 코드는 `src` 전체 grep 0건(전부 `select`). D 로 "AI 생성" 사유가 늘어 신고가 더 쌓인다(`api/reports/route.ts`). E1 은 `db:push` 시점 사용자 확인 대기(`PROGRESS.md:89`). E1 이 W51 월을 넘기면 임시 수단(DB 직접 수정 절차를 `takedown.md` 에 적고 한 번 시험)을 정한다.
+- **[P0·S·사용자] 처리방침·약관 없음.** 운영자 사실 4가지 대기. 공개 운영 전 필수. OAuth 로 개인정보 수집 중(`src/lib/auth.ts`).
+
+### P1
+- **[P1·S] `[[위키링크]]` 렌더러가 둘이다**(11-28 에서 이월). 홈(`src/app/page.tsx:207`)과 **편집 미리보기**(`MarkdownEditor.tsx:201`)가 옛 `WikiTextRenderer`(`WikiLink.tsx:17`)를 써서 저장 뒤 화면과 달라진다. 삭제로 사용처가 둘로 줄었으니 `wikiLinksToMarkdown` 경로로 바꾸고 `WikiLink.tsx` 를 지우면 끝난다(S, 삭제는 사용자 확인). S(각주) 전에 하면 미리보기에서 각주도 맞게 보인다.
+- **[P1·S] 모바일 검색·탐색 진입 없음**(TD-4, 위 "그대로"). `/recent`·`/contribute` 도 `md` 미만에서 숨는다. 햄버거나 하단 링크 한 줄이면 된다. 화면 확인은 V 와 같이.
+- **[P1·S] `/contribute` 안내문이 낡아 간다.** "다음 주에 추가합니다"(`contribute/page.tsx:76`)가 W51 W3 목록 3종 전에는 한 주 뒤로 미뤄진 채 남는다. 날짜 없는 문구("준비 중")로 바꾼다.
+- **[P1·S] 쓰기 라우트 Origin 검사 없음**(`ref-security.md:358`). `src/lib/api.ts` grep 0건. 처리방침·NAS 공개 전에 한 함수로 막는다.
+- **[P1·S·사용자] OAuth 토큰이 DB 에 남는다**(`auth.ts:25` `PrismaAdapter`, `schema.prisma:68~73`). 설계서 6절 결정 대기.
+- **[P1·S] 남은 라우트 테스트**: follow·search·`cron/snapshot`(cron 은 인증 거부 먼저). 토론 라우트 422 전용 테스트(12-04 회고 1절 B).
+- **[P1·S] 투표 한도 합산 3중 복사**(`talk/[commentId]/vote`·`posts/[id]/vote`·`post-comments/[id]/vote`). E1 이 모델을 더하기 전에 공용 함수로.
+- **[P1·M] `docker compose` 가 `prisma db push` 로 스키마를 반영**(`docker-compose.yml:17`, `migrations/` 없음). E1·S 스키마가 이 경로로 NAS 에 들어간다. 배포 전 백업 단계를 절차 문서에 넣는다.
+- **[P1·M·사용자] 육안 확인 4주째 없음**(회고 3.1). V 의 선행 G-대화형 ②③(`PROGRESS.md:65`). 이 항목이 L·C·K 세 작업의 검증 부채를 쥐고 있다.
+
+### P2
+- **[P2·S] API·lib 문구의 "테마" 16건**(`api/items/route.ts`, `api/search/route.ts`, `api/themes/**`, `lib/abuse.ts` 2, `lib/tier.ts` 외). 화면에 노출되는 오류 문구부터.
+- **[P2·S] `ink` 32곳 중 `how-ranking-works` 13곳이 한 파일.** K ③에서 먼저. 끝나면 가드 1번은 육안 확인 뒤(회고 4.3).
+- **[P2·S] 무인 점검 도구 부채**: `collect-facts.py` 이스케이프 오탐(`\n`↔`\\n`)·`KeyError: 'items'`·파일별 요약 출력(12-04 과제 3). `scripts/` 수정이라 대화형만.
+- **[P2·S] 11-28 P2 이월 유지**: GLOSSARY "토막 문서"·"기여할 거리" 중복 정의, 스냅샷 과거 기간 덮어쓰기(`snapshot.ts:80`), 검색 API 요청 제한 없음(`api/search/route.ts`), `FollowButton` `useOptimistic` 미적용, 계정 삭제·내보내기, 접근성(본문 바로가기·`focus-visible`·`aria-live`), 대비 테스트, 성능 예산, 충돌 해결 화면, 분류 태그·말머리, 필드별 단어 diff·가격 파서, Playwright, `vid` 서명, 보호 중 문서 목록.
+- **[P2·S] 콘텐츠 운영**: 디시인사이드 인용 2건 삭제 결정(8일째), 코스트코 재고 확인, 영상 안티 산출물·메일 확인(회고 3.2). 코드 격차가 아니라 사용자·대화형 과제로 기록만 한다.
+
+### 권고 (12/6 토·W51 설계)
+1. E1 `db:push` 시점을 월요일 전에 확정한다. 안 되면 임시 DB 로 코드만 하고 `dev.db` 미반영을 적는다.
+2. 렌더러 통일(P1 첫 항목)을 S 앞 한 칸에 끼운다. 규모 S.
+3. Origin 검사와 투표 한도 공용 함수를 E1 앞 반 칸으로 둔다. 둘 다 S.
+4. V 의 선행을 대화형 한 번으로 푼다. 이 세션 이후 K ③④ 가드·`ink` 삭제를 육안 확인 뒤로 둔다.
 
 ## 격차 분석 2026-11-28 (W49 토요일)
 코드를 Read/Grep 과 `git ls-files` 로 대조했다. `tsc`·`vitest`·`build`·화면은 돌리거나 보지 않았다. `ref-*.md` 는 로드맵·부채 표만 대조했다(아래 "ref-* 대조". 설계 본문 전체는 읽지 않음).
