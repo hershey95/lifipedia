@@ -21,3 +21,4 @@
 - **로컬 커밋까지만**, push 금지, "push 완료"라고 쓰지 않는다. 브랜치는 `content/2026-10-09-camping-2` 유지.
 - 콘텐츠 커밋 전: `npm run content:check -- content/<파일>.json` 오류 0, `python3 scripts/collect-facts.py content/<파일>.json` NOT_FOUND 0 을 직접 실행해 결과 숫자를 답신에 적는다. 확인하지 않은 값·가격·인용을 쓰지 않는다. 콘텐츠 규칙 전문: `docs/CONTENT_RESEARCH_GUIDELINE.md`.
 - 요청 파일마다 답신(`<요청 이름>-reply.md`)에 커밋 해시, 처리 항목, 열어 본 URL / 못 연 URL, 못 한 일과 이유를 쓴다.
+- **자동 확인이 막힌 URL(SKIP_ROBOTS·403·JS 렌더링)**: 사용자가 2026-12-05 에 상시 허용했다. 바로 "못 엶"으로 두지 말고 Orca 내장 브라우저(`orca-cli`: tab create → snapshot → tab close)로 직접 열어 확인한다. 조건: 사람이 읽는 속도로 필요한 페이지만 열고(대량·반복 수집 금지), CAPTCHA·로그인 장벽이 나오면 즉시 중단하고 "못 엶"으로 기록한다. 답신에 어떤 URL 을 브라우저로 열었는지 적는다.
