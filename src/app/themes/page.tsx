@@ -27,7 +27,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
     orderBy: { category: 'asc' },
   });
   const themes = await prisma.theme.findMany({
-    where: category ? { category } : {},
+    where: category ? { category, kind: 'SITUATION' } : { kind: 'SITUATION' }, // 분류 갤러리(169개)는 홈 '제품 분류'에서 대→중→소로 찾는다
     orderBy: [{ followerCount: 'desc' }, { createdAt: 'desc' }],
     select: {
       slug: true, name: true, description: true, status: true,

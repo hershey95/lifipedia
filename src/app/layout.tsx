@@ -29,7 +29,7 @@ const HUB_ICONS: Record<string, string> = {
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   // DB에서 5대 라이프 허브 서브 갤러리 쿼리
   const subGalleries = await prisma.theme.findMany({
-    where: { status: 'ACTIVE', parentId: { not: null } },
+    where: { status: 'ACTIVE', parentId: { not: null }, kind: 'SITUATION' },
     select: {
       name: true,
       slug: true,

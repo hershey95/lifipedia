@@ -47,6 +47,8 @@ async function loadTheme(slug: string) {
       followerCount: true, createdAt: true,
       proposer: { select: { id: true, name: true } },
       _count: { select: { items: true } },
+      parent: { select: { slug: true, name: true, kind: true } },
+      subThemes: { where: { kind: 'SITUATION' }, select: { slug: true, name: true, description: true }, orderBy: { name: 'asc' } },
     },
   });
 }
@@ -255,6 +257,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
   let best: BestItem[] = [];
   let unanswered: { id: string; title: string }[] = [];
   if (theme.kind === 'SITUATION') {
+    crumbs = [...(theme.parent?.kind === 'SITUATION' ? [theme.parent] : []), { slug: theme.slug, name: theme.name }];
     const links = await prisma.situationCategory.findMany({ where: { situationId: theme.id }, select: { categoryId: true } });
     if (links.length > 0) ({ cards, best, unanswered } = await loadSituationCards(theme.id));
     else cards = [];
@@ -328,7 +331,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           {crumbs.length > 0 ? (
-            <nav aria-label="분류 경로" className="mb-1 text-xs text-fg-muted">
+            <nav aria-label="갤러리 경로" className="mb-1 text-xs text-fg-muted">
               <Link href="/">홈</Link>
               {crumbs.map((c, i) => (
                 <span key={c.slug}>
@@ -353,7 +356,8 @@ export default async function ThemePage({ params, searchParams }: Params) {
                 <Link href={`/themes?category=${encodeURIComponent(theme.category)}`}>#{theme.category}</Link> ·{' '}
               </>
             ) : null}
-            제안: {theme.proposer?.name ?? '탈퇴한 사용자'} · 항목 {theme._count.items.toLocaleString('ko-KR')}개
+            제안: {theme.proposer?.name ?? '탈퇴한 사용자'}
+            {theme.kind === 'CATEGORY' ? ` · 문서 ${theme._count.items.toLocaleString('ko-KR')}개` : null}
           </p>
         </div>
 
@@ -365,7 +369,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
             threshold={progress.threshold}
             status={theme.status}
           />
-          {isActive ? (
+          {isActive && theme.kind === 'CATEGORY' ? (
             <Link href={`/theme/${theme.slug}/item/new`} className="btn-ghost no-underline">
               제품 위키 작성
             </Link>
@@ -392,6 +396,20 @@ export default async function ThemePage({ params, searchParams }: Params) {
         </p>
       ) : null}
 
+      {theme.subThemes.length > 0 ? (
+        <section aria-labelledby="sub-h" className="flex flex-col gap-3">
+          <h2 id="sub-h" className="text-xl font-bold">하위 갤러리</h2>
+          <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {theme.subThemes.map((sub) => (
+              <Link key={sub.slug} href={`/theme/${sub.slug}`} className="card no-underline hover:border-accent">
+                <span className="font-bold">{sub.name}</span>
+                {sub.description ? <span className="mt-1 block text-sm text-fg-muted line-clamp-2">{sub.description}</span> : null}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ) : null}
+
       {children.length > 0 ? (
         <nav aria-label="하위 분류" className="flex flex-wrap items-center gap-2 text-sm">
           <span className="text-fg-muted">하위 분류</span>
@@ -403,7 +421,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
         </nav>
       ) : null}
 
-      {theme.kind === 'SITUATION' ? tierSection : null}
+      {/* ADR 0006: 상황 갤러리는 섞인 티어 순위를 보이지 않는다. 순위는 배치된 분류 카드(아래)와 소분류에서 */}
 
       {monthly ? (
         <section aria-labelledby="monthly-h" className="flex flex-col gap-3">
@@ -476,7 +494,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
           </div>
           {cards.length === 0 ? (
             <p className="card text-sm text-fg-muted">
-              아직 배치된 분류 갤러리가 없습니다. <Link href="/themes?category=">분류 둘러보기</Link>
+              아직 배치된 분류 갤러리가 없습니다. <Link href="/#categories">분류 둘러보기</Link>
             </p>
           ) : (
             <ol className="grid gap-3 sm:grid-cols-2">

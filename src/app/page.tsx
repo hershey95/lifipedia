@@ -8,10 +8,10 @@ import { AdSlot } from '@/components/AdSlot';
 export const dynamic = 'force-dynamic';
 
 export default async function HomePage() {
-  const [rootGalleries, subGalleries, recentItems] = await Promise.all([
+  const [rootGalleries, subGalleries, recentItems, categoryRoots] = await Promise.all([
     // 메인 허브 갤러리
     prisma.theme.findMany({
-      where: { parentId: null },
+      where: { parentId: null, kind: 'SITUATION' },
       select: {
         id: true,
         name: true,
@@ -27,7 +27,7 @@ export default async function HomePage() {
     }),
     // 핫 서브 갤러리
     prisma.theme.findMany({
-      where: { parentId: { not: null }, status: 'ACTIVE' },
+      where: { parentId: { not: null }, status: 'ACTIVE', kind: 'SITUATION' },
       orderBy: { followerCount: 'desc' },
       take: 8,
       select: {
@@ -56,6 +56,12 @@ export default async function HomePage() {
         votes: { select: { type: true, weight: true, createdAt: true, userId: true } },
       },
     }),
+    // 제품 분류(대분류 → 중분류). 소분류는 각 분류 페이지에서
+    prisma.theme.findMany({
+      where: { kind: 'CATEGORY', parentId: null, status: 'ACTIVE' },
+      orderBy: { name: 'asc' },
+      select: { id: true, name: true, slug: true, subThemes: { select: { name: true, slug: true }, orderBy: { name: 'asc' } } },
+    }),
   ]);
 
   const rising = recentItems
@@ -79,23 +85,22 @@ export default async function HomePage() {
           </div>
 
           <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-tight">
-            레딧 커뮤니티와 위키피디아가 만나는 <br className="hidden sm:inline" />
+            실사용자들이 픽한 아이템 정리, <br className="hidden sm:inline" />
             <span className="bg-gradient-to-r from-indigo-400 via-purple-300 to-emerald-400 bg-clip-text text-transparent">
-              진짜 인생템 랭킹
+              저희가 대신 해드립니다.
             </span>
           </h1>
 
           <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-            운영자 추천 NO! 유저들이 서브 갤러리에서 직접 쓰고, 추천하고, 경쟁시킨 저/중/고가 3-Tier 순위.
-            문서 속 <span className="text-emerald-400 font-bold">[[교차링크]]</span>를 클릭해 유기적으로 우주를 탐험하세요.
+            내 상황에 맞는 저가·중가·고가 중 하나만 골라 보세요. 순위는 사용자 추천으로 정해집니다.
           </p>
 
           <div className="pt-2 flex flex-wrap gap-2.5">
             <Link href="/themes/new" className="btn-primary no-underline text-xs py-2 px-4 shadow-lg">
-              + 서브 갤러리 만들기
+              + 상황 갤러리 만들기
             </Link>
             <Link href="/how-ranking-works" className="btn-ghost no-underline text-xs py-2 px-4">
-              ⚡ 투명 랭킹 산정식 보기
+              순위 산정 방식
             </Link>
           </div>
         </div>
@@ -118,7 +123,9 @@ export default async function HomePage() {
                 <span className="text-xs text-slate-400 font-medium">👥 {root.followerCount}명</span>
               </div>
 
-              <h3 className="text-lg font-bold text-white tracking-tight">{root.name}</h3>
+              <h3 className="text-lg font-bold text-white tracking-tight">
+                <Link href={`/theme/${root.slug}`} className="text-white no-underline hover:underline">{root.name}</Link>
+              </h3>
               {root.description && <p className="text-xs text-slate-400 line-clamp-2">{root.description}</p>}
 
               {/* 하위 서브 갤러리 칩 모음 */}
@@ -140,6 +147,28 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+
+      {categoryRoots.length > 0 ? (
+        <section id="categories" className="space-y-4">
+          <h2 className="text-lg sm:text-xl font-black text-white">제품 분류</h2>
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {categoryRoots.map((c) => (
+              <div key={c.id} className="card p-4 space-y-2">
+                <h3 className="font-bold">
+                  <Link href={`/theme/${c.slug}`} className="no-underline hover:underline">{c.name}</Link>
+                </h3>
+                <div className="flex flex-wrap gap-1.5">
+                  {c.subThemes.map((sub) => (
+                    <Link key={sub.slug} href={`/theme/${sub.slug}`} className="chip no-underline text-xs">
+                      {sub.name}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      ) : null}
 
       <AdSlot slot="theme-top" />
 
