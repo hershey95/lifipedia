@@ -13,7 +13,7 @@
    - **인용문 대조**: `evidence[].quote` 가 해당 출처 페이지에 그대로(공백 차이만 허용) 있는지 확인한다.
 4. **보고서 작성**: `docs/reviews/daily/<날짜>-relay-report.md` (40줄 이내, 아래 양식).
 
-5. **영상 프로젝트**: `docs/reviews/video/PLAN.md` 일정의 오늘 칸을 안티 산출물과 대조해 상태 체크박스를 갱신하고, 내일 안티-영상의 할 일을 `docs/reviews/video/NEXT.md` 에 쓴다(스크립트가 다음 09:00 에 Orca 메일로 전달). 밀린 칸은 이유를 한 줄 적는다. 판단이 필요한 건 보고서 "중요 보고"로 올린다.
+5. **영상 프로젝트**: `docs/reviews/video/PLAN.md` 일정의 오늘 칸을 안티-영상 산출물(워크트리 `/Users/macmini/Lifipedia-video` 의 커밋·`docs/reviews/video/`, 그리고 사실 파일의 "최근 Orca 메일")과 대조해 상태 체크박스를 갱신하고, 내일 안티-영상의 할 일을 `docs/reviews/video/NEXT.md` 에 쓴다(스크립트가 다음 09:00 에 Orca 메일로 전달). 밀린 칸은 이유를 한 줄 적는다. 판단이 필요한 건 보고서 "중요 보고"로 올린다.
 
 ## 하지 않는 일 (금지)
 - 승인·거절·병합·push·DB 반영 결정 (Claude 가 한다).

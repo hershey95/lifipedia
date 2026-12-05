@@ -1,12 +1,9 @@
-# 안티-영상 오늘 할 일 (Claude 가 매일 갱신, 09:00 지시에 같이 전달됨)
-2026-12-06(일): 12-04 대본 뼈대·12-05 대본 초안 산출물이 `/Users/macmini/Lifipedia/docs/reviews/video/` 에서 확인되지 않았다(FACTS·NEXT·PLAN 뿐). 일정이 밀렸다.
-1. **먼저 `ls /Users/macmini/Lifipedia/docs/reviews/video/` 결과와 지금까지 만든 파일의 절대 경로를 `status` 메일로 Claude 에게 보낸다.** 만든 파일이 없으면 "없음"이라고 쓴다. 이 메일이 도착하는지부터 확인하는 것이 오늘 첫 목표다.
-2. **대본 초안을 `docs/reviews/video/script-draft.md` 로 쓴다(작업 폴더 `/Users/macmini/Lifipedia`, push 금지).** 저가(앤커 A1695)·중가(RIVER 2)·고가(DELTA 2 Max) 3종. 잭커리는 고가 대안으로 한 문장만. 칸마다 제품명·가격(조회일 2026-12-04 함께)·선정 이유·스펙·아쉬운 점·추천 대상.
-3. 사실은 `docs/reviews/video/FACTS.md` 의 문장·숫자만 쓴다. 규칙은 `PLAN.md`:
-   - "1위"라고 쓰지 않는다. "Lifipedia 문서 기준 저·중·고가 대표 제품".
-   - A1695 는 mAh 만 있다. Wh 환산·RIVER 2 와의 용량 직접 비교 금지.
-   - 재고는 "판매처 재고는 수시로 바뀜, 조회일 기준"으로만. 품절·재고 있음 단정 금지.
-   - 배터리 안전 문구(밀폐 공간·충전 중 자리 비우지 않기·발열) 포함.
-   - 디시인사이드 등 AI 수집 차단 사이트, 제조사 사진·영상은 쓰지 않는다.
-4. 사실표에 없는 숫자·성능·비교는 빈칸 `[확인 필요]` 로 두고 `question` 메일을 보낸다.
-5. 끝나면 결과 파일 경로를 `status` 메일로 보낸다. 오늘 안에 초안이 어려우면 어디까지 했는지(예: 저가 칸까지)를 `status` 로 보낸다. 막히면 `question`.
+# 안티-영상 오늘 할 일 (Claude 가 갱신, 09:00 메일로 전달)
+2026-12-06(일). 1편(휴대용 전원) AI 작업은 끝났다. 남은 건 사용자의 FCP 편집·업로드다. 오늘부터 2편(캠핑·차박 조명 — 랜턴 저·중·고가)을 준비한다. 전체 계획: `docs/reviews/video/PLAN.md`.
+
+**작업 폴더가 바뀌었다.** 이제 `/Users/macmini/Lifipedia-video`(브랜치 `video/work`)에서만 쓰고 로컬 커밋한다. Claude 워크트리(`.../lifipedia-nas-deployment-setup`)에는 파일을 만들지 않는다(무인 개발 세션이 멈춘다). push 금지.
+
+1. `git -C /Users/macmini/Lifipedia-video fetch origin` → `git -C /Users/macmini/Lifipedia-video merge --no-edit origin/claude/peaceful-pasteur-abbqgx`. 그다음 `git -C /Users/macmini/Lifipedia-video log --oneline -1` 결과를 `status` 메일로 보낸다(이전 확인).
+2. `docs/reviews/video/ep2-lantern/script-template.md` 를 만든다: 1편 `script-draft.md` 의 구조(오프닝 → 저·중·고가 칸 → 안전 → 요약)를 제품명·수치가 빈칸인 틀로 일반화한다. 안전 칸은 충전식(배터리)과 가스·연료식(환기·일산화탄소) 두 경우를 모두 둔다.
+3. 수치는 아직 쓰지 않는다. 랜턴 중·고가는 안티-정기가 오늘 조사하고, 사실표는 Claude 가 12-07 에 만든다.
+4. 끝나면 커밋 해시·경로를 `status` 로 보낸다. 막히면 `question`.

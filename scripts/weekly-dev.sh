@@ -19,7 +19,7 @@ for i in $(seq 1 40); do pgrep -f daily-dispatch.sh >/dev/null || break; sleep 6
 mkdir -p "$HOME/.lifipedia-lock" && mkdir "$HOME/.lifipedia-lock/dev" 2>/dev/null || { log "건너뜀: 이미 실행 중"; exit 0; }
 trap 'rmdir "$HOME/.lifipedia-lock/dev"' EXIT
 
-git fetch -q origin && git merge --no-edit -q origin/content/2026-10-09-camping-2 >> "$LOG" 2>&1 || { git merge --abort 2>/dev/null; log "중단: Gemini 브랜치 병합 충돌"; exit 0; }
+# 안티 콘텐츠는 push 되지 않는다(로컬 커밋). 병합은 대화형 Claude 가 검수 후 파일 단위로 가져온다(2026-12-05: 11-18 이후 멈춘 origin 브랜치 병합 단계 삭제).
 START=$(git rev-parse HEAD)
 
 MODEL=sonnet

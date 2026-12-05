@@ -2,7 +2,7 @@
 # Gemini(Antigravity) 에게 Orca 터미널로 지시를 보내고, heartbeat 의 'end' 줄이 새로 생길 때까지 기다린다.
 # 사용: scripts/gemini-send.sh "<지시문>"   (MAX_WAIT 초, 기본 1500)
 # 종료코드: 0 완료(end 확인) / 2 Orca·터미널 없음 / 3 전달 실패 / 4 시간 초과(전달은 됨)
-# 터미널은 재시작마다 핸들이 바뀌므로 매번 찾는다: agentIdentity=antigravity 이고 작업경로가 Lifipedia 워크트리인 것.
+# 터미널은 재시작마다 핸들이 바뀌므로 매번 찾는다(scripts/find-terminal.sh regular).
 set -u
 export PATH="$HOME/.local/bin:/opt/homebrew/bin:/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin"
 GEM=/Users/macmini/Lifipedia
@@ -13,24 +13,9 @@ PROMPT="${1:?지시문 필요}"
 # (같은 문장도 `[시험] ` 을 앞에 붙이면 수락). 그래서 머리말이 없으면 붙인다.
 case "$PROMPT" in "["*) ;; *) PROMPT="[Claude→안티 자동 지시] $PROMPT" ;; esac
 
-HANDLE=$(orca terminal list --json 2>/dev/null | python3 -c '
-import json, sys
-try:
-    d = json.load(sys.stdin)
-except Exception:
-    sys.exit(0)
-r = d.get("result", d)
-ts = r.get("terminals", r) if isinstance(r, dict) else r
-if not isinstance(ts, list):
-    # Orca 오류 응답을 "터미널 없음"과 구분할 수 있게 원문을 남긴다
-    print("orca terminal list 응답 이상: " + json.dumps(d, ensure_ascii=False)[:300], file=sys.stderr)
-    sys.exit(0)
-for t in ts:
-    # 영상 작업 안티(탭 이름에 "영상")는 정기 지시를 받지 않는다. 정기 작업 안티만 고른다.
-    if t.get("agentIdentity") == "antigravity" and "/worktrees/Lifipedia/" in (t.get("worktreePath") or "") + "/" and "영상" not in (t.get("title") or ""):
-        print(t["handle"]); break
-')
-[ -n "$HANDLE" ] || { echo "Gemini 터미널을 찾지 못함(Orca 미실행 또는 agy 세션 없음)"; exit 2; }
+# 정기 작업 안티만 고른다(탭 이름 "정기" 또는 ~/.lifipedia-terminals 고정값). 후보가 정확히 1개가 아니면 보내지 않는다.
+HANDLE=$("$(dirname "$0")/find-terminal.sh" regular)
+[ -n "$HANDLE" ] || { echo "정기 안티 터미널을 찾지 못함(위 사유 참고, ~/.lifipedia-terminals 갱신 필요할 수 있음)"; exit 2; }
 
 START=$(date +%Y-%m-%dT%H:%M:%S)
 SEND_OUT=$(orca terminal send --terminal "$HANDLE" --text "$PROMPT" --enter --wait-submit 30 2>&1); SEND_RC=$?

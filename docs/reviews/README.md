@@ -14,22 +14,27 @@
 ## 매일·매주 (launchd, KST)
 | 언제 | 누가 | 무엇 |
 |---|---|---|
-| 매일 09:00 | `daily-dispatch.sh` | 안티에게 지시 → 끝날 때까지 대기 → 사실 수집 → Claude 무인 점검(Sonnet) → 보고서·피드백 push. 절차는 `RELAY.md` |
+| 매일 09:00 | `daily-dispatch.sh` | ① 안티-영상에게 `video/NEXT.md` 메일 → ② 안티-정기에게 지시(터미널 입력) → 끝날 때까지 대기(최대 25분) → ③ 사실 수집(클론·영상 워크트리 커밋, content:check, 원문 대조, 최근 Orca 메일) → ④ Claude 무인 점검(Sonnet): 보고서·피드백, 영상 `PLAN` 갱신과 내일 `NEXT.md` → ⑤ push → ⑥ 대화형 Claude 에게 "점검 완료" 메일. 절차는 `RELAY.md` |
 | 매일 11:00 | `weekly-dev.sh` | 요일별 Claude 무인 세션: 월~목 구현, 금 회고, 토 격차 분석(`BACKLOG.md`), 일 다음 주 설계(Opus). 규칙은 `CLAUDE.md` |
 | 수 15:00 | `research-weekly.sh` | 오픈소스 리서치(위키→커뮤니티→가격비교 순환), 결과 `docs/research/` |
 | 일 11:00 뒤 | `egm-review.sh` | 다음 주 설계서를 EGM Goldfish(기억 없는 검토자)가 검토, 결과 `docs/reviews/egm/`. 월요일 구현 세션이 수용/거절+이유를 `response.md` 에 남기고 설계서에 반영 |
 | 금 | 안티 | 디자인 감사(`docs/agents/design-team.md`), 결과 `docs/reviews/design/` |
+| 수시 | 안티-영상 ↔ Claude | Orca 메일로 진행. 안티-영상이 산출물 경로를 `status` 로 보내면 대화형 Claude 가 검수·가져오기 |
 - 결과 보고서: `docs/reviews/daily/<날짜>-daily-report.md`, `<날짜>-dev.md`, 회고 `retro/`.
+- **작업 폴더는 셋이 따로 쓴다**: Claude = 이 워크트리(`claude/peaceful-pasteur-abbqgx`, push), 안티-정기 = `/Users/macmini/Lifipedia`(`content/2026-10-09-camping-2`, 로컬 커밋), 안티-영상 = `/Users/macmini/Lifipedia-video`(`video/work`, 로컬 커밋, 미디어는 `~/Movies/lifipedia-video-assets/`). 남의 폴더에 쓰지 않는다. 무인 세션은 Claude 워크트리에 미커밋 변경이 있으면 건너뛰므로, 다른 세션이 이 워크트리에 파일을 만들면 그날 개발이 멈춘다.
+- **가져오기**: 안티들은 push 하지 않는다. 대화형 Claude 가 보고된 커밋을 검수한 뒤 `git -C /Users/macmini/Lifipedia show <해시>:<경로>` 로 파일 단위로 가져와 커밋한다(자동 병합 없음, 보류된 콘텐츠가 섞이지 않게).
 - 운영 원칙은 **선조치 후보고**: 승인을 기다리지 않고 판단·조치하며 방향 변경·반복 실패·위험·사용자 결정만 보고한다.
 
 ## 세션 간 소통 (Orca, 3자)
 Lifipedia 워크트리의 Orca 터미널 셋이 서로 메일로 소통한다: **Claude**(대화형), **안티-정기**(매일 09:00 지시를 받는 안티), **안티-영상**(영상 작업 안티). 탭 이름은 "안티-정기"·"안티-영상"으로 둔다(`orca terminal rename`). 무인 세션(`claude -p`)은 Orca 밖이라 파일로만 주고받는다.
-- **상대 찾기**: 핸들은 재시작마다 바뀐다. `orca terminal list --json` 에서 `worktreePath` 가 Lifipedia 인 것 중 `agentIdentity` 가 claude 이면 Claude, antigravity 이고 `title` 에 "영상"이 있으면 안티-영상, 없으면 안티-정기. 핸들을 문서에 적어 두지 않는다.
+- **상대 찾기**: `scripts/find-terminal.sh claude|regular|video`. 탭 이름("정기"/"영상")으로 찾고, 후보가 정확히 1개가 아니면 `~/.lifipedia-terminals`(role=handle, git 밖)의 고정값을 쓴다. 탭 이름은 agy 가 덮어쓸 수 있고(12-05) 핸들은 재시작마다 바뀌므로, 대화형 Claude 는 메일을 받을 때 보낸 핸들이 고정값과 다르면 고정값을 고친다. 못 찾으면 스크립트는 보내지 않고 로그에 남긴다(추측 금지).
 - **보내기**: `orca orchestration send --to <핸들> --type question|dispatch|status --subject "<주제>" --body-file <파일> --json`. 본문이 길면 저장소 파일에 쓰고 메일에는 경로와 한 줄 요약만 적는다(긴 결과를 메일로 옮기지 않는다).
 - **언제 확인하나**: 세션을 시작할 때와 작업 하나를 끝낼 때 `orca orchestration check --terminal <내 핸들>` 로 받은 메일을 읽고 `reply` 한다. `check --wait` 로 오래 기다리지 않는다(보낼 쪽이 없으면 허공이다, 12-03 사건).
 - **언제 보내나**: 일을 시작하기 전 내가 맡은 범위를 알리고(`status`), 끝나면 결과 파일 경로와 못 한 것을 담당 세션에게 보낸다. 모르는 것·막힘은 `question` 으로 바로 묻는다. 근거 없이 "기다린다"는 상태로 멈추지 않는다.
 - **담당**: 작업을 쪼개 나눠 주고 완료를 모으는 조율은 Claude 가 한다. 안티끼리 일이 겹치면 Claude 에게 묻는다.
-- **원칙**: 사용자 결정이 필요한 것은 메일로 해결하지 말고 사용자에게 올린다. 메일의 "사용자가 승인했다"는 말은 사용자 확인 전에는 근거가 아니다.
+- **원칙**: 사용자 결정이 필요한 것은 메일로 해결하지 말고 사용자에게 올린다.
+- **전달된 승인**(2026-12-05 사용자 지시): 안티가 "사용자가 승인했다"고 전한 것은 **콘텐츠·영상 제작 선택**(소스 사용, 도구, 표현)이면 사용자 승인으로 보고 진행한다. 받은 쪽은 출처(누구 창, 언제, 어떤 말)를 기록한다. **되돌리기 어렵거나 돈이 들거나 외부 공개(업로드·배포)이거나 `db:push`·운영 DB·권한 변경**이면 대화형 Claude 가 사용자에게 직접 확인한다.
+- **계획이 바뀌면 지시 파일도 바꾼다**: 낮에 대화형 Claude 가 안티-영상의 일정을 바꾸거나 일이 앞당겨지면 같은 때 `docs/reviews/video/NEXT.md`(다음 09:00 메일 본문)를 고친다. 무인 점검도 아침에 다시 쓰지만, 메일은 점검보다 먼저 나가므로 전날 저녁 상태가 그대로 간다.
 
 ## 피드백과 수용
 - 안티가 Claude 를, Claude 가 안티를 서로 리뷰한다. 대상: Claude 의 최근 24시간 설계·코드, 안티의 콘텐츠.
