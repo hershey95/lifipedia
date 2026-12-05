@@ -2,6 +2,8 @@
  * 분류 갤러리 트리 (순수 함수, prisma 를 import 하지 않는다).
  * 설계: docs/design/2026-W47-taxonomy-situation.md 1·5절
  */
+import type { Tier } from './tier';
+
 export const MAX_CATEGORY_DEPTH = 3; // 대→중→소
 
 export type CategoryNode = { id: string; parentId: string | null };
@@ -40,4 +42,22 @@ export function planReassignment(
     else moves.push({ itemId: it.id, from: it.themeId, to });
   }
   return { moves, unchanged, unmapped };
+}
+
+/** 중·대분류 페이지(H8): 아래에 있는 소분류(문서가 실제로 속한 분류)마다 티어별 최고점 1개. 종류가 섞이지 않게 소분류 단위로 묶는다. 문서 수 내림차순. */
+export function tierTopsByLeaf<T extends { id: string; themeId: string; tier: Tier; score: number }>(
+  parentId: string,
+  cats: CategoryNode[],
+  items: T[],
+): { leafId: string; count: number; tops: Partial<Record<Tier, T>> }[] {
+  const groups = new Map<string, T[]>();
+  for (const i of items) {
+    if (i.themeId === parentId || !categoryPath(i.themeId, cats)?.includes(parentId)) continue;
+    groups.set(i.themeId, [...(groups.get(i.themeId) ?? []), i]);
+  }
+  return [...groups].map(([leafId, mine]) => {
+    const tops: Partial<Record<Tier, T>> = {};
+    for (const i of mine) if (!tops[i.tier] || i.score > tops[i.tier]!.score) tops[i.tier] = i;
+    return { leafId, count: mine.length, tops };
+  }).sort((a, b) => b.count - a.count || a.leafId.localeCompare(b.leafId));
 }

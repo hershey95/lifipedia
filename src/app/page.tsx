@@ -37,7 +37,7 @@ export default async function HomePage() {
         description: true,
         category: true,
         followerCount: true,
-        _count: { select: { items: true } },
+        _count: { select: { items: { where: { isRemoved: false } } } },
       },
     }),
     // 최근 아이템 & 투표

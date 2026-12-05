@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { categoryPath, isLeaf, planReassignment, type CategoryNode } from '@/lib/taxonomy';
+import { categoryPath, isLeaf, planReassignment, tierTopsByLeaf, type CategoryNode } from '@/lib/taxonomy';
 
 const cats: CategoryNode[] = [
   { id: 'camp', parentId: null },
@@ -46,5 +46,29 @@ describe('planReassignment', () => {
     expect(plan.moves).toEqual([{ itemId: 'i1', from: 'old1', to: 'chair' }]);
     expect(plan.unchanged).toEqual(['i2']);
     expect(plan.unmapped.sort()).toEqual(['i3', 'i4']);
+  });
+});
+
+describe('tierTopsByLeaf (H8: 중·대분류는 소분류별 저·중·고가 대표)', () => {
+  const cats = [
+    { id: 'tent', parentId: null },
+    { id: 'bp', parentId: 'tent' },
+    { id: 'family', parentId: 'tent' },
+    { id: 'bp-ul', parentId: 'bp' },
+  ];
+  const items = [
+    { id: 'a', themeId: 'bp-ul', tier: 'MID' as const, score: 1 },
+    { id: 'b', themeId: 'bp-ul', tier: 'MID' as const, score: 5 },
+    { id: 'c', themeId: 'bp-ul', tier: 'PREMIUM' as const, score: 0 },
+    { id: 'e', themeId: 'family', tier: 'BUDGET' as const, score: 2 },
+    { id: 'd', themeId: 'other', tier: 'BUDGET' as const, score: 9 },
+  ];
+  it('하위 어디든 문서가 속한 분류마다 묶고, 티어별 최고점 1개, 바깥 문서는 뺀다', () => {
+    const r = tierTopsByLeaf('tent', cats, items);
+    expect(r.map((g) => g.leafId)).toEqual(['bp-ul', 'family']);
+    expect(r[0].count).toBe(3);
+    expect(r[0].tops.MID?.id).toBe('b');
+    expect(r[0].tops.PREMIUM?.id).toBe('c');
+    expect(r[0].tops.BUDGET).toBeUndefined();
   });
 });

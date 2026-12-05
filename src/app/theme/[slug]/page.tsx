@@ -12,7 +12,7 @@ import { FollowButton } from '@/components/FollowButton';
 import { AdSlot } from '@/components/AdSlot';
 import { TierBadge } from '@/components/TierBadge';
 import { RANKING_CONSTANTS } from '@/lib/ranking';
-import { categoryPath } from '@/lib/taxonomy';
+import { categoryPath, tierTopsByLeaf } from '@/lib/taxonomy';
 import { POPULARITY_RULES } from '@/lib/popularity';
 import { viewDay } from '@/lib/views';
 import { ViewBeacon } from '@/components/ViewBeacon';
@@ -21,7 +21,6 @@ import {
   buildSituationCards,
   MONTHLY_POPULAR_RULES,
   pickMonthlyPopular,
-  summarizeChildren,
   type BestItem,
   type SituationCard,
 } from '@/lib/situation';
@@ -233,7 +232,9 @@ export default async function ThemePage({ params, searchParams }: Params) {
   // 분류 갤러리: 경로(루트→자기)와 하위 분류 칩. 상황 갤러리는 해당 없음.
   let crumbs: { slug: string; name: string }[] = [];
   let children: { slug: string; name: string }[] = [];
-  let childSummary: ReturnType<typeof summarizeChildren> | null = null;
+  type GroupItem = { id: string; themeId: string; name: string; slug: string; score: number; tier: (typeof TIERS)[number]; priceKrw: number | null };
+  let childGroups: { child: { slug: string; name: string }; count: number; tops: Partial<Record<(typeof TIERS)[number], GroupItem>> }[] = [];
+  const catSlug = new Map<string, string>();
   if (theme.kind === 'CATEGORY') {
     const cats = await prisma.theme.findMany({
       where: { kind: 'CATEGORY' },
@@ -245,9 +246,14 @@ export default async function ThemePage({ params, searchParams }: Params) {
     if (children.length > 0) {
       const items = await prisma.item.findMany({
         where: { themeId: { in: cats.map((c) => c.id) }, isRemoved: false },
-        select: { id: true, themeId: true, name: true, slug: true, score: true },
+        select: { id: true, themeId: true, name: true, slug: true, score: true, tier: true, priceKrw: true },
       });
-      childSummary = summarizeChildren({ parentId: theme.id, cats, items });
+      for (const c of cats) catSlug.set(c.id, c.slug);
+      childGroups = tierTopsByLeaf(theme.id, cats, items).map((g) => {
+        const path = (categoryPath(g.leafId, cats) ?? [g.leafId]).map((id) => byId.get(id)!.name);
+        const leaf = byId.get(g.leafId)!;
+        return { ...g, child: { slug: leaf.slug, name: path.slice(path.indexOf(theme.name) + 1).join(' > ') } };
+      });
     }
   }
   const monthly = children.length > 0 ? await loadMonthlyPopular(theme.id) : null;
@@ -357,7 +363,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
               </>
             ) : null}
             제안: {theme.proposer?.name ?? '탈퇴한 사용자'}
-            {theme.kind === 'CATEGORY' ? ` · 문서 ${theme._count.items.toLocaleString('ko-KR')}개` : null}
+            {theme.kind === 'CATEGORY' && children.length === 0 ? ` · 문서 ${theme._count.items.toLocaleString('ko-KR')}개` : null}
           </p>
         </div>
 
@@ -369,7 +375,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
             threshold={progress.threshold}
             status={theme.status}
           />
-          {isActive && theme.kind === 'CATEGORY' ? (
+          {isActive && theme.kind === 'CATEGORY' && children.length === 0 ? (
             <Link href={`/theme/${theme.slug}/item/new`} className="btn-ghost no-underline">
               제품 위키 작성
             </Link>
@@ -450,36 +456,43 @@ export default async function ThemePage({ params, searchParams }: Params) {
         </section>
       ) : null}
 
-      {childSummary && (childSummary.ranked.length > 0 || childSummary.merged.length > 0) ? (
+      {children.length > 0 && tab === 'rank' ? (
         <section aria-labelledby="child-top-h" className="flex flex-col gap-3">
-          <h2 id="child-top-h" className="text-xl font-bold">하위 분류 1위</h2>
-          {childSummary.ranked.length > 0 ? (
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <h2 id="child-top-h" className="text-xl font-bold">소분류별 저·중·고가</h2>
+            <span className="text-xs text-fg-subtle">순위는 같은 종류끼리, 가장 아래 분류에서 매깁니다</span>
+          </div>
+          {childGroups.length === 0 ? (
+            <p className="card text-sm text-fg-muted">아직 문서가 없습니다. 위 하위 분류로 들어가 첫 문서를 작성해 보세요.</p>
+          ) : (
             <ul className="grid gap-3 sm:grid-cols-2">
-              {childSummary.ranked.map((r) => (
-                <li key={r.slug} className="card flex flex-col gap-1">
-                  <Link href={`/theme/${r.slug}`} className="font-semibold no-underline">{r.name}</Link>
-                  <p className="text-xs text-fg-muted">문서 {r.itemCount.toLocaleString('ko-KR')}개</p>
-                  {r.top ? (
-                    <p className="text-xs text-fg-muted">
-                      1위 후보 <Link href={`/theme/${r.slug}/item/${r.top.slug}`}>{r.top.name}</Link>
-                    </p>
-                  ) : null}
+              {childGroups.map((g) => (
+                <li key={g.child.slug} className="card flex flex-col gap-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <Link href={`/theme/${g.child.slug}`} className="font-semibold no-underline">{g.child.name}</Link>
+                    <span className="shrink-0 whitespace-nowrap text-xs text-fg-muted">문서 {g.count.toLocaleString('ko-KR')}개</span>
+                  </div>
+                  <ul className="flex flex-col gap-1 text-sm">
+                    {TIERS.map((t) => {
+                      const it = g.tops[t];
+                      return (
+                        <li key={t} className="flex items-baseline gap-2">
+                          <TierBadge tier={t} />
+                          {it ? (
+                            <Link href={`/theme/${catSlug.get(it.themeId)}/item/${it.slug}`} className="min-w-0 [overflow-wrap:anywhere]">
+                              {it.name}
+                            </Link>
+                          ) : (
+                            <span className="text-fg-subtle">아직 없음</span>
+                          )}
+                        </li>
+                      );
+                    })}
+                  </ul>
                 </li>
               ))}
             </ul>
-          ) : null}
-          {childSummary.merged.length > 0 ? (
-            <div>
-              <h3 className="mb-1 text-sm font-bold">문서 3개 미만 분류의 문서</h3>
-              <ul className="flex flex-col gap-1 text-sm">
-                {childSummary.merged.map((m) => (
-                  <li key={`${m.themeSlug}/${m.slug}`}>
-                    <Link href={`/theme/${m.themeSlug}/item/${m.slug}`}>{m.name}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ) : null}
+          )}
         </section>
       ) : null}
 
@@ -693,7 +706,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
         />
       ) : null}
 
-      {theme.kind === 'CATEGORY' ? tierSection : null}
+      {theme.kind === 'CATEGORY' && children.length === 0 ? tierSection : null}
 
       <section aria-labelledby="recent-h">
         <div className="mb-2 flex items-baseline justify-between">
