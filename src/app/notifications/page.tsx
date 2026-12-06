@@ -34,13 +34,13 @@ export default async function NotificationsPage() {
   return (
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <h1 className="text-2xl font-bold text-slate-100">알림</h1>
+        <h1 className="text-2xl font-bold text-fg">알림</h1>
         {unread > 0 ? <MarkAllReadButton /> : null}
       </div>
       {rows.length === 0 ? (
         <p className="text-sm text-fg-muted">알림이 없습니다.</p>
       ) : (
-        <ul aria-label="알림 목록" className="flex flex-col divide-y divide-white/10 rounded-xl border border-white/10">
+        <ul aria-label="알림 목록" className="flex flex-col divide-y divide-border rounded-xl border border-border">
           {rows.map((r) => {
             const item = r.itemId ? byId.get(r.itemId) : undefined;
             const base = item ? `/theme/${item.theme.slug}/item/${item.slug}` : null;

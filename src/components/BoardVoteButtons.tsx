@@ -83,7 +83,7 @@ export function BoardVoteButtons({ endpoint, initialUp, initialDown, initialMyVo
           <span aria-hidden>▼</span> <span className="tabular-nums">{shown.down}</span>
         </button>
       </div>
-      {error ? <p role="alert" className="text-xs text-red-600">{error}</p> : null}
+      {error ? <p role="alert" className="text-xs text-danger-fg">{error}</p> : null}
     </div>
   );
 }

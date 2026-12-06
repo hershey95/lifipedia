@@ -72,7 +72,7 @@ export function VoteButtons({ itemId, initialUp, initialDown, initialMyVote, dis
         </button>
         <button
           type="button"
-          className={`${base} ${shown.mine === 'DOWN' ? 'border-black/40 text-fg' : ''}`}
+          className={`${base} ${shown.mine === 'DOWN' ? 'border-border-strong text-fg' : ''}`}
           onClick={() => cast('DOWN')}
           disabled={disabled || busy}
           aria-pressed={shown.mine === 'DOWN'}
@@ -80,7 +80,7 @@ export function VoteButtons({ itemId, initialUp, initialDown, initialMyVote, dis
           <span aria-hidden>▼</span> 비추천 <span className="tabular-nums">{shown.down}</span>
         </button>
       </div>
-      {error ? <p role="alert" className="text-xs text-red-600">{error}</p> : null}
+      {error ? <p role="alert" className="text-xs text-danger-fg">{error}</p> : null}
     </div>
   );
 }

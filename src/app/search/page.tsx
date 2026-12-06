@@ -46,7 +46,7 @@ export default async function SearchPage({
 
   return (
     <div className="flex flex-col gap-8">
-      <h1 className="text-2xl font-extrabold">
+      <h1 className="text-2xl font-bold">
         &lsquo;{query}&rsquo; 검색 결과
       </h1>
 

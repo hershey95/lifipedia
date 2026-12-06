@@ -23,7 +23,7 @@ export default async function ContributePage({ searchParams }: { searchParams: P
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-bold text-slate-100">기여할 거리</h1>
+        <h1 className="text-2xl font-bold text-fg">기여할 거리</h1>
         <p className="mt-1 text-sm text-fg-muted">
           운영자가 고른 목록이 아니라 규칙으로 계산한 목록입니다(5분마다 갱신). 이 목록과 토막 여부는 점수·인기에
           반영되지 않습니다. 기여 인정 규칙은 <Link href="/how-ranking-works">산정 방식</Link>을 보세요.
@@ -88,7 +88,7 @@ function List({ title, hint, empty, children }: { title: string; hint: string; e
       {items.length === 0 ? (
         <p className="text-sm text-fg-muted">{empty}</p>
       ) : (
-        <ul className="flex flex-col gap-2 rounded-xl border border-white/10 p-4 text-sm">{items}</ul>
+        <ul className="flex flex-col gap-2 rounded-xl border border-border p-4 text-sm">{items}</ul>
       )}
     </section>
   );

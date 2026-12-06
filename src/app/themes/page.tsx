@@ -39,7 +39,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
     <div className="flex flex-col gap-8">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h1 className="text-2xl font-extrabold">분류·상황 갤러리</h1>
+          <h1 className="text-2xl font-bold">분류·상황 갤러리</h1>
           <p className="mt-1 text-sm text-fg-muted">상황 갤러리는 수요가 모이면 유기적으로 생겨나고 승격됩니다.</p>
         </div>
         <Link href="/themes/new" className="btn-primary no-underline">상황 갤러리 제안</Link>
@@ -87,7 +87,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
                       </p>
                       {theme.status === 'PROPOSED' ? (
                         <div className="mt-2">
-                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-black/10">
+                          <div className="h-1.5 w-full overflow-hidden rounded-full bg-surface-raised">
                             <div className="h-full bg-accent" style={{ width: `${progress.ratio * 100}%` }} />
                           </div>
                           <p className="mt-1 text-xs text-fg-subtle">승격까지 {progress.remaining}명</p>

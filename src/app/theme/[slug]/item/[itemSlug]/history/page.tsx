@@ -89,7 +89,7 @@ export default async function HistoryPage({ params, searchParams }: Params) {
       </nav>
 
       <header>
-        <h1 className="text-2xl font-extrabold">{item.name} — 편집 이력</h1>
+        <h1 className="text-2xl font-bold">{item.name} — 편집 이력</h1>
         <p className="mt-1 text-sm text-fg-muted">
           누가 무엇을 바꿨는지 전부 공개됩니다. 현재 리비전 {item.revision}.
         </p>
@@ -99,7 +99,7 @@ export default async function HistoryPage({ params, searchParams }: Params) {
       {compare ? (
         <section aria-label="리비전 비교" className="card">
           <h2 className="font-semibold">r{compare.from} ↔ r{compare.to} 비교</h2>
-          <pre className="mt-2 max-h-[32rem] overflow-auto rounded-lg bg-black/[0.04] p-3 text-xs leading-5">
+          <pre className="mt-2 max-h-[32rem] overflow-auto rounded-lg bg-bg-subtle p-3 text-xs leading-5">
             {compare.diff}
           </pre>
           <p className="mt-2 text-xs">
@@ -168,7 +168,7 @@ export default async function HistoryPage({ params, searchParams }: Params) {
                     <RevertButton itemId={item.id} toRevision={edit.revision} baseRevision={item.revision} />
                   ) : null}
                 </div>
-                <pre className="mt-2 max-h-96 overflow-auto rounded-lg bg-black/[0.04] p-3 text-xs leading-5">
+                <pre className="mt-2 max-h-96 overflow-auto rounded-lg bg-bg-subtle p-3 text-xs leading-5">
                   {edit.diff}
                 </pre>
               </li>

@@ -115,7 +115,7 @@ export default async function PostPage({ params, searchParams }: Params) {
         </nav>
         <div className="mt-2 flex items-center gap-2">
           <span className="chip">{POST_KIND_LABEL[post.kind]}</span>
-          <h1 className="text-2xl font-extrabold [overflow-wrap:anywhere]">{post.title}</h1>
+          <h1 className="text-2xl font-bold [overflow-wrap:anywhere]">{post.title}</h1>
         </div>
         <p className="mt-1 text-xs text-fg-muted">
           {post.author?.name ?? '탈퇴한 사용자'} · <time dateTime={post.createdAt.toISOString()}>{fmt(post.createdAt)}</time>

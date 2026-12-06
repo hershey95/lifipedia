@@ -120,6 +120,7 @@
 - [ ] E1-2 `revert-service` 추출(별도 커밋) + `isOperator`(`ADMIN_USER_IDS`, 없으면 403) + `api/admin/cases`·`resolve`·`takedown` + 판정 효과·제재·허위 신고 정지 + lifecycle 기한 구제 + `/admin/cases`·`/moderation-log` + GLOSSARY 사건·제재·공개 기록 (2.2) — 월. 끝나면 보안 검토
 - [ ] E1-3 블라인드 적용: `visibleBody` + 글·댓글 화면·API 409·`generateMetadata` (2.3) — 화
 - [ ] K ③④ `ink` 치환 7파일 32건, 그룹별 커밋, `-ink(/[0-9]+)?\b` 0건 (2.4) — 화
+- 12-06 밤 대화형 Claude(사용자 지시 "화이트 기본 + AI 티 빼기"): **라이트 기본 전환**, 팔레트 클래스 224곳 토큰화, 그라디언트·유리·이모지·900 굵기 제거, `design-tokens.test.ts` 가드. H1 중 끝낸 것: 헤더(로고·검색창 "상황 갤러리, 분류, 문서 검색"·"상황 갤러리 만들기"·"순위 산정 방식"), 홈 전체("5대"·"실시간 핫"·"Pts"·"3-Tier"·`r/`·"입장 ➔" 삭제, 팔로워 정렬 핫 섹션 삭제), 사이드바("서브 갤러리"→"상황 갤러리"), `MarkdownEditor`(문서 틀·탭·모달 문구), `WikiLink` 미리보기, 레이아웃 메타·푸터("비교하고 찾는 수고는 저희가 줄여드릴게요."). **H1 남은 것**: 그 밖의 페이지 문구 grep(예: 문서 작성 폼 "1위로 추천될"), `copy-guard.test.ts`, 푸터 "공개 기록" 링크. 위 파일의 구조(H2 DOM 순서 등)는 건드리지 않았다
 - [ ] H 문구: H1 나머지(grep 범위, 주석 포함) + `copy-guard.test.ts` + 푸터 "공개 기록" 링크 · H3 문서 머리 · H4 `personLabel`("기록 없음"/"판정(공개 기록)") 11곳 (2.5) — 수
 - [ ] H2 사이드바를 DOM 에서 본문 뒤로 + `lg:order-first` + H8 목록·토론·최근 변경 범위를 하위 분류·배치 분류까지(`descendantIds`) (2.6) — 수. 끝나면 UX 검토
 - [ ] G1 `api/items` 소분류(자식 없음 + 깊이 3)만 통과, 나머지 422 · `normalizeTaxonomySeed`(중첩 `children`·`situationSlug`·`placements` → `content:check` taxonomy 0) · H5 `seed.ts` 시드 팔로워 제거 (2.7) — 목

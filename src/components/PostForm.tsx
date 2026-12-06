@@ -62,7 +62,7 @@ export function PostForm({ themeSlug }: { themeSlug: string }) {
           maxLength={BOARD_RULES.BODY_MAX}
         />
       </label>
-      {error ? <p role="alert" className="text-sm text-red-600">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-danger-fg">{error}</p> : null}
       <button type="submit" className="btn-primary self-start" disabled={busy}>
         {busy ? '등록 중…' : '등록'}
       </button>

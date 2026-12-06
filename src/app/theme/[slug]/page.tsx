@@ -313,7 +313,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
                           </p>
                         </div>
                         {entry.rank === 1 && entry.breakdown.isProvisional ? (
-                          <span className="chip bg-black/5 text-fg-subtle">미정</span>
+                          <span className="chip bg-bg-subtle text-fg-subtle">미정</span>
                         ) : null}
                       </li>
                     ))}
@@ -352,7 +352,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
             </nav>
           ) : null}
           <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold">{theme.name}</h1>
+            <h1 className="text-2xl font-bold">{theme.name}</h1>
             <StatusChip status={theme.status} />
           </div>
           {theme.description ? <p className="mt-2 max-w-2xl text-fg">{theme.description}</p> : null}
@@ -390,14 +390,14 @@ export default async function ThemePage({ params, searchParams }: Params) {
             정식 승격되어 위키 작성과 순위 산정{theme.kind === 'CATEGORY' ? '이' : ', 게시판 글쓰기가'} 열립니다. 현재 {progress.followerCount}명 —{' '}
             <strong>{progress.remaining}명</strong> 남았습니다.
           </p>
-          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-black/10">
-            <div className="h-full bg-accent transition-all" style={{ width: `${progress.ratio * 100}%` }} />
+          <div className="mt-3 h-2 w-full overflow-hidden rounded-full bg-surface-raised">
+            <div className="h-full bg-accent" style={{ width: `${progress.ratio * 100}%` }} />
           </div>
         </div>
       ) : null}
 
       {theme.status === 'DORMANT' ? (
-        <p className="card bg-black/[0.03] text-sm text-fg">
+        <p className="card bg-bg-subtle text-sm text-fg">
           활동이 없어 휴면 처리된 {galleryName}입니다. 다시 팔로우가 모이면 활성화됩니다.
         </p>
       ) : null}
@@ -570,7 +570,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
       <AdSlot slot="theme-top" />
 
       {isActive && theme.kind === 'CATEGORY' ? (
-        <nav aria-label="갤러리 보기" className="flex gap-4 border-b border-white/10 pb-2 text-sm">
+        <nav aria-label="갤러리 보기" className="flex gap-4 border-b border-border pb-2 text-sm">
           {(
             [
               ['rank', '순위'],
@@ -640,7 +640,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
                     <th scope="col" className="py-1">수정일</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-border">
                   {listItems.map((it, i) => (
                     <tr key={it.id}>
                       <td className="py-2 pr-2 tabular-nums text-fg-subtle">{i + 1}</td>
@@ -679,7 +679,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
           {talkRows.length === 0 ? (
             <p className="card text-sm text-fg-muted">{bestOnly ?'아직 개념글이 없습니다.' : '아직 토론이 없습니다.'}</p>
           ) : (
-            <ul className="flex flex-col divide-y divide-white/10 rounded-xl border border-white/10">
+            <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
               {talkRows.map((c) => (
                 <li key={c.id} className="px-4 py-3 text-sm">
                   <Link href={`/theme/${theme.slug}/item/${c.item.slug}/talk`} className="font-semibold">{c.item.name}</Link>
@@ -736,7 +736,7 @@ function StatusChip({ status }: { status: 'PROPOSED' | 'ACTIVE' | 'DORMANT' }) {
   const map = {
     PROPOSED: ['제안됨', 'bg-mid/10 text-mid'],
     ACTIVE: ['정식', 'bg-budget/10 text-budget'],
-    DORMANT: ['휴면', 'bg-black/10 text-fg-subtle'],
+    DORMANT: ['휴면', 'bg-surface-raised text-fg-subtle'],
   } as const;
   const [label, className] = map[status];
   return <span className={`chip ${className}`}>{label}</span>;

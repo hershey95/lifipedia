@@ -36,7 +36,7 @@ export default async function NewPostPage({ params }: { params: Promise<{ slug: 
       <nav className="text-sm text-fg-muted">
         <Link href={`/theme/${theme.slug}`}>{theme.name}</Link> / 게시판 글쓰기
       </nav>
-      <h1 className="mt-2 text-2xl font-extrabold">{theme.name} — 게시판 글쓰기</h1>
+      <h1 className="mt-2 text-2xl font-bold">{theme.name} — 게시판 글쓰기</h1>
       <div className="mt-6">
         <PostForm themeSlug={theme.slug} />
       </div>

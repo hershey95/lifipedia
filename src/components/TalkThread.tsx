@@ -38,7 +38,7 @@ export function TalkThread({ itemId, comments }: { itemId: string; comments: Tal
     if (list.length === 0) return null;
 
     return (
-      <ul className={depth === 0 ? 'flex flex-col gap-3' : 'mt-3 flex flex-col gap-3 border-l border-black/10 pl-4'}>
+      <ul className={depth === 0 ? 'flex flex-col gap-3' : 'mt-3 flex flex-col gap-3 border-l border-border pl-4'}>
         {list.map((comment) => (
           <li key={comment.id} id={`c-${comment.id}`} className={depth === 0 ? 'card' : ''}>
             <p className="text-xs text-fg-subtle">
@@ -142,7 +142,7 @@ function CommentForm({ itemId, parentId, onDone }: { itemId: string; parentId: s
         required
         maxLength={5000}
       />
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <p className="text-sm text-danger-fg">{error}</p> : null}
       <button type="submit" className="btn-primary self-start" disabled={busy}>
         {busy ? '등록 중…' : '등록'}
       </button>

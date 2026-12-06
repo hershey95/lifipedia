@@ -346,7 +346,7 @@ export function ItemForm(props: Props) {
       ) : null}
 
       {notice ? <p className="text-sm text-accent-fg">{notice}</p> : null}
-      {error ? <p role="alert" className="text-sm text-red-600">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-danger-fg">{error}</p> : null}
 
       {filterWarning ? (
         <div role="alert" className="rounded-lg border border-mid/40 bg-mid/5 p-3 text-sm">

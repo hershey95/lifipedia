@@ -62,7 +62,7 @@ export function ProposeThemeForm() {
         />
       </label>
 
-      {error ? <p className="text-sm text-red-600">{error}</p> : null}
+      {error ? <p className="text-sm text-danger-fg">{error}</p> : null}
 
       <button type="submit" className="btn-primary self-start" disabled={busy}>
         {busy ? '제안 중…' : '제안하기'}

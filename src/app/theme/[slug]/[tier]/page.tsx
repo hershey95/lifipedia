@@ -58,7 +58,7 @@ export default async function TierRankingPage({ params }: Params) {
       </nav>
 
       <header>
-        <h1 className="flex items-center gap-2 text-2xl font-extrabold">
+        <h1 className="flex items-center gap-2 text-2xl font-bold">
           <TierBadge tier={tierEnum} /> {theme.name} · {TIER_LABELS[tierEnum]} 순위
         </h1>
         <p className="mt-2 text-sm text-fg-muted">
@@ -87,7 +87,7 @@ export default async function TierRankingPage({ params }: Params) {
         <ol className="flex flex-col gap-3">
           {ranked.map((entry) => (
             <li key={entry.item.id} className="card flex flex-col gap-3 sm:flex-row sm:items-center">
-              <span className="w-8 shrink-0 text-2xl font-extrabold text-fg-subtle">{entry.rank}</span>
+              <span className="w-8 shrink-0 text-2xl font-bold text-fg-subtle">{entry.rank}</span>
 
               <div className="min-w-0 flex-1">
                 <Link

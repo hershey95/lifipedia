@@ -57,7 +57,7 @@ export default async function TalkPage({ params, searchParams }: Params) {
       </nav>
 
       <header>
-        <h1 className="text-2xl font-extrabold">{item.name} — 토론</h1>
+        <h1 className="text-2xl font-bold">{item.name} — 토론</h1>
         <p className="mt-1 text-sm text-fg-muted">
           편집 근거를 설명하거나 다른 의견에 반박하는 곳입니다. 본문 편집은 문서에서 직접 해 주세요.
         </p>

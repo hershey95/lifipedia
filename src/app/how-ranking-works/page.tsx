@@ -18,7 +18,7 @@ export default function HowRankingWorksPage() {
   return (
     <article className="mx-auto flex max-w-3xl flex-col gap-8">
       <header>
-        <h1 className="text-3xl font-extrabold">순위는 어떻게 정해지나요</h1>
+        <h1 className="text-3xl font-bold">순위는 어떻게 정해지나요</h1>
         <p className="mt-3 text-ink/70">
           Lifipedia 에는 &lsquo;편집장&rsquo;이 없습니다. 운영자는 어떤 제품에도 가점을 줄 수 없고,
           Top 1을 지정하는 버튼도 존재하지 않습니다. 순위는 아래 공개된 식에 유저 활동을 넣어 나온 결과일 뿐입니다.
@@ -26,7 +26,7 @@ export default function HowRankingWorksPage() {
       </header>
 
       <Section title="1. 점수 계산식">
-        <pre className="overflow-x-auto rounded-lg bg-black/[0.04] p-4 text-sm leading-6">
+        <pre className="overflow-x-auto rounded-lg bg-bg-subtle p-4 text-sm leading-6">
 {`점수 = Wilson하한(유효찬성, 유효전체) × log10(1 + 유효전체) × 100
 
 유효찬성 = Σ (추천표의 가중치 × 시간감쇠)
@@ -67,7 +67,7 @@ export default function HowRankingWorksPage() {
           단, 가중치는 <strong>투표한 그 순간에 고정</strong>되므로 나중에 신뢰도가 바뀌어도
           과거 순위는 그대로 재현됩니다.
         </p>
-        <pre className="mt-3 overflow-x-auto rounded-lg bg-black/[0.04] p-4 text-sm leading-6">
+        <pre className="mt-3 overflow-x-auto rounded-lg bg-bg-subtle p-4 text-sm leading-6">
 {`신뢰도 = min(1 + log10(1 + 기여수), ${RANKING_CONSTANTS.MAX_VOTE_WEIGHT})
 가입 ${RANKING_CONSTANTS.NEW_ACCOUNT_DAYS}일 미만 계정의 표 = 신뢰도 × ${RANKING_CONSTANTS.NEW_ACCOUNT_MULTIPLIER}`}
         </pre>
@@ -77,14 +77,14 @@ export default function HowRankingWorksPage() {
         </p>
         <table className="mt-4 w-full text-sm">
           <thead>
-            <tr className="border-b border-black/10 text-left text-ink/50">
+            <tr className="border-b border-border text-left text-ink/50">
               <th className="py-1 font-medium">뱃지</th>
               <th className="py-1 font-medium">필요 기여 수</th>
             </tr>
           </thead>
           <tbody>
             {[...BADGE_THRESHOLDS].reverse().map((badge) => (
-              <tr key={badge.level} className="border-b border-black/5">
+              <tr key={badge.level} className="border-b border-border">
                 <td className="py-1">{badge.level}</td>
                 <td className="py-1 tabular-nums">{badge.minContributions}</td>
               </tr>
@@ -202,7 +202,7 @@ export default function HowRankingWorksPage() {
 function Section({ title, id, children }: { title: string; id?: string; children: React.ReactNode }) {
   return (
     <section id={id} className="scroll-mt-20">
-      <h2 className="mb-3 border-b border-black/10 pb-2 text-xl font-bold">{title}</h2>
+      <h2 className="mb-3 border-b border-border pb-2 text-xl font-bold">{title}</h2>
       {children}
     </section>
   );

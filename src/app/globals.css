@@ -2,11 +2,49 @@
 @tailwind components;
 @tailwind utilities;
 
+/* 라이트가 기본(2026-12-06 사용자 결정, ref-design-system.md 3.1). 다크는 data-theme="dark" 로만 켠다.
+   RGB 3원소: tailwind 알파 표기(text-fg/60)와 함께 쓰기 위함. */
 :root,
+[data-theme="light"] {
+  color-scheme: light;
+  --max-width: 72rem;
+  --bg: 255 255 255;
+  --bg-subtle: 246 247 249;
+  --bg-inset: 238 240 243;
+  --surface: 255 255 255;
+  --surface-raised: 241 243 245;
+  --border: 223 227 232;
+  --border-strong: 138 147 163;
+  --fg: 26 29 36;
+  --fg-muted: 74 81 96;
+  --fg-subtle: 107 114 128;
+  --fg-disabled: 160 167 180;
+  --accent: 59 91 219;
+  --accent-hover: 54 79 199;
+  --accent-fg: 59 91 219;
+  --accent-soft: 237 242 255;
+  --on-accent: 255 255 255;
+  --link-visited: 103 65 217;
+  --success-fg: 30 112 48;
+  --success-bg: 235 251 238;
+  --warn-fg: 138 90 0;
+  --warn-bg: 255 249 219;
+  --danger-fg: 201 42 42;
+  --danger-bg: 255 245 245;
+  --tier-budget-fg: 30 112 48;
+  --tier-budget-bg: 235 251 238;
+  --tier-mid-fg: 154 74 0;
+  --tier-mid-bg: 255 244 230;
+  --tier-premium-fg: 134 46 156;
+  --tier-premium-bg: 248 240 252;
+  --tier-budget-solid: 47 158 68;
+  --tier-mid-solid: 240 140 0;
+  --tier-premium-solid: 156 54 181;
+  --premium-fg: var(--tier-premium-fg);
+}
+
 [data-theme="dark"] {
   color-scheme: dark;
-  --max-width: 72rem;
-  /* RGB 3원소: tailwind 알파 표기(text-fg/60)와 함께 쓰기 위함. 값은 docs/design/ref-design-system.md 2.2 */
   --bg: 13 17 23;
   --bg-subtle: 10 13 19;
   --bg-inset: 7 9 14;
@@ -22,6 +60,7 @@
   --accent-hover: 54 79 199;
   --accent-fg: 142 162 255;
   --accent-soft: 26 33 66;
+  --on-accent: 255 255 255;
   --link-visited: 177 151 252;
   --success-fg: 81 207 102;
   --success-bg: 16 36 26;
@@ -35,50 +74,30 @@
   --tier-mid-bg: 43 30 12;
   --tier-premium-fg: 229 153 247;
   --tier-premium-bg: 37 20 43;
-  --tier-budget-solid: 47 158 68;
-  --tier-mid-solid: 240 140 0;
-  --tier-premium-solid: 156 54 181;
-  --premium-fg: var(--tier-premium-fg);
-}
-
-/* 라이트는 data-theme="light" 로만 켠다. OS 설정 자동 적용(@media)은 화면 치환(4b)과 가드 테스트(4c)가 끝난 뒤에 추가한다. */
-[data-theme="light"] {
-  color-scheme: light;
-  --bg: 255 255 255;
-  --bg-subtle: 246 247 249;
-  --bg-inset: 238 240 243;
-  --surface: 255 255 255;
-  --surface-raised: 241 243 245;
-  --border: 223 227 232;
-  --border-strong: 138 147 163;
-  --fg: 26 29 36;
-  --fg-muted: 74 81 96;
-  --fg-subtle: 107 114 128;
-  --fg-disabled: 160 167 180;
-  --accent-fg: 59 91 219;
-  --accent-soft: 237 242 255;
-  --link-visited: 103 65 217;
-  --success-fg: 30 112 48;
-  --success-bg: 235 251 238;
-  --warn-fg: 138 90 0;
-  --warn-bg: 255 249 219;
-  --danger-fg: 201 42 42;
-  --danger-bg: 255 245 245;
-  --tier-budget-fg: 30 112 48;
-  --tier-budget-bg: 235 251 238;
-  --tier-mid-fg: 154 74 0;
-  --tier-mid-bg: 255 244 230;
-  --tier-premium-fg: 134 46 156;
-  --tier-premium-bg: 248 240 252;
 }
 
 @layer base {
+  html,
   body {
-    @apply bg-bg text-fg antialiased min-h-screen selection:bg-accent selection:text-white;
+    overflow-x: clip;
+  }
+  body {
+    @apply bg-bg text-fg antialiased min-h-screen selection:bg-accent selection:text-on-accent;
     word-break: keep-all;
   }
   a {
-    @apply text-accent-fg hover:text-accent-fg/80 transition-colors;
+    @apply text-accent-fg hover:text-accent-hover transition-colors;
+  }
+  :focus-visible {
+    @apply outline-none ring-2 ring-accent ring-offset-2 ring-offset-bg;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      transition: none !important;
+      animation: none !important;
+    }
   }
 }
 
@@ -87,45 +106,51 @@
     @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
   }
   .card {
-    @apply rounded-2xl border border-white/10 bg-white/[0.03] backdrop-blur-md p-5 shadow-lg shadow-black/20 transition-all duration-300 hover:border-accent/40 hover:bg-white/[0.06];
+    @apply rounded-xl border border-border bg-surface p-5 transition-colors hover:border-border-strong;
   }
   .btn {
-    @apply inline-flex items-center justify-center rounded-xl px-4 py-2.5 text-sm font-semibold transition-all duration-200 active:scale-95;
+    @apply inline-flex items-center justify-center rounded-lg px-4 py-2.5 text-sm font-semibold transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
   }
   .btn-primary {
-    @apply btn bg-gradient-to-r from-indigo-500 via-accent to-purple-600 text-white shadow-md shadow-accent/25 hover:shadow-lg hover:shadow-accent/40 hover:brightness-110;
+    @apply btn bg-accent text-on-accent hover:bg-accent-hover hover:text-on-accent;
   }
   .btn-ghost {
-    @apply btn border border-white/15 bg-white/5 text-slate-200 hover:bg-white/10 hover:border-white/25;
+    @apply btn border border-border bg-surface text-fg hover:bg-bg-subtle hover:text-fg;
+  }
+  .nav-link {
+    @apply inline-flex items-center rounded-md px-2.5 py-1.5 text-sm text-fg-muted no-underline transition-colors hover:bg-bg-subtle hover:text-fg;
   }
   .chip {
-    @apply inline-flex items-center whitespace-nowrap rounded-full px-2.5 py-0.5 text-xs font-semibold backdrop-blur-md border border-white/10;
+    @apply inline-flex items-center whitespace-nowrap rounded-full border border-border bg-bg-subtle px-2.5 py-0.5 text-xs font-medium text-fg-muted;
+  }
+  a.chip:hover {
+    @apply border-border-strong text-fg;
   }
   .field {
-    @apply w-full rounded-xl border border-white/15 bg-white/5 px-4 py-2.5 text-sm text-slate-100 placeholder:text-slate-400 outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-all;
+    @apply w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-fg placeholder:text-fg-subtle outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-colors;
   }
   .prose-wiki {
-    @apply whitespace-pre-wrap text-[15px] leading-7 text-slate-300;
+    @apply whitespace-pre-wrap text-base leading-7 text-fg;
   }
 
   /* 서버 마크다운 렌더 (WikiMarkdown) */
   .wiki-md {
-    @apply text-[15px] leading-7 text-slate-300;
+    @apply text-base leading-7 text-fg;
   }
   .wiki-md > * + * {
     @apply mt-3;
   }
   .wiki-md h3 {
-    @apply mt-6 border-b border-white/10 pb-1 text-base font-bold text-slate-100 scroll-mt-20;
+    @apply mt-6 border-b border-border pb-1 text-lg font-semibold text-fg scroll-mt-20;
   }
   .wiki-md h4 {
-    @apply mt-4 text-[15px] font-semibold text-slate-100 scroll-mt-20;
+    @apply mt-4 text-base font-semibold text-fg scroll-mt-20;
   }
   .wiki-md a {
     @apply underline underline-offset-4 decoration-1;
   }
   .wiki-md a.wiki-red {
-    @apply text-red-400 decoration-dotted;
+    @apply text-danger-fg decoration-dotted;
   }
   .wiki-md ul {
     @apply list-disc pl-5;
@@ -134,13 +159,13 @@
     @apply list-decimal pl-5;
   }
   .wiki-md blockquote {
-    @apply border-l-2 border-white/20 pl-3 text-slate-400;
+    @apply border-l-2 border-border-strong pl-3 text-fg-muted;
   }
   .wiki-md code {
-    @apply rounded bg-white/10 px-1 py-0.5 text-[13px];
+    @apply rounded bg-bg-inset px-1 py-0.5 text-[13px];
   }
   .wiki-md pre {
-    @apply overflow-x-auto rounded-lg bg-black/40 p-3;
+    @apply overflow-x-auto rounded-lg bg-bg-inset p-3;
   }
   .wiki-md pre code {
     @apply bg-transparent p-0;
@@ -153,43 +178,9 @@
   }
   .wiki-md th,
   .wiki-md td {
-    @apply border border-white/10 px-2 py-1 text-left align-top;
+    @apply border border-border px-2 py-1 text-left align-top;
   }
   .wiki-md th {
-    @apply bg-white/[0.06] text-slate-100;
+    @apply bg-bg-subtle font-semibold text-fg;
   }
-
-  /* Interactive Brainstorming Node Explorer */
-  .glass-panel {
-    @apply rounded-3xl border border-white/10 bg-gradient-to-b from-white/[0.08] to-white/[0.02] backdrop-blur-xl p-6 sm:p-8 shadow-2xl shadow-indigo-950/40;
-  }
-  
-  .node-bubble {
-    @apply relative flex flex-col items-center justify-center rounded-2xl cursor-pointer transition-all duration-300 select-none border border-white/15 text-center p-4 backdrop-blur-md hover:scale-105 active:scale-95 hover:z-20;
-  }
-
-  .node-bubble-hot {
-    @apply bg-gradient-to-br from-indigo-600/30 via-accent/30 to-purple-600/30 border-accent/50 shadow-lg shadow-accent/20 hover:shadow-accent/40 hover:border-accent ring-1 ring-accent/30;
-  }
-
-  .node-bubble-normal {
-    @apply bg-white/5 hover:bg-white/10 hover:border-white/30;
-  }
-
-  .node-bubble-active {
-    @apply bg-gradient-to-r from-accent to-purple-600 border-white text-white shadow-xl shadow-accent/50 scale-105 ring-2 ring-white/50;
-  }
-}
-
-@keyframes pulse-glow {
-  0%, 100% {
-    box-shadow: 0 0 15px rgba(59, 91, 219, 0.3);
-  }
-  50% {
-    box-shadow: 0 0 30px rgba(156, 54, 181, 0.5);
-  }
-}
-
-.animate-pulse-glow {
-  animation: pulse-glow 3s infinite ease-in-out;
 }

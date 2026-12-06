@@ -76,15 +76,15 @@ export default async function MePage() {
       {suspended && me.suspendedUntil ? (
         <section
           role="status"
-          className="card border-red-500/60 bg-red-500/10 text-sm text-red-200 hover:border-red-500/60 hover:bg-red-500/10"
+          className="card border-danger-fg/60 bg-danger-bg text-sm text-danger-fg hover:border-danger-fg/60 hover:bg-danger-bg"
         >
           <strong>제재 중</strong> · 계정이 {fmt(me.suspendedUntil)}까지 제재 중입니다. 사유: {me.suspensionReason ?? '기재되지 않음'}
         </section>
       ) : null}
 
       <header className="card">
-        <h1 className="text-2xl font-extrabold">{me.name ?? '이름 없는 사용자'}</h1>
-        <p className="mt-1 text-sm text-slate-400">
+        <h1 className="text-2xl font-bold">{me.name ?? '이름 없는 사용자'}</h1>
+        <p className="mt-1 text-sm text-fg-subtle">
           가입 {fmt(me.createdAt)} · <Link href={`/u/${id}`}>공개 프로필 보기</Link>
         </p>
       </header>
@@ -108,7 +108,7 @@ export default async function MePage() {
               aria-valuemax={100}
               aria-valuenow={progress.percent}
               aria-label={`다음 뱃지까지 ${progress.percent}%`}
-              className="mt-2 h-2 w-full overflow-hidden rounded-full bg-white/10"
+              className="mt-2 h-2 w-full overflow-hidden rounded-full bg-surface-raised"
             >
               <div className="h-full bg-accent" style={{ width: `${progress.percent}%` }} />
             </div>
@@ -129,7 +129,7 @@ export default async function MePage() {
           )}{' '}
           <Link href="/how-ranking-works">산정 방식</Link>
         </p>
-        <p className="mt-2 text-xs text-slate-400">기여는 문서 작성·편집으로만 쌓입니다. 투표·댓글은 기여가 아닙니다.</p>
+        <p className="mt-2 text-xs text-fg-subtle">기여는 문서 작성·편집으로만 쌓입니다. 투표·댓글은 기여가 아닙니다.</p>
       </section>
 
       <section aria-labelledby="profile-h">
@@ -144,7 +144,7 @@ export default async function MePage() {
           내 활동
         </h2>
         {activity.length === 0 ? (
-          <p className="card text-sm text-slate-400">
+          <p className="card text-sm text-fg-subtle">
             아직 기여가 없습니다. 문서를 쓰거나 고치면 기여 1건이 됩니다. <Link href="/themes">분류·상황 갤러리 둘러보기</Link>
           </p>
         ) : (
@@ -154,8 +154,8 @@ export default async function MePage() {
                 <Link href={a.href} className="font-semibold no-underline">
                   {a.kind === 'create' ? '문서 작성' : `편집 r${a.revision}`} · {a.itemName}
                 </Link>
-                <span className="ml-2 text-xs text-slate-400">{fmt(a.at)}</span>
-                {a.summary ? <p className="mt-1 text-xs text-slate-400">{a.summary}</p> : null}
+                <span className="ml-2 text-xs text-fg-subtle">{fmt(a.at)}</span>
+                {a.summary ? <p className="mt-1 text-xs text-fg-subtle">{a.summary}</p> : null}
               </li>
             ))}
           </ul>
@@ -164,10 +164,10 @@ export default async function MePage() {
 
       <section aria-labelledby="votes-h">
         <h2 id="votes-h" className="mb-2 text-lg font-bold">
-          내 투표 <span className="text-xs font-normal text-slate-400">(본인만 볼 수 있습니다)</span>
+          내 투표 <span className="text-xs font-normal text-fg-subtle">(본인만 볼 수 있습니다)</span>
         </h2>
         {votes.length === 0 ? (
-          <p className="card text-sm text-slate-400">아직 투표하지 않았습니다.</p>
+          <p className="card text-sm text-fg-subtle">아직 투표하지 않았습니다.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {votes.map((v) => (
@@ -176,7 +176,7 @@ export default async function MePage() {
                   {v.item.name}
                 </Link>{' '}
                 · {v.type === 'UP' ? '추천' : '비추천'} · 가중치 {v.weight.toFixed(2)}
-                <span className="ml-2 text-xs text-slate-400">{fmt(v.createdAt)}</span>
+                <span className="ml-2 text-xs text-fg-subtle">{fmt(v.createdAt)}</span>
               </li>
             ))}
           </ul>
@@ -191,7 +191,7 @@ export default async function MePage() {
           <Link href="/recent?scope=following">팔로우한 분류·상황 갤러리의 최근 변경 →</Link>
         </p>
         {follows.length === 0 ? (
-          <p className="card text-sm text-slate-400">
+          <p className="card text-sm text-fg-subtle">
             팔로우한 분류·상황 갤러리가 없습니다. <Link href="/themes">분류·상황 갤러리 둘러보기</Link>
           </p>
         ) : (
@@ -201,7 +201,7 @@ export default async function MePage() {
                 <Link href={`/theme/${theme.slug}`} className="font-semibold no-underline">
                   {theme.name}
                 </Link>{' '}
-                <span className="chip bg-white/10 text-slate-300">{STATUS_LABEL[theme.status]}</span>
+                <span className="chip bg-surface-raised text-fg-muted">{STATUS_LABEL[theme.status]}</span>
               </li>
             ))}
           </ul>

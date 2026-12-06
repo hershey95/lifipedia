@@ -33,7 +33,7 @@ export default async function NewItemPage({ params }: { params: Promise<{ slug: 
       <nav className="text-sm text-fg-subtle">
         <Link href={`/theme/${theme.slug}`}>{theme.name}</Link> / 새 문서
       </nav>
-      <h1 className="mt-2 text-2xl font-extrabold">{theme.name} — 제품 위키 작성</h1>
+      <h1 className="mt-2 text-2xl font-bold">{theme.name} — 제품 위키 작성</h1>
       <p className="mt-1 text-sm text-fg-muted">
         작성한 내용은 누구나 편집할 수 있고, 모든 편집은 이력에 남습니다.
       </p>

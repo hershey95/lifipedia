@@ -30,7 +30,7 @@ export function WikiTextRenderer({ text }: WikiLinkProps) {
           return (
             <span
               key={i}
-              className="relative inline-block font-semibold text-emerald-400 underline decoration-emerald-400/40 hover:text-emerald-300 hover:decoration-emerald-400 cursor-pointer px-1 rounded bg-emerald-500/10 hover:bg-emerald-500/20 transition-all"
+              className="relative inline"
               onMouseEnter={(e) => {
                 const rect = e.currentTarget.getBoundingClientRect();
                 setHoverState({
@@ -41,8 +41,8 @@ export function WikiTextRenderer({ text }: WikiLinkProps) {
               }}
               onMouseLeave={() => setHoverState(null)}
             >
-              <Link href={`/theme/${targetSlug}`} className="no-underline text-inherit">
-                📚 {targetName}
+              <Link href={`/theme/${targetSlug}`} className="underline underline-offset-4 decoration-1">
+                {targetName}
               </Link>
             </span>
           );
@@ -50,23 +50,14 @@ export function WikiTextRenderer({ text }: WikiLinkProps) {
         return <span key={i}>{part}</span>;
       })}
 
-      {/* Wikipedia-Style Hover Card Preview Popup */}
+      {/* 링크 미리보기 */}
       {hoverState && (
         <div
           style={{ left: hoverState.x, top: hoverState.y }}
-          className="fixed z-50 w-72 rounded-2xl border border-emerald-500/30 bg-[#0f172a]/95 backdrop-blur-2xl p-4 shadow-2xl shadow-emerald-950/50 text-slate-100 text-xs space-y-2 animate-in fade-in duration-150 pointer-events-none"
+          className="fixed z-50 w-64 rounded-lg border border-border bg-surface p-3 shadow-md text-fg text-xs space-y-1 pointer-events-none"
         >
-          <div className="flex items-center gap-1.5 text-emerald-400 font-bold">
-            <span>📖 위키피디아 연관 가이드</span>
-          </div>
-          <h5 className="font-extrabold text-sm text-white">{hoverState.name}</h5>
-          <p className="text-slate-300 line-clamp-2">
-            유저들이 실시간으로 공동 작성하고 3-Tier 저/중/고가 랭킹을 매기는 갤러리 문서입니다.
-          </p>
-          <div className="pt-2 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-400">
-            <span>👥 유저 참여 집단지성</span>
-            <span className="text-emerald-400 font-bold">클릭 시 문서로 이동 ➔</span>
-          </div>
+          <p className="font-semibold text-sm text-fg">{hoverState.name}</p>
+          <p className="text-fg-muted">누르면 이 갤러리로 이동합니다.</p>
         </div>
       )}
     </span>

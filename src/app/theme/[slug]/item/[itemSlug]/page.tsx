@@ -105,7 +105,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
   return (
     <div className="flex flex-col gap-6">
       {readOnly ? (
-        <p role="status" className="rounded-xl border border-white/10 bg-warn-bg p-3 text-sm text-warn-fg">
+        <p role="status" className="rounded-xl border border-border bg-warn-bg p-3 text-sm text-warn-fg">
           지난 리비전(r{pastRevision})입니다. 읽기 전용입니다.{' '}
           <Link href={`/theme/${item.theme.slug}/item/${item.slug}`}>현재 문서 보기</Link>
           {' · '}
@@ -115,7 +115,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
         <ViewBeacon targetType="ITEM" targetId={item.id} />
       )}
       {!readOnly && stub.length > 0 ? (
-        <p role="note" className="rounded-xl border border-white/10 bg-white/[0.03] p-3 text-sm text-fg-muted">
+        <p role="note" className="rounded-xl border border-border bg-bg-subtle p-3 text-sm text-fg-muted">
           이 문서는 토막 문서입니다: {stub.join(' · ')}.{' '}
           <Link href={`/theme/${item.theme.slug}/item/${item.slug}/edit`}>편집하기</Link>
           {' · '}
@@ -135,7 +135,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="min-w-0">
           <div className="flex flex-wrap items-center gap-2">
-            <h1 className="text-2xl font-extrabold">{item.name}</h1>
+            <h1 className="text-2xl font-bold">{item.name}</h1>
             <TierBadge tier={item.tier} />
             {protection.level !== 'NONE' && (
               <span className="chip bg-warn-bg text-warn-fg">{protectionLabel(protection.level)}</span>
@@ -185,8 +185,8 @@ export default async function ItemPage({ params, searchParams }: Params) {
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <article className="flex flex-col gap-6">
           {toc.length >= 3 ? (
-            <nav aria-label="목차" className="rounded-xl border border-white/10 bg-white/[0.03] p-4 text-sm">
-              <p className="mb-2 font-semibold text-slate-200">목차</p>
+            <nav aria-label="목차" className="rounded-xl border border-border bg-bg-subtle p-4 text-sm">
+              <p className="mb-2 font-semibold text-fg">목차</p>
               <ol className="flex flex-col gap-1">
                 {toc.map((t) => (
                   <li key={t.id} className={t.depth === 3 ? 'pl-4' : ''}>
@@ -237,7 +237,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
               <h2 className="text-sm font-bold">{item.name}</h2>
             </div>
             {item.imageUrl ? (
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-white/5">
+              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-lg bg-bg-subtle">
                 <Image src={item.imageUrl} alt={item.name} fill className="object-contain" unoptimized />
               </div>
             ) : null}
@@ -307,7 +307,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section>
-      <h2 className="mb-2 border-b border-white/10 pb-1 text-lg font-bold">{title}</h2>
+      <h2 className="mb-2 border-b border-border pb-1 text-lg font-bold">{title}</h2>
       {children}
     </section>
   );

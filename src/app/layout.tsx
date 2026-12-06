@@ -10,24 +10,16 @@ import { currentUser } from '@/lib/auth';
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXTAUTH_URL ?? 'http://localhost:3000'),
   title: {
-    default: 'Lifipedia — 레딧/디시 커뮤니티 + 위키피디아 제품 랭킹',
+    default: 'Lifipedia — 실사용자들이 픽한 아이템 정리',
     template: '%s | Lifipedia',
   },
   description:
-    '5대 라이프 허브 서브 갤러리와 위키피디아 교차링크, 3-Tier 저/중/고가 랭킹 위키 커뮤니티.',
+    '실사용자들이 픽한 아이템 정리, 저희가 대신 해드립니다. 상황별로 저가·중가·고가 문서를 사용자 추천 순으로 보여 줍니다.',
   openGraph: { type: 'website', siteName: 'Lifipedia', locale: 'ko_KR' },
 };
 
-const HUB_ICONS: Record<string, string> = {
-  '연령/생애주기': '👥',
-  '주거/공간': '🏠',
-  '취미/아웃도어': '⛺',
-  '상황/선물': '🎁',
-  '테크/가전': '⚡',
-};
-
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
-  // DB에서 5대 라이프 허브 서브 갤러리 쿼리
+  // 사이드바: 허브별 하위 상황 갤러리
   const subGalleries = await prisma.theme.findMany({
     where: { status: 'ACTIVE', parentId: { not: null }, kind: 'SITUATION' },
     select: {
@@ -46,7 +38,6 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     if (!groupMap.has(cat)) {
       groupMap.set(cat, {
         hubName: cat,
-        icon: HUB_ICONS[cat] || '📌',
         galleries: [],
       });
     }
@@ -64,10 +55,9 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="ko">
       <body>
         <Providers>
-          {/* 상단 메인 레딧 스타일 글로벌 헤더 */}
           <Header unreadCount={unreadCount} />
 
-          {/* 메인 레이아웃: 좌측 레딧/디시 5대 허브 사이드바 + 우측 메인 피드 */}
+          {/* 좌측 사이드바 + 본문 */}
           <div className="wrap py-6">
             <div className="flex flex-col lg:flex-row items-start gap-6">
               <Sidebar groups={sidebarGroups} />
@@ -75,12 +65,12 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             </div>
           </div>
 
-          <footer className="mt-16 border-t border-white/10 py-8 text-xs text-slate-400">
+          <footer className="mt-16 border-t border-border py-8 text-xs text-fg-subtle">
             <div className="wrap flex flex-col gap-2 sm:flex-row sm:justify-between">
-              <p>Lifipedia — r/Lifipedia 집단지성 3-Tier 제품 위키 랭킹 커뮤니티.</p>
+              <p>Lifipedia — 비교하고 찾는 수고는 저희가 줄여드릴게요.</p>
               <nav className="flex gap-4">
-                <Link href="/how-ranking-works">투명 랭킹 공식</Link>
-                <Link href="/themes/new">서브 갤러리 만들기</Link>
+                <Link href="/how-ranking-works">순위 산정 방식</Link>
+                <Link href="/themes/new">상황 갤러리 제안</Link>
               </nav>
             </div>
           </footer>

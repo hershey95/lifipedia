@@ -15,9 +15,9 @@ export const metadata: Metadata = { title: '최근 변경', description: '위키
 const PAGE = 50;
 const KIND_LABEL: Record<ChangeKind, string> = { create: '새 문서', edit: '편집', revert: '되돌림' };
 const KIND_STYLE: Record<ChangeKind, string> = {
-  create: 'bg-emerald-500/15 text-emerald-300',
-  edit: 'bg-white/10 text-slate-300',
-  revert: 'bg-amber-500/15 text-amber-300',
+  create: 'bg-success-bg text-success-fg',
+  edit: 'bg-surface-raised text-fg-muted',
+  revert: 'bg-warn-bg text-warn-fg',
 };
 const fmt = (d: Date) => d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' });
 
@@ -63,7 +63,7 @@ export default async function RecentPage({
 
   return (
     <div className="flex flex-col gap-4">
-      <h1 className="text-2xl font-bold text-slate-100">최근 변경</h1>
+      <h1 className="text-2xl font-bold text-fg">최근 변경</h1>
       <nav aria-label="범위" className="flex flex-wrap gap-3 text-sm">
         <Link
           href={recentHref({ following: false, createdOnly })}
@@ -85,7 +85,7 @@ export default async function RecentPage({
         </Link>
       </nav>
       {page.length === 0 ? (
-        <p className="text-sm text-slate-400">
+        <p className="text-sm text-fg-subtle">
           {createdOnly && !(following && followCount === 0) ? (
             '조건에 맞는 새 문서가 없습니다.'
           ) : !following ? (
@@ -101,7 +101,7 @@ export default async function RecentPage({
           )}
         </p>
       ) : (
-        <ul aria-label="최근 변경 목록" className="flex flex-col divide-y divide-white/10 rounded-xl border border-white/10">
+        <ul aria-label="최근 변경 목록" className="flex flex-col divide-y divide-border rounded-xl border border-border">
           {page.map((r) => {
             const kind = changeKind(r.revision, r.revertOfRevision);
             const ev = byEdit.get(r.id);
@@ -112,33 +112,33 @@ export default async function RecentPage({
               : [];
             return (
               <li key={r.id} className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 break-words px-4 py-3 text-sm">
-                <time className="w-28 shrink-0 text-xs text-slate-400" dateTime={r.createdAt.toISOString()}>
+                <time className="w-28 shrink-0 text-xs text-fg-subtle" dateTime={r.createdAt.toISOString()}>
                   {fmt(r.createdAt)}
                 </time>
                 <span className={`rounded px-1.5 py-0.5 text-xs ${KIND_STYLE[kind]}`}>{KIND_LABEL[kind]}</span>
                 {tags.map((tag) => (
-                  <span key={tag} className="rounded bg-amber-500/15 px-1.5 py-0.5 text-xs text-amber-300">{tag}</span>
+                  <span key={tag} className="rounded bg-warn-bg px-1.5 py-0.5 text-xs text-warn-fg">{tag}</span>
                 ))}
                 <Link href={`/theme/${r.item.theme.slug}/item/${r.item.slug}`} className="font-semibold">
                   {r.item.name}
                 </Link>
                 <Link
                   href={`/theme/${r.item.theme.slug}/item/${r.item.slug}/history`}
-                  className="text-xs text-slate-400"
+                  className="text-xs text-fg-subtle"
                   aria-label={`리비전 ${r.revision} 이력`}
                 >
                   r{r.revision}
                 </Link>
                 {r.editor ? (
-                  <Link href={`/u/${r.editor.id}`} className="text-slate-300">
+                  <Link href={`/u/${r.editor.id}`} className="text-fg-muted">
                     {r.editor.name ?? '익명'}
                   </Link>
                 ) : (
-                  <span className="text-slate-400">탈퇴한 사용자</span>
+                  <span className="text-fg-subtle">탈퇴한 사용자</span>
                 )}
-                {r.summary ? <span className="text-slate-400 [overflow-wrap:anywhere]">— {r.summary}</span> : null}
+                {r.summary ? <span className="text-fg-subtle [overflow-wrap:anywhere]">— {r.summary}</span> : null}
                 {ev && (!ev.credited || ev.voidedAt) ? (
-                  <span className="text-xs text-slate-400">{ev.voidedAt ? '기여 무효' : '기여 미적립'}</span>
+                  <span className="text-xs text-fg-subtle">{ev.voidedAt ? '기여 무효' : '기여 미적립'}</span>
                 ) : null}
               </li>
             );

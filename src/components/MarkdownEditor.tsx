@@ -13,20 +13,25 @@ type MarkdownEditorProps = {
   maxLength?: number;
 };
 
-const WIKI_TEMPLATE = `## 📌 개요
-이 제품은 [[20대 자취·독립 갤러리]]에서 가장 지지받는 1위 아이템입니다.
+const WIKI_TEMPLATE = `## 개요
+어떤 제품인지 한두 문장으로 씁니다.
 
-## 💡 주요 특징 & 장점
-- **휴대성 & 조작감**: 가볍고 소음이 적어 사용하기 편리합니다.
-- **가성비**: 동급 대비 월등한 스펙을 자랑합니다.
+## 사양
+| 항목 | 값 | 출처 |
+|---|---|---|
+| 무게 |  |  |
+| 가격(조회일) |  |  |
 
-## ⚙️ 주요 스펙
-| 항목 | 사양 |
-|---|---|
-| 전원 | 220V 무선 |
-| 무게 | 1.2kg |
+## 장점
+- 출처로 확인된 사실만 씁니다.
 
-## 🔗 연관 문서
+## 단점
+-
+
+## 이런 분께
+-
+
+## 관련 문서
 - [[문서 이름]]
 `;
 
@@ -70,9 +75,9 @@ export function MarkdownEditor({
     <div className="space-y-2 select-none">
       {/* 라벨 & 탭 스위처 */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <label className="text-sm font-bold text-slate-200 flex items-center gap-1.5">
+        <label className="text-sm font-semibold text-fg flex items-center gap-1.5">
           <span>{label}</span>
-          {required && <span className="text-accent-fg">*</span>}
+          {required && <span className="text-danger-fg" aria-hidden>*</span>}
         </label>
 
         {/* 탭 토글 & 템플릿 버튼 */}
@@ -80,42 +85,46 @@ export function MarkdownEditor({
           <button
             type="button"
             onClick={() => onChange(value ? value + '\n\n' + WIKI_TEMPLATE : WIKI_TEMPLATE)}
-            className="chip bg-indigo-500/20 text-indigo-300 border-indigo-400/30 hover:bg-indigo-500/30 transition-all text-[11px] cursor-pointer"
+            className="btn-ghost px-2.5 py-1 text-xs"
           >
-            📋 위키 템플릿 삽입
+            문서 틀 넣기
           </button>
 
-          <div className="flex items-center gap-1 bg-black/40 p-1 rounded-xl border border-white/10">
+          <div className="flex items-center gap-1 bg-bg-inset p-1 rounded-lg border border-border" role="tablist">
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === 'WRITE'}
               onClick={() => setActiveTab('WRITE')}
-              className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                activeTab === 'WRITE' ? 'bg-accent text-white shadow-sm' : 'text-slate-400 hover:text-white'
+              className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
+                activeTab === 'WRITE' ? 'bg-surface text-fg' : 'text-fg-subtle hover:text-fg'
               }`}
             >
-              ✍️ 작성
+              작성
             </button>
             <button
               type="button"
+              role="tab"
+              aria-selected={activeTab === 'PREVIEW'}
               onClick={() => setActiveTab('PREVIEW')}
-              className={`px-3 py-1 text-xs font-bold rounded-lg transition-all ${
-                activeTab === 'PREVIEW' ? 'bg-accent text-white shadow-sm' : 'text-slate-400 hover:text-white'
+              className={`px-3 py-1 text-xs font-semibold rounded-md transition-colors ${
+                activeTab === 'PREVIEW' ? 'bg-surface text-fg' : 'text-fg-subtle hover:text-fg'
               }`}
             >
-              👁️ 실시간 미리보기
+              미리보기
             </button>
           </div>
         </div>
       </div>
 
-      {/* 툴바 툴킷 (Write 모드일 때만 표시) */}
+      {/* 툴바 (작성 탭에서만) */}
       {activeTab === 'WRITE' && (
-        <div className="flex flex-wrap items-center gap-1 p-2 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
+        <div className="flex flex-wrap items-center gap-1 p-2 rounded-lg bg-bg-subtle border border-border text-xs">
           <button
             type="button"
             title="굵게"
             onClick={() => insertText('**', '**', '굵은 텍스트')}
-            className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/15 text-slate-200 font-bold"
+            className="px-2.5 py-1 rounded bg-bg-subtle hover:bg-surface-raised text-fg font-bold"
           >
             B
           </button>
@@ -123,7 +132,7 @@ export function MarkdownEditor({
             type="button"
             title="기울임"
             onClick={() => insertText('*', '*', '기울임 텍스트')}
-            className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/15 text-slate-200 italic font-serif"
+            className="px-2.5 py-1 rounded bg-bg-subtle hover:bg-surface-raised text-fg italic font-serif"
           >
             I
           </button>
@@ -131,45 +140,44 @@ export function MarkdownEditor({
             type="button"
             title="제목"
             onClick={() => insertText('### ', '', '소제목')}
-            className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/15 text-slate-200 font-black"
+            className="px-2.5 py-1 rounded bg-bg-subtle hover:bg-surface-raised text-fg font-semibold"
           >
             H3
           </button>
-          <span className="w-px h-4 bg-white/10 mx-1" />
+          <span className="w-px h-4 bg-border mx-1" />
 
-          {/* 위키피디아 [[교차링크]] 삽입 버튼 */}
           <button
             type="button"
-            title="위키 교차 링크"
+            title="다른 문서로 링크"
             onClick={() => setShowWikiModal(true)}
-            className="px-2.5 py-1 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 font-bold hover:bg-emerald-500/30 flex items-center gap-1"
+            className="px-2.5 py-1 rounded bg-bg-subtle hover:bg-surface-raised text-fg"
           >
-            📚 [[교차링크]]
+            문서 링크
           </button>
 
           <button
             type="button"
             title="목록"
             onClick={() => insertText('- ', '', '목록 항목')}
-            className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/15 text-slate-200"
+            className="px-2.5 py-1 rounded bg-bg-subtle hover:bg-surface-raised text-fg"
           >
-            • 목록
+            목록
           </button>
           <button
             type="button"
             title="표(Table)"
             onClick={() => insertText('\n| 항목 | 스펙 |\n|---|---|\n| 사양 | ', ' |\n', '내용')}
-            className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/15 text-slate-200"
+            className="px-2.5 py-1 rounded bg-bg-subtle hover:bg-surface-raised text-fg"
           >
-            📊 표
+            표
           </button>
           <button
             type="button"
             title="인용구"
             onClick={() => insertText('> ', '', '인용 내용')}
-            className="px-2.5 py-1 rounded bg-white/5 hover:bg-white/15 text-slate-200"
+            className="px-2.5 py-1 rounded bg-bg-subtle hover:bg-surface-raised text-fg"
           >
-            “ 인용
+            인용
           </button>
         </div>
       )}
@@ -186,21 +194,17 @@ export function MarkdownEditor({
             placeholder={placeholder}
             className="field min-h-48 font-mono text-sm leading-relaxed"
           />
-          <div className="mt-1 flex justify-end text-[11px] text-slate-400">
+          <div className="mt-1 flex justify-end text-[11px] text-fg-subtle">
             <span>{value.length.toLocaleString()} / {maxLength.toLocaleString()}자</span>
           </div>
         </div>
       ) : (
-        <div className="card bg-[#070b14]/90 border-accent/40 p-5 min-h-48 space-y-2 overflow-y-auto">
-          <div className="flex items-center justify-between border-b border-white/10 pb-2 text-xs text-accent-fg font-bold">
-            <span>👁️ 실시간 위키피디아 렌더링 미리보기</span>
-            <span className="text-[10px] text-slate-400">[[교차링크]] 마우스 호버 시 팝업 카드 동작</span>
-          </div>
-          <div className="prose-wiki text-sm leading-relaxed text-slate-200">
+        <div className="card min-h-48 space-y-2 overflow-y-auto">
+          <div className="prose-wiki">
             {value ? (
               <WikiTextRenderer text={value} />
             ) : (
-              <p className="text-slate-500 italic">내용을 작성하시면 여기에 실시간 렌더링이 표시됩니다.</p>
+              <p className="text-fg-subtle">작성한 내용이 여기에 보입니다.</p>
             )}
           </div>
         </div>
@@ -208,17 +212,15 @@ export function MarkdownEditor({
 
       {/* [[WikiLink]] 도우미 모달 */}
       {showWikiModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-          <div className="card w-full max-w-md bg-slate-900 border-white/20 p-6 space-y-4 shadow-2xl">
-            <h4 className="text-base font-black text-white flex items-center gap-2">
-              <span>📚 교차 링크([[WikiLink]]) 도우미</span>
-            </h4>
-            <p className="text-xs text-slate-300">
-              연결하고 싶은 서브 갤러리나 제품명을 입력하세요.
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-fg/40 p-4">
+          <div className="card w-full max-w-md p-6 space-y-4 shadow-lg" role="dialog" aria-modal="true">
+            <h4 className="text-base font-semibold text-fg">문서 링크 넣기</h4>
+            <p className="text-xs text-fg-muted">
+              연결할 갤러리나 문서 이름을 입력하세요.
             </p>
             <input
               type="text"
-              placeholder="예: 20대 자취·독립 갤러리, 1구 인덕션..."
+              placeholder="예: 캠핑·차박 갤러리"
               value={wikiSearchInput}
               onChange={(e) => setWikiSearchInput(e.target.value)}
               className="field"

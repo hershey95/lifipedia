@@ -3,7 +3,7 @@ import Link from 'next/link';
 export default function NotFound() {
   return (
     <div className="card mx-auto max-w-lg text-center">
-      <h1 className="text-2xl font-extrabold">문서를 찾을 수 없습니다</h1>
+      <h1 className="text-2xl font-bold">문서를 찾을 수 없습니다</h1>
       <p className="mt-2 text-sm text-fg-muted">
         주소가 바뀌었거나, 아직 아무도 작성하지 않은 문서일 수 있습니다.
       </p>

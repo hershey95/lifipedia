@@ -22,7 +22,7 @@ export function SearchBox() {
         placeholder="검색"
         value={value}
         onChange={(event) => setValue(event.target.value)}
-        className="w-28 rounded-lg border border-black/15 px-3 py-1.5 text-sm outline-none focus:w-44 focus:border-accent sm:w-40 sm:focus:w-56"
+        className="w-28 rounded-lg border border-border px-3 py-1.5 text-sm outline-none focus:w-44 focus:border-accent sm:w-40 sm:focus:w-56"
       />
     </form>
   );

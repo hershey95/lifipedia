@@ -48,7 +48,7 @@ export default async function RankingsPage({
   return (
     <div className="flex flex-col gap-6">
       <header>
-        <h1 className="text-2xl font-extrabold">순위 아카이브</h1>
+        <h1 className="text-2xl font-bold">순위 아카이브</h1>
         <p className="mt-2 max-w-2xl text-sm text-ink/65">
           Top 1은 고정되지 않습니다. 매달 1일에 지난달 순위가, 매년 1월 1일에 지난해 순위가 그대로 박제되어
           영구 보존됩니다. 시간이 지날수록 &lsquo;그때 무엇이 1위였나&rsquo;의 기록이 쌓입니다.

@@ -6,7 +6,7 @@ import { signIn, signOut, useSession } from 'next-auth/react';
 export function AuthButton() {
   const { data: session, status } = useSession();
 
-  if (status === 'loading') return <span className="text-sm text-slate-400">…</span>;
+  if (status === 'loading') return <span className="text-sm text-fg-subtle">…</span>;
 
   if (!session?.user) {
     return (

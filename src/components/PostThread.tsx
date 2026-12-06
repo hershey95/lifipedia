@@ -139,7 +139,7 @@ function HelpfulButton({ commentId, initial }: { commentId: string; initial: boo
       >
         도움됨
       </button>
-      {error ? <p role="alert" className="text-xs text-red-600">{error}</p> : null}
+      {error ? <p role="alert" className="text-xs text-danger-fg">{error}</p> : null}
     </div>
   );
 }
@@ -284,7 +284,7 @@ function CommentForm({ postId, parentId, canAttach, onDone }: { postId: string; 
         maxLength={BOARD_RULES.COMMENT_MAX}
       />
       {canAttach ? <ItemPicker picked={picked} onChange={setPicked} /> : null}
-      {error ? <p role="alert" className="text-sm text-red-600">{error}</p> : null}
+      {error ? <p role="alert" className="text-sm text-danger-fg">{error}</p> : null}
       <button type="submit" className="btn-primary self-start" disabled={busy}>
         {busy ? '등록 중…' : '등록'}
       </button>

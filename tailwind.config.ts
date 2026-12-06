@@ -14,6 +14,7 @@ const config: Config = {
         border: { DEFAULT: v('border'), strong: v('border-strong') },
         fg: { DEFAULT: v('fg'), muted: v('fg-muted'), subtle: v('fg-subtle'), disabled: v('fg-disabled') },
         accent: { DEFAULT: v('accent'), hover: v('accent-hover'), fg: v('accent-fg'), soft: v('accent-soft') },
+        'on-accent': v('on-accent'),
         'link-visited': v('link-visited'),
         success: { fg: v('success-fg'), bg: v('success-bg') },
         warn: { fg: v('warn-fg'), bg: v('warn-bg') },

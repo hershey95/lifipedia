@@ -17,7 +17,7 @@ export default async function SignInPage({
 
   return (
     <div className="mx-auto max-w-md">
-      <h1 className="text-2xl font-extrabold">로그인</h1>
+      <h1 className="text-2xl font-bold">로그인</h1>
       <p className="mt-2 text-sm text-ink/65">
         위키 작성, 투표, 상황 갤러리 제안에는 로그인이 필요합니다. 읽기는 로그인 없이도 가능합니다.
       </p>

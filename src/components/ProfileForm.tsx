@@ -82,7 +82,7 @@ export function ProfileForm({
       </div>
       <div className="flex flex-col gap-1">
         <label htmlFor="me-bio" className="text-sm font-semibold">
-          소개 <span className="font-normal text-slate-400">({bio.length}/200)</span>
+          소개 <span className="font-normal text-fg-subtle">({bio.length}/200)</span>
         </label>
         <textarea
           id="me-bio"
@@ -97,7 +97,7 @@ export function ProfileForm({
         <button type="submit" className="btn-primary" disabled={busy || disabled}>
           {busy ? '저장 중…' : '저장'}
         </button>
-        {disabled ? <span className="text-xs text-slate-400">제재 중에는 프로필을 수정할 수 없습니다.</span> : null}
+        {disabled ? <span className="text-xs text-fg-subtle">제재 중에는 프로필을 수정할 수 없습니다.</span> : null}
         {expired ? (
           <button type="button" className="btn-ghost" onClick={() => signIn(undefined, { callbackUrl: '/me' })}>
             다시 로그인
@@ -107,7 +107,7 @@ export function ProfileForm({
       <p
         role={failed ? 'alert' : 'status'}
         aria-live={failed ? 'assertive' : 'polite'}
-        className={`min-h-5 text-sm ${failed ? 'text-red-300' : 'text-slate-300'}`}
+        className={`min-h-5 text-sm ${failed ? 'text-danger-fg' : 'text-fg-muted'}`}
       >
         {message}
       </p>
