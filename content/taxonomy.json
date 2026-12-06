@@ -539,6 +539,10 @@
               "name": "고광량 메인 캠핑 랜턴"
             },
             {
+              "slug": "portable-power-banks-under-100wh",
+              "name": "휴대용 보조배터리 (100Wh 이하)"
+            },
+            {
               "slug": "portable-power-stations-small",
               "name": "소형 파워뱅크 (200~500Wh)"
             },
