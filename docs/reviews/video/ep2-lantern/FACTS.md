@@ -27,6 +27,7 @@
 ## 고가 — 크레모아 멀티페이스 L
 - 출처: 1) 프리즘 공식몰 https://m.prismlight.co.kr/product/detail.html?product_no=699 (조회일 2026-12-06) 2) CLAYMORE 공식(3FACE PRO L) https://www.claymoreoutdoor.com/products/3face-pro-l (조회일 2026-12-06)
 - 인용: 출처1 "판매가 259,000원", "최대 6,000루멘 … 5가지 색온도, 전용 앱 제어, 29,400mAh 대용량 배터리, 최대 80시간 사용" / 출처2 "Battery Capacity 106.722 Wh (10.89V 9,800 mAh)", "Weight 942 g"
+- 글로벌 인용 확인: 12-06 일일 점검은 curl 429 로 못 읽었으나, Claude 가 같은 날 Orca 브라우저로 claymoreoutdoor.com/products/3facepro-l·3facepro-x 를 열어 "106.722 Wh (10.89V 9,800 mAh)"·"942 g"·"142.296 Wh (14.52V 9,800mAh)"·"1,202 g" 원문 일치를 확인했다.
 - 동일 제품 근거(추론, 문서 표기): 국내 29,400mAh 와 글로벌 10.89V 9,800mAh(3셀)가 일치. 무게·Wh 는 글로벌 페이지 수치이므로 화면 출처에 CLAYMORE 공식을 함께 적는다.
 - 아쉬운 점(문서): 106.722Wh 라 항공기 반입 제한 기준에 유의. 942g·259,000원이라 소형·미니멀 캠핑에는 과한 사양.
 - 용도(문서): 밝기·사용 시간·무게·Wh 가 모두 공식 확인되는 대용량·고광량.
