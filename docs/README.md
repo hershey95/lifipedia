@@ -16,6 +16,7 @@ Claude 와 안티가 같은 구조를 보도록 한 장으로 정리했다. 모�
 - 위키백과 기능 전수조사·적용 계획: `docs/design/2026-W49-wiki-features.md`(특수 문서 190개 판정, W49 큐). 위키 주제 리서치는 이것을 반복하지 말고 구현 사례를 찾는다
 - 주간 설계서(`docs/design/2026-W44/W45/W47-*.md`): PROGRESS 가 가리키는 항목에서만 해당 절을 읽는다. 전체를 읽지 않는다.
 - `docs/design/ref-*.md`(백엔드·프론트·보안·디자인 시스템 레퍼런스, 각 40~57KB): **통째로 읽지 말고** 필요한 절만 검색해서 읽는다. 디자인 토큰은 `ref-design-system.md`.
+- 외부 디자인 레퍼런스(화해·오늘의집·토스): `docs/design/references/omd/TAKEAWAYS.md` 만 읽는다(구조·문구만 가져오고 색·로고·글꼴은 안 가져옴). 원본 DESIGN.md 3개는 필요한 절만.
 
 ## 협업 절차
 - `docs/reviews/README.md` 채널·일정·피드백 규칙·리뷰 템플릿 / `docs/reviews/RELAY.md` 매일 09시 무인 점검 절차
