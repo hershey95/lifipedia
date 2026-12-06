@@ -62,7 +62,7 @@
 설계서: `docs/design/2026-W49-wiki-features.md` (6절 순서로 집는다. 위키백과 기능 전수조사, 11/18 사용자 지시). **일요일 설계 세션: 이 섹션과 설계서는 이미 있다. 새 W49 문서를 만들지 말고 순서만 조정한다.** W1~W4 는 새 스키마를 만들지 않는다. 하지만 build 는 G(`db:push`) 전까지 기존 페이지의 `P2021` 로 실패한다. 이 실패는 "build 미확인"으로 적고, 원인을 찾느라 시간을 쓰지 않는다.
 **11-22 조정**: 순서는 설계서 **10절**을 따른다(10.3 요일표). R 추가, G 분리, S·K 는 W50 으로 확정.
 - [x] G-사람 (2026-11-27 확인) 개발 DB `prisma/dev.db` 에 게시판·알림까지의 테이블이 있고 `npm run build` exit 0(HEAD). 언제 누가 반영했는지는 확인하지 못했다. 그동안의 "build 미확인: P2021" 은 무인 스크립트가 **빈 임시 DB** 를 쓴 탓이었고 같은 날 고쳤다. 컬럼 단위 비교와 화면 육안 확인은 아직
-- [~] G-대화형 **대화형 Claude 만**(`scripts/` 수정): ① `collect-facts.py` `KeyError: 'items'`(`taxonomy.json` 건너뛰기) ② 시드 import·재배치 래퍼 ③ `taxonomy.json` 키 변환 ④ 무인 Bash 허용 상태 한 줄 기록. 무인 세션은 집지 않는다. 12-06: ② 완료(`scripts/import-taxonomy.ts`, 분류 169·배치 142). ③ 은 W51 G1 이 `parseTaxonomySeed` 쪽에서 푼다(파일 키는 그대로)
+- [~] G-대화형 **대화형 Claude 만**(`scripts/` 수정): ① `collect-facts.py` `KeyError: 'items'`(`taxonomy.json` 건너뛰기) ② 시드 import·재배치 래퍼 ③ `taxonomy.json` 키 변환 ④ 무인 Bash 허용 상태 한 줄 기록. 무인 세션은 집지 않는다. 12-06: ② 완료(`scripts/import-taxonomy.ts`, 분류 169·배치 142). ③ 은 W51 G1 이 `normalizeTaxonomySeed` 로 푼다(파일은 그대로)
 - [x] W1 (65922ab, build 미확인: P2021) 리비전 비교 `history?from=&to=` · 고정 링크 `?rev=N` · 되돌리기 버튼 (6절 W1)
 - [x] W2 (b82d38d, build 미확인: P2021) 위키링크 해석: 빨간 링크·동명 문서·역링크 (6절 W2)
 - [x] (b1819bd, build 미확인: P2021) R-1 W1·W2 수용 수정: `?rev=` 폴백·리졸버 `ACTIVE`·`missing=1`·역링크 세 필드·삭제 문서 history 404·되돌리기 버튼 보호 수준·`min-w-0`·`테마` 문구 (10.4, 11-20 답신) — 월
@@ -120,9 +120,9 @@
 - [ ] E1-2 `revert-service` 추출(별도 커밋) + `isOperator`(`ADMIN_USER_IDS`, 없으면 403) + `api/admin/cases`·`resolve`·`takedown` + 판정 효과·제재·허위 신고 정지 + lifecycle 기한 구제 + `/admin/cases`·`/moderation-log` + GLOSSARY 사건·제재·공개 기록 (2.2) — 월. 끝나면 보안 검토
 - [ ] E1-3 블라인드 적용: `visibleBody` + 글·댓글 화면·API 409·`generateMetadata` (2.3) — 화
 - [ ] K ③④ `ink` 치환 7파일 32건, 그룹별 커밋, `-ink(/[0-9]+)?\b` 0건 (2.4) — 화
-- [ ] H 문구: H1 나머지(grep 범위, 주석 포함) + `copy-guard.test.ts` · H3 문서 머리 · H4 `personLabel`("기록 없음"/"판정(공개 기록)") 11곳 (2.5) — 수
-- [ ] H2 사이드바 `order-last lg:order-first` + H8 목록·토론·최근 변경 범위를 하위 분류·배치 분류까지(`descendantIds`) (2.6) — 수. 끝나면 UX 검토
-- [ ] G1 `api/items` 소분류만 422 · `parseTaxonomySeed` `situationSlug` 키(→ `content:check` taxonomy 0) · H5 `seed.ts` 시드 팔로워 제거 (2.7) — 목
+- [ ] H 문구: H1 나머지(grep 범위, 주석 포함) + `copy-guard.test.ts` + 푸터 "공개 기록" 링크 · H3 문서 머리 · H4 `personLabel`("기록 없음"/"판정(공개 기록)") 11곳 (2.5) — 수
+- [ ] H2 사이드바를 DOM 에서 본문 뒤로 + `lg:order-first` + H8 목록·토론·최근 변경 범위를 하위 분류·배치 분류까지(`descendantIds`) (2.6) — 수. 끝나면 UX 검토
+- [ ] G1 `api/items` 소분류(자식 없음 + 깊이 3)만 통과, 나머지 422 · `normalizeTaxonomySeed`(중첩 `children`·`situationSlug`·`placements` → `content:check` taxonomy 0) · H5 `seed.ts` 시드 팔로워 제거 (2.7) — 목
 - [ ] S-1 `sources.ts`·`wiki.ts` 해시 호환·`snapshotUrls`·`checkEdit` 출처 URL (2.8, API·폼은 S-2) — 목
 - [ ] 회고 `reviews/retro/2026-W51-retro.md` — 금 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 남는 칸부터)
 - [ ] 남는 칸 ① S-2 출처 API(편집 필수)·폼·각주·출처 섹션 + GLOSSARY 출처 (2.9)
