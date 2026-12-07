@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { JURY_RULES, penaltyStep, shouldBanReporter, shouldOpenCase } from '@/lib/jury-rules';
+import { allowedOutcomes, JURY_RULES, penaltyStep, recomputeSuspension, shouldBanReporter, shouldOpenCase } from '@/lib/jury-rules';
 
 const rep = (reporterId: string, weight = 1, accountAgeDays = 30) => ({ reporterId, weight, accountAgeDays });
 
@@ -34,6 +34,30 @@ describe('penaltyStep', () => {
     expect(penaltyStep(1)).toMatchObject({ step: 2, suspendDays: 7, rewardBan: 'ALL' });
     expect(penaltyStep(2)).toMatchObject({ step: 3, suspendDays: 30, rewardBan: 'ALL' });
     expect(penaltyStep(3).step).toBe(3);
+  });
+});
+
+describe('allowedOutcomes', () => {
+  it('사용자·상황 갤러리는 삭제가 없다', () => {
+    expect(allowedOutcomes('USER')).toEqual(['RESTORED', 'PENALIZED']);
+    expect(allowedOutcomes('THEME')).toEqual(['RESTORED', 'PENALIZED']);
+    expect(allowedOutcomes('ITEM')).toEqual(['RESTORED', 'REMOVED', 'PENALIZED']);
+  });
+});
+
+describe('recomputeSuspension', () => {
+  const now = new Date('2026-12-07T00:00:00Z');
+  const day = (n: number) => new Date(now.getTime() + n * 86_400_000);
+  it('해제된 제재는 빼고 가장 늦은 만료', () => {
+    const rows = [
+      { suspendedUntil: day(7), liftedAt: null },
+      { suspendedUntil: day(30), liftedAt: now },
+      { suspendedUntil: null, liftedAt: null },
+    ];
+    expect(recomputeSuspension(rows, now)).toEqual(day(7));
+  });
+  it('모두 지났으면 null', () => {
+    expect(recomputeSuspension([{ suspendedUntil: day(-1), liftedAt: null }], now)).toBeNull();
   });
 });
 

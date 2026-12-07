@@ -44,7 +44,15 @@ export default async function NotificationsPage() {
           {rows.map((r) => {
             const item = r.itemId ? byId.get(r.itemId) : undefined;
             const base = item ? `/theme/${item.theme.slug}/item/${item.slug}` : null;
-            const href = base ? (r.kind === 'EDIT_REVERTED' ? `${base}/history` : `${base}/talk#c-${r.refId}`) : null;
+            // 판정 알림은 대상이 지워졌을 수 있어 공개 기록으로 보낸다.
+            const href =
+              r.kind === 'CASE_RESOLVED'
+                ? '/moderation-log'
+                : base
+                  ? r.kind === 'EDIT_REVERTED'
+                    ? `${base}/history`
+                    : `${base}/talk#c-${r.refId}`
+                  : null;
             const text = notificationText(r.kind, item?.name ?? '삭제된 문서');
             return (
               <li key={r.id} className="flex min-w-0 flex-wrap items-baseline gap-x-3 gap-y-1 break-words px-4 py-3 text-sm">

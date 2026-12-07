@@ -42,6 +42,17 @@ export function penaltyStep(prior: number): { step: 1 | 2 | 3; suspendDays: 0 | 
   return { step, suspendDays: 30, rewardBan: 'ALL' };
 }
 
+/** 운영자가 고를 수 있는 결과. 사용자·상황 갤러리에는 지울 내용이 없다(plan 6.1). */
+export function allowedOutcomes(targetType: string): Outcome[] {
+  return targetType === 'USER' || targetType === 'THEME' ? ['RESTORED', 'PENALIZED'] : ['RESTORED', 'REMOVED', 'PENALIZED'];
+}
+
+/** 해제되지 않은 제재 가운데 아직 남은 가장 늦은 정지 만료. */
+export function recomputeSuspension(sanctions: { suspendedUntil: Date | null; liftedAt: Date | null }[], now: Date): Date | null {
+  const left = sanctions.flatMap((s) => (!s.liftedAt && s.suspendedUntil && s.suspendedUntil > now ? [s.suspendedUntil.getTime()] : []));
+  return left.length ? new Date(Math.max(...left)) : null;
+}
+
 /** `restored` = 30일 안에 구제로 끝난 신고 수(이번 것 포함). */
 export function shouldBanReporter(restored: number): boolean {
   return restored >= JURY_RULES.FALSE_REPORT_LIMIT;

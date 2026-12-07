@@ -21,6 +21,7 @@ export function ReportButton({ targetType, targetId }: Props) {
   const [reason, setReason] = useState<string>(REASONS[0].value);
   const [detail, setDetail] = useState('');
   const [done, setDone] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   if (done) return <span className="text-xs text-fg-subtle">신고 접수됨</span>;
 
@@ -41,11 +42,17 @@ export function ReportButton({ targetType, targetId }: Props) {
       className="card absolute z-20 mt-2 flex w-72 flex-col gap-2"
       onSubmit={async (event) => {
         event.preventDefault();
-        await fetch('/api/reports', {
+        setError(null);
+        const res = await fetch('/api/reports', {
           method: 'POST',
           headers: { 'content-type': 'application/json' },
           body: JSON.stringify({ targetType, targetId, reason, detail: detail || undefined }),
-        });
+        }).catch(() => null);
+        // 신고 권한 정지(403)·한도(429)를 "접수됨"으로 보여 주지 않는다.
+        if (!res?.ok) {
+          setError((await res?.json().catch(() => null))?.error ?? '신고하지 못했습니다. 다시 시도해 주세요.');
+          return;
+        }
         setOpen(false);
         setDone(true);
       }}
@@ -63,6 +70,7 @@ export function ReportButton({ targetType, targetId }: Props) {
         onChange={(event) => setDetail(event.target.value)}
         maxLength={2000}
       />
+      {error ? <p role="alert" className="text-xs text-danger-fg">{error}</p> : null}
       <p className="text-xs text-fg-subtle">
         운영자는 규칙 위반 여부만 판단하며, 콘텐츠의 옳고 그름이나 순위에는 개입하지 않습니다.
       </p>

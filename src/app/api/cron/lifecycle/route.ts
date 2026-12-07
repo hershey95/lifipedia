@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/db';
 import { ok, fail, handleError, authorizeCron } from '@/lib/api';
+import { resolveCase } from '@/lib/moderation-service';
 import { VIEW_RULES } from '@/lib/views';
 import { NOTIFICATION_RULES } from '@/lib/notify';
 import { THEME_LIFECYCLE, promotionThreshold } from '@/lib/theme-lifecycle';
@@ -39,7 +40,19 @@ async function run(request: Request) {
       where: { readAt: { lt: new Date(Date.now() - NOTIFICATION_RULES.RETENTION_DAYS * 86_400_000) } },
     });
 
-    return ok({ promoted: promoted.count, madeDormant: slept.count, threshold, viewMarksDeleted: marks.count, notificationsDeleted: notes.count });
+    // 운영자가 기한 안에 판정하지 않은 사건은 구제한다(ADR 0004).
+    // ponytail: 호출 주기만큼 늦는다(하루 1회면 최대 24시간). 문제가 되면 매시간 cron 으로 분리.
+    const overdue = await prisma.moderationCase.findMany({
+      where: { status: 'OPERATOR', deadlineAt: { lt: new Date() } },
+      select: { id: true },
+    });
+    let casesExpired = 0;
+    for (const { id } of overdue) {
+      const result = await prisma.$transaction((tx) => resolveCase(tx, id, { outcome: 'EXPIRED' }));
+      if (result.ok) casesExpired += 1;
+    }
+
+    return ok({ promoted: promoted.count, madeDormant: slept.count, threshold, viewMarksDeleted: marks.count, notificationsDeleted: notes.count, casesExpired });
   } catch (error) {
     return handleError(error);
   }
