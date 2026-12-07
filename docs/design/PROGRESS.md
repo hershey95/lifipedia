@@ -115,9 +115,9 @@
 
 ## W51 (12/7~12/13)
 설계서: `docs/design/2026-W51-moderation-sources-screens.md` (3절 요일표 순서로 집는다. 절 번호는 이 설계서 기준). ROADMAP 에 W51 표가 없어 W50 11-29 조정·W50 회고 4절·12-06 사용자 지시(H)를 기준으로 했고, 바꾼 것의 이유는 설계서 1절에 있다. 하루 2작업, 커밋마다 `tsc`·`vitest`, 작업 끝에 `build`. 스키마는 E1-1 한 커밋에만 있다(`Item.sources` 포함).
-- [ ] E1-1 스키마(사건·제재·공개 기록·`blindedAt`·`Report.caseId/revisionId`·`JurySeat`·**`Item.sources`**, 추가만) + `shouldOpenCase` `weight` 가드 + `moderation-service.openCaseIfNeeded` + `api/reports` `USER`·신고 정지 403 (2.1) — 월
+- [x] (eae3c08, 6b863da, 임시 DB 기준·dev.db 미반영) E1-1 스키마(사건·제재·공개 기록·`blindedAt`·`Report.caseId/revisionId`·`JurySeat`·**`Item.sources`**, 추가만) + `shouldOpenCase` `weight` 가드 + `moderation-service.openCaseIfNeeded` + `api/reports` `USER`·신고 정지 403 (2.1) — 월
 - [~] **사람만**: E1-1 커밋 뒤 `dev.db` 백업 → `npm run db:push` (사용자 결정 1, 12-06 확정). 무인 세션은 임시 DB 로 진행하고 dev 보고에 "dev.db 미반영"을 적는다
-- [ ] E1-2 `revert-service` 추출(별도 커밋) + `isOperator`(`ADMIN_USER_IDS`, 없으면 403) + `api/admin/cases`·`resolve`·`takedown` + 판정 효과·제재·허위 신고 정지 + lifecycle 기한 구제 + `/admin/cases`·`/moderation-log` + GLOSSARY 사건·제재·공개 기록 (2.2) — 월. 끝나면 보안 검토
+- [x] (183d437, 36a5e66, 보안 수정 커밋 포함, 화면 육안 미확인) E1-2 `revert-service` 추출(별도 커밋) + `isOperator`(`ADMIN_USER_IDS`, 없으면 403) + `api/admin/cases`·`resolve`·`takedown` + 판정 효과·제재·허위 신고 정지 + lifecycle 기한 구제 + `/admin/cases`·`/moderation-log` + GLOSSARY 사건·제재·공개 기록 (2.2) — 월. 끝나면 보안 검토
 - [ ] E1-3 블라인드 적용: `visibleBody` + 글·댓글 화면·API 409·`generateMetadata` (2.3) — 화
 - [ ] K ③④ `ink` 치환 7파일 32건, 그룹별 커밋, `-ink(/[0-9]+)?\b` 0건 (2.4) — 화
 - 12-06 밤 대화형 Claude(사용자 지시 "화이트 기본 + AI 티 빼기"): **라이트 기본 전환**, 팔레트 클래스 224곳 토큰화, 그라디언트·유리·이모지·900 굵기 제거, `design-tokens.test.ts` 가드. H1 중 끝낸 것: 헤더(로고·검색창 "상황 갤러리, 분류, 문서 검색"·"상황 갤러리 만들기"·"순위 산정 방식"), 홈 전체("5대"·"실시간 핫"·"Pts"·"3-Tier"·`r/`·"입장 ➔" 삭제, 팔로워 정렬 핫 섹션 삭제), 사이드바("서브 갤러리"→"상황 갤러리"), `MarkdownEditor`(문서 틀·탭·모달 문구), `WikiLink` 미리보기, 레이아웃 메타·푸터("비교하고 찾는 수고는 저희가 줄여드릴게요."). **H1 남은 것**: 그 밖의 페이지 문구 grep(예: 문서 작성 폼 "1위로 추천될"), `copy-guard.test.ts`, 푸터 "공개 기록" 링크. 위 파일의 구조(H2 DOM 순서 등)는 건드리지 않았다
