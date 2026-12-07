@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/db';
 import { currentUser } from '@/lib/auth';
 import { allowedOutcomes } from '@/lib/jury-rules';
-import { outcomeLabel, TARGET_LABEL } from '@/lib/moderation-labels';
+import { outcomeLabel, REASON_LABEL, TARGET_LABEL } from '@/lib/moderation-labels';
 import { listOpenCases } from '@/lib/moderation-service';
 import { isOperator } from '@/lib/operator';
 import { CaseResolveForm } from '@/components/CaseResolveForm';
@@ -28,12 +28,14 @@ export default async function AdminCasesPage() {
           <li key={c.id} className="card flex min-w-0 flex-col gap-2 break-words">
             <h2 className="text-base font-semibold">
               {TARGET_LABEL[c.targetType]}
-              {c.revisionId ? ` r${c.revisionId}` : ''} · 신고 {c.reportCount}건
+              {c.revisionId ? ` r${c.revisionId}` : ''} 신고 {c.reportCount}건
             </h2>
-            <p className="text-xs text-fg-muted">
-              사유 {c.reasons.join(', ')} · 기한 {fmt(c.deadlineAt)} · 사건 {c.id}
+            <p className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-fg-muted">
+              <span>사유 {c.reasons.map((r) => REASON_LABEL[r] ?? r).join(', ')}</span>
+              <span>기한 {fmt(c.deadlineAt)}</span>
+              <span className="break-all">사건 {c.id}</span>
             </p>
-            <p className="whitespace-pre-wrap rounded-lg border border-border p-3 text-sm">{c.excerpt}</p>
+            <blockquote className="whitespace-pre-wrap border-l-2 border-border-strong pl-3 text-sm">{c.excerpt}</blockquote>
             {c.details.length ? (
               <ul className="list-disc pl-5 text-sm text-fg-muted">
                 {c.details.slice(0, 5).map((d, i) => (

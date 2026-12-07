@@ -64,10 +64,11 @@ export default async function ModerationLogPage({ searchParams }: { searchParams
             const href = links.get(r.targetId);
             const target = `${TARGET_LABEL[r.targetType] ?? r.targetType} ${r.targetId}`;
             return (
-              <li key={r.id} className="flex min-w-0 flex-col gap-1 break-all px-4 py-3 text-sm">
-                <p>
-                  <strong>{ACTION[r.action] ?? r.action}</strong> · {r.actor === 'OPERATOR' ? '운영자' : '규칙'} ·{' '}
-                  {href ? <Link href={href}>{target}</Link> : target}
+              <li key={r.id} className="flex min-w-0 flex-col gap-1 break-words px-4 py-3 text-sm">
+                <p className="flex flex-wrap gap-x-3 gap-y-1">
+                  <strong>{ACTION[r.action] ?? r.action}</strong>
+                  <span>{r.actor === 'OPERATOR' ? '운영자' : '규칙'}</span>
+                  <span className="min-w-0 break-all">{href ? <Link href={href}>{target}</Link> : target}</span>
                 </p>
                 {d.outcome ? (
                   <p>

@@ -1,4 +1,14 @@
 /** 신고·판정의 화면 문구. 값은 DB 의 문자열이다. */
+export const REASON_LABEL: Record<string, string> = {
+  SPAM: '스팸',
+  ADVERTISING: '광고/홍보',
+  VOTE_MANIPULATION: '투표 조작 의심',
+  ABUSIVE: '욕설/비방',
+  COPYRIGHT: '저작권 침해',
+  AI_GENERATED: 'AI 생성 의심',
+  OTHER: '기타',
+};
+
 export const TARGET_LABEL: Record<string, string> = {
   ITEM: '문서',
   POST: '게시판 글',
