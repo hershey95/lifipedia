@@ -218,6 +218,7 @@ model Item {
   recommendReason String?
   imageUrl        String?
   purchaseLinks   Json    @default("[]") // [{ label, url }]
+  sources         Json    @default("[]") // W51 S: 쓰는 경로는 S-2 에서 생긴다
 
   createdById String?
   createdBy   User?   @relation("ItemCreator", fields: [createdById], references: [id], onDelete: SetNull)
@@ -261,6 +262,7 @@ model EditHistory {
 
   contentHash      String? // sha256(정규화된 snapshot). 수동 되돌리기 감지용
   revertOfRevision Int? // 이 편집이 복원한 리비전 번호 (되돌리기 API 또는 해시 일치)
+  caseId           String? // 판정이 만든 되돌리기의 ModerationCase.id
 
   createdAt DateTime @default(now())
 
@@ -302,6 +304,7 @@ model TalkComment {
 
   body      String
   isRemoved Boolean  @default(false)
+  blindedAt DateTime? // 신고 판정 중
   createdAt DateTime @default(now())
 
   // 댓글 투표 캐시 (W45-2). 랭킹·신뢰도에는 들어가지 않는다.
@@ -333,6 +336,8 @@ enum NotificationKind {
   TALK_REPLY // 내 댓글에 답글
   EDIT_REVERTED // 내 편집이 다른 사람의 되돌리기로 취소됨
   CONCEPT_REACHED // 내 댓글이 개념글이 됨
+  CASE_RESOLVED // 내 글·편집 신고의 판정이 끝남
+  JURY_ASSIGNED // 1b
 }
 
 model Notification {
@@ -370,6 +375,7 @@ model Post {
   title     String
   body      String // 마크다운. raw HTML 은 렌더하지 않는다
   isRemoved Boolean  @default(false)
+  blindedAt DateTime? // 신고 판정 중
   upCount   Int      @default(0)
   downCount Int      @default(0)
   score     Float    @default(0) // commentTally 의 bestScore. hot 정렬 키
@@ -409,6 +415,7 @@ model PostComment {
   replies   PostComment[] @relation("PostCommentThread")
   body      String
   isRemoved Boolean       @default(false)
+  blindedAt DateTime? // 신고 판정 중
   upCount   Int           @default(0)
   downCount Int           @default(0)
   bestScore Float         @default(0)
@@ -531,8 +538,73 @@ model Report {
   reason     String
   detail     String?
   status     ReportStatus     @default(OPEN)
+  caseId     String? // ModerationCase.id (FK 없음)
+  revisionId Int? // 문서 신고의 문제 리비전
   createdAt  DateTime         @default(now())
 
   @@index([status, createdAt])
   @@index([targetType, targetId, status])
+  @@index([caseId])
+}
+
+// 신고 1a (W51, plan-reward-jury 8절). status·outcome 은 lib/jury-rules.ts 의 유니온으로 검증하는 문자열이다.
+model ModerationCase {
+  id           String           @id @default(cuid())
+  targetType   ReportTargetType
+  targetId     String
+  revisionId   Int?
+  status       String
+  outcome      String?
+  seed         String? // 1b 추첨용
+  candidateIds Json             @default("[]") // 1b
+  excludedIds  Json             @default("[]") // 1b
+  operatorNote String?
+  openedAt     DateTime         @default(now())
+  deadlineAt   DateTime
+  resolvedAt   DateTime?
+  appealOfId   String? // 1b
+
+  @@index([status, deadlineAt])
+  @@index([targetType, targetId, status])
+}
+
+// 1b 에서 쓴다. db:push 를 한 번으로 묶으려고 미리 만든다.
+model JurySeat {
+  caseId  String
+  userId  String
+  vote    String?
+  votedAt DateTime?
+
+  @@id([caseId, userId])
+}
+
+// userId 는 FK 없는 문자열: 계정이 지워져도 제재 기록은 남는다.
+model Sanction {
+  id                  String    @id @default(cuid())
+  userId              String
+  caseId              String?
+  kind                String // PENALTY | REPORT_BAN
+  step                Int
+  suspendedUntil      DateTime?
+  rewardBanPeriod     String?
+  rewardBanCategoryId String?
+  liftedAt            DateTime?
+  liftedByCaseId      String?
+  createdAt           DateTime  @default(now())
+
+  @@index([userId, kind, createdAt])
+}
+
+// 공개 기록(/moderation-log). 추가만 한다. 신고자·배심원 id 를 넣지 않는다.
+model AuditLog {
+  id         String   @id @default(cuid())
+  actor      String // OPERATOR | RULE
+  action     String
+  targetType String
+  targetId   String
+  detail     Json
+  createdAt  DateTime @default(now())
+
+  @@index([createdAt, id])
+  @@index([targetType, targetId, action])
 }

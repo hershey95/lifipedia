@@ -3,7 +3,8 @@
  * 1a(운영자 판정)가 부르는 것만 둔다. 자격·추첨·집계는 1b.
  */
 export type CaseStatus = 'JURY' | 'OPERATOR' | 'APPEAL_WAITING' | 'RESOLVED';
-export type Outcome = 'RESTORED' | 'REMOVED' | 'PENALIZED';
+/** `EXPIRED` 는 cron 만 쓴다(기한 초과 구제). 허위 신고로 세지 않으려고 `RESTORED` 와 나눈다. */
+export type Outcome = 'RESTORED' | 'REMOVED' | 'PENALIZED' | 'EXPIRED';
 
 export const JURY_RULES = {
   BLIND_MIN_REPORTERS: 3,
@@ -13,6 +14,9 @@ export const JURY_RULES = {
   FALSE_REPORT_LIMIT: 3,
   FALSE_REPORT_WINDOW_DAYS: 30,
   REPORT_BAN_DAYS: 14,
+  CASE_DEADLINE_HOURS: 72,
+  /** 사건 개설에 세는 신고의 기간 창(plan 6.1.1 의 기준 미달 30일). */
+  REPORT_WINDOW_DAYS: 30,
 } as const;
 
 export type ReportSignal = { reporterId: string; weight: number; accountAgeDays: number };
