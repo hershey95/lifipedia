@@ -64,6 +64,7 @@ claude -p "docs/reviews/RELAY.md 의 '무인 실행 모드', '정성 평가', '�
   --model sonnet --permission-mode dontAsk --add-dir "$GEM" --add-dir "$VID" \
   --allowedTools "Read" "WebFetch" "Edit(docs/reviews/daily/**)" "Edit(docs/reviews/inbox/gemini/**)" "Edit(docs/reviews/video/**)" \
     "Bash(/Users/macmini/.gemini/antigravity/worktrees/Lifipedia/lifipedia-nas-deployment-setup/scripts/gemini-send.sh:*)" \
+    "Bash(scripts/gemini-send.sh:*)" "Bash(./scripts/gemini-send.sh:*)" \
   --disallowedTools "Bash(git push:*)" "Bash(rm:*)" >> "$LOG" 2>&1
 log "claude inspect exit=$?"
 

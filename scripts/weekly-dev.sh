@@ -46,7 +46,7 @@ perl -e 'alarm shift; exec @ARGV' 10800 claude -p "$COMMON $TASK" \
   --allowedTools "Read" "Grep" "Glob" "Edit" "Write" \
     "Bash(npm run:*)" "Bash(npm test:*)" "Bash(npx tsc:*)" "Bash(npx vitest:*)" "Bash(npx prisma generate:*)" "Bash(npx prisma validate:*)" "Bash(npx prisma db push:*)" \
     "Bash(git add:*)" "Bash(git commit:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(grep:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(curl:*)" "Bash(python3 scripts/collect-facts.py:*)" \
-  --disallowedTools "Bash(git push:*)" "Bash(git reset:*)" "Bash(git checkout:*)" "Bash(rm:*)" "Edit(scripts/**)" "Write(scripts/**)" "Edit(prisma/*.db)" "Edit(.env*)" >> "$LOG" 2>&1
+  --disallowedTools "Bash(git push:*)" "Bash(git reset:*)" "Bash(git checkout:*)" "Bash(rm:*)" "Edit(scripts/**)" "Edit(prisma/*.db)" "Edit(.env*)" >> "$LOG" 2>&1
 log "claude exit=$?"
 rm -f "/tmp/lifipedia-dev-$DATE.db"; unset DATABASE_URL
 if [ "$DOW" = 7 ]; then # 일요일: 방금 쓴(고친) 다음 주 설계서를 기억 없는 검토자들(EGM Goldfish)에게 맡긴다. 실패해도 나머지 흐름은 계속한다

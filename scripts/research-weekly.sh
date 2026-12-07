@@ -37,7 +37,7 @@ PROMPT="오픈소스 리서치 세션($DATE, 주제: $TOPIC). 먼저 docs/design
 export DATABASE_URL="file:/tmp/lifipedia-research-$DATE.db"
 perl -e 'alarm shift; exec @ARGV' 3600 claude -p "$PROMPT" \
   --model sonnet --permission-mode dontAsk --max-budget-usd 10 \
-  --allowedTools "Read" "Grep" "Glob" "WebSearch" "WebFetch" "Write(docs/research/**)" "Edit(docs/research/**)" \
+  --allowedTools "Read" "Grep" "Glob" "WebSearch" "WebFetch" "Edit(docs/research/**)" \
     "Bash(gh search:*)" "Bash(gh repo view:*)" "Bash(gh api:*)" "Bash(ls:*)" \
   --disallowedTools "Bash(git push:*)" "Bash(rm:*)" "Edit(src/**)" "Edit(prisma/**)" "Edit(scripts/**)" >> "$LOG" 2>&1
 log "claude exit=$?"
