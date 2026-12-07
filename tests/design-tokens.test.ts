@@ -19,7 +19,7 @@ const used = [...tw.matchAll(/v\('([\w-]+)'\)/g)].map((m) => m[1]);
 const walk = (d: string): string[] =>
   readdirSync(d).flatMap((f) => {
     const p = join(d, f);
-    return statSync(p).isDirectory() ? walk(p) : p.endsWith('.tsx') ? [p] : [];
+    return statSync(p).isDirectory() ? walk(p) : /\.tsx?$/.test(p) ? [p] : []; // .ts 헬퍼에 클래스 문자열이 있을 수 있다(안티 12-07 지적)
   });
 
 describe('design tokens', () => {
