@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
-import { currentUser } from '@/lib/auth';
+import { currentUser, isSuspended } from '@/lib/auth';
 import { ok, fail, handleError, countSince } from '@/lib/api';
 import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
 import { JURY_RULES } from '@/lib/jury-rules';
@@ -10,7 +10,7 @@ export const dynamic = 'force-dynamic';
 
 const body = z.object({
   targetType: z.enum(['ITEM', 'COMMENT', 'THEME', 'USER', 'POST', 'POST_COMMENT']),
-  targetId: z.string().min(1),
+  targetId: z.string().min(1).max(64),
   reason: z.enum(['SPAM', 'ADVERTISING', 'VOTE_MANIPULATION', 'ABUSIVE', 'COPYRIGHT', 'AI_GENERATED', 'OTHER']),
   detail: z.string().trim().max(2_000).optional(),
 });
@@ -20,6 +20,7 @@ export async function POST(request: Request) {
   try {
     const user = await currentUser();
     if (!user) return fail(401, '로그인이 필요합니다.');
+    if (isSuspended(user)) return fail(403, '제재 중인 계정입니다.');
 
     const recent = await countSince(prisma.report, { reporterId: user.id }, 86_400);
     const rate = checkRate(recent, ABUSE_LIMITS.REPORTS_PER_DAY, 86_400);

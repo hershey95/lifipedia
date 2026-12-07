@@ -234,26 +234,27 @@ export async function listOpenCases(db: Prisma.TransactionClient) {
         reportCount: reports.length,
         reasons: [...new Set(reports.map((r) => r.reason))],
         details: reports.flatMap((r) => (r.detail ? [r.detail] : [])),
-        excerpt: (await targetText(db, c)).slice(0, 200),
+        excerpt: ((await targetText(db, c)) ?? '(대상 없음)').slice(0, 200),
       };
     }),
   );
 }
 
-async function targetText(db: Prisma.TransactionClient, { targetType, targetId: id }: Target): Promise<string> {
-  const gone = '(대상 없음)';
+/** 대상의 원문 요약. 대상이 없으면 null. */
+async function targetText(db: Prisma.TransactionClient, { targetType, targetId: id }: Target): Promise<string | null> {
   if (targetType === 'POST') {
     const p = await db.post.findUnique({ where: { id }, select: { title: true, body: true } });
-    return p ? `${p.title}\n${p.body}` : gone;
+    return p ? `${p.title}\n${p.body}` : null;
   }
-  if (targetType === 'POST_COMMENT') return (await db.postComment.findUnique({ where: { id }, select: { body: true } }))?.body ?? gone;
-  if (targetType === 'COMMENT') return (await db.talkComment.findUnique({ where: { id }, select: { body: true } }))?.body ?? gone;
+  if (targetType === 'POST_COMMENT') return (await db.postComment.findUnique({ where: { id }, select: { body: true } }))?.body ?? null;
+  if (targetType === 'COMMENT') return (await db.talkComment.findUnique({ where: { id }, select: { body: true } }))?.body ?? null;
   if (targetType === 'ITEM') {
     const i = await db.item.findUnique({ where: { id }, select: { name: true, description: true } });
-    return i ? `${i.name}\n${i.description}` : gone;
+    return i ? `${i.name}\n${i.description}` : null;
   }
-  if (targetType === 'THEME') return (await db.theme.findUnique({ where: { id }, select: { name: true } }))?.name ?? gone;
-  return (await db.user.findUnique({ where: { id }, select: { name: true } }))?.name ?? gone;
+  if (targetType === 'THEME') return (await db.theme.findUnique({ where: { id }, select: { name: true } }))?.name ?? null;
+  const u = await db.user.findUnique({ where: { id }, select: { name: true } });
+  return u ? (u.name ?? '(이름 없음)') : null;
 }
 
 /**
@@ -290,6 +291,8 @@ export async function openCaseIfNeeded(tx: Prisma.TransactionClient, target: Tar
       : [],
   );
   if (!shouldOpenCase(signals)) return;
+  // 지어낸 targetId 가 운영자 대기열·공개 기록에 실리지 않게.
+  if ((await targetText(tx, target)) === null) return;
 
   const opened = await tx.moderationCase.create({
     data: {

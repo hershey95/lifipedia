@@ -6,7 +6,8 @@ const { db, count, auth } = vi.hoisted(() => ({
     sanction: { findFirst: vi.fn() },
     item: { findUnique: vi.fn() },
     moderationCase: { findFirst: vi.fn(), create: vi.fn() },
-    post: { updateMany: vi.fn() },
+    post: { updateMany: vi.fn(), findUnique: vi.fn() },
+    user: { findUnique: vi.fn() },
     postComment: { updateMany: vi.fn() },
     talkComment: { updateMany: vi.fn() },
     auditLog: { create: vi.fn() },
@@ -17,7 +18,10 @@ const { db, count, auth } = vi.hoisted(() => ({
 }));
 
 vi.mock('@/lib/db', () => ({ prisma: db }));
-vi.mock('@/lib/auth', () => ({ currentUser: async () => auth.user }));
+vi.mock('@/lib/auth', () => ({
+  currentUser: async () => auth.user,
+  isSuspended: (u: { suspended?: boolean }) => !!u.suspended,
+}));
 vi.mock('@/lib/api', async (orig) => ({ ...(await orig<typeof import('@/lib/api')>()), countSince: (...a: unknown[]) => count(...a) }));
 
 import { POST } from '@/app/api/reports/route';
@@ -46,7 +50,9 @@ beforeEach(() => {
   db.report.findFirst.mockResolvedValue(null);
   db.report.create.mockResolvedValue({ id: 'r1', status: 'OPEN' });
   db.sanction.findFirst.mockResolvedValue(null);
-  db.item.findUnique.mockResolvedValue({ revision: 7 });
+  db.item.findUnique.mockResolvedValue({ revision: 7, name: 'n', description: 'd' });
+  db.post.findUnique.mockResolvedValue({ title: 't', body: 'b' });
+  db.user.findUnique.mockResolvedValue({ name: null });
   db.moderationCase.findFirst.mockResolvedValue(null);
   db.moderationCase.create.mockResolvedValue({ id: 'c1' });
   reports([]);
@@ -90,6 +96,14 @@ describe('POST /api/reports', () => {
     expect(res.status).toBe(403);
     expect(db.report.create).not.toHaveBeenCalled();
     expect(db.sanction.findFirst.mock.calls[0][0].where).toMatchObject({ userId: 'u1', kind: 'REPORT_BAN', liftedAt: null });
+  });
+  it('정지 중인 계정은 신고할 수 없다', async () => {
+    auth.user = { id: 'u1', suspended: true };
+    expect((await call(valid)).status).toBe(403);
+    expect(db.report.create).not.toHaveBeenCalled();
+  });
+  it('64자를 넘는 targetId 는 400', async () => {
+    expect((await call({ ...valid, targetId: 'x'.repeat(65) })).status).toBe(400);
   });
   it('USER 대상은 201', async () => {
     expect((await call({ targetType: 'USER', targetId: 'u9', reason: 'ABUSIVE' })).status).toBe(201);
@@ -142,6 +156,13 @@ describe('사건 개설', () => {
     reports([rep('a'), rep('b'), rep('c')]);
     await call({ targetType: 'USER', targetId: 'u9', reason: 'ABUSIVE' });
     expect(db.moderationCase.create).toHaveBeenCalled();
+    expect(db.auditLog.create).not.toHaveBeenCalled();
+  });
+  it('없는 대상에는 사건을 열지 않고 공개 기록도 남기지 않는다', async () => {
+    db.post.findUnique.mockResolvedValue(null);
+    reports([rep('a'), rep('b'), rep('c')]);
+    await call(postReport);
+    expect(db.moderationCase.create).not.toHaveBeenCalled();
     expect(db.auditLog.create).not.toHaveBeenCalled();
   });
   it('열린 사건이 있으면 새 사건 없이 caseId 만 붙인다', async () => {
