@@ -1,7 +1,8 @@
 # W51 설계서: 신고 1a · 출처 기반 · 화면 정리 (12/7~12/13)
 
 작성: 2026-12-06 일요일 무인 설계 세션 (Claude). 코드는 수정하지 않았다.
-기준: ROADMAP 에는 W51 표가 없다. 그래서 아래 셋을 기준으로 삼는다. ① ROADMAP "W50 11-29 조정" 줄(E1·S·K 나머지·W3 목록 3종·W5-6 은 W51) ② W50 회고 4절(`reviews/retro/2026-W50-retro.md`) ③ 12-06 사용자 지시(H1~H8 을 W51 에 넣는다, PROGRESS W50 절).
+**2026-12-07 EGM 검토 반영: 9절이 2절보다 우선한다**(`reviews/egm/2026-W51-moderation-sources-screens/response.md`).
+기준: ROADMAP 에는 W51 표가 없었다(작성 시점). 그래서 아래 셋을 기준으로 삼는다. ① ROADMAP "W50 11-29 조정" 줄(E1·S·K 나머지·W3 목록 3종·W5-6 은 W51) ② W50 회고 4절(`reviews/retro/2026-W50-retro.md`) ③ 12-06 사용자 지시(H1~H8 을 W51 에 넣는다, PROGRESS W50 절).
 근거: `plan-reward-jury.md` 6·8·9·10·12·14절, `2026-W47-community-sources.md` 5·6절, `2026-W50-fixes-popular-jury.md` 2.8·2.9·6절, ADR 0001·0004·0006, `reviews/2026-12-06-user-view-review.md`, `reviews/daily/2026-12-06-daily-report.md`.
 줄 번호는 2026-12-06 HEAD(`f073f5e`) 기준이다. 구현할 때 `grep` 으로 다시 확인한다.
 
@@ -153,7 +154,7 @@
     - null 이고 요약이 `판정 #` 으로 시작하면 "판정(공개 기록)"이고, `/moderation-log` 로 링크한다.
     - 그 밖의 null 은 "기록 없음"이다.
   - 위치는 `src/lib/people.ts`(새 파일, 함수 하나)이고, 테스트는 `tests/people.test.ts` 3건이다.
-  - 적용 대상은 grep `탈퇴한 사용자|작성자 정보 없음` 의 11곳이다(`recent`, `history`, `talk`, `theme/[slug]` 2곳, `post/[postId]` 2곳, `Board.tsx`, 문서 페이지 2곳).
+  - 적용 대상은 grep `탈퇴한 사용자|작성자 정보 없음` 의 10곳이다(`recent`, `history`, `talk`, `theme/[slug]` 2곳, `post/[postId]` 2곳, `Board.tsx`, 문서 페이지 2곳).
   - **W46-3 에 남기는 제약**: 계정 삭제는 행을 지우지 않고 익명화한다(`name='탈퇴한 사용자'`, 연락처 비움). 그래야 null 이 "탈퇴"를 뜻하게 되지 않는다. W46-3 설계 때 이 줄을 옮긴다.
 - **커밋**: H1+가드 / H3·H4.
 - **데이터**: 없다.
@@ -217,7 +218,7 @@
 근거: W47 5.1~5.3·5.6·5.7. **아래는 W47 이후 바뀐 것만 적는다.** 나머지는 W47 5절 그대로다.
 - `src/lib/sources.ts`: W47 5.2 그대로(`SOURCE_KINDS`, `sourceSchema`, `parseSources`, `sourceRefsToMarkdown`). `httpUrl` 은 `api.ts` 에서 가져온다. prisma 가 딸려오면 W47 5.2 대로 옮긴다.
 - `wiki.ts`: `EDITABLE_FIELDS` 끝에 `'sources'` 를 더하고, 빈 출처는 `canonicalJson` 에서 뺀다(해시 호환). `toSnapshot` 은 `sources ?? []` 다(W47 5.3).
-- **`snapshotUrls(snapshot)`**: `revert/route.ts:70~71` 의 인라인 추출을 이 함수로 바꾼다. imageUrl + purchaseLinks + sources 다. E1-2 의 `applyRevert` 판정 경로도 이 함수를 쓴다.
+- **`snapshotUrls(snapshot)`**: E1-2 가 `revert-service.ts` 의 `applyRevert` 로 옮긴 인라인 URL 추출을 이 함수로 바꾼다. imageUrl + purchaseLinks + sources 다. 라우트와 판정이 같이 쓴다.
 - **편집 필터 (L 이후 새로 생긴 것)**: `edit-filter.ts` 의 `checkEdit` block 은 지금 구매 링크·본문 세 필드의 **새로 추가된** URL 만 본다. 여기에 `sources[].url` 을 더한다. 새로 넣은 출처의 단축 URL 도 block 이다. `Snap` 타입에 `sources` 를 더한다.
 - **각주 링크**: `sourceRefsToMarkdown` 이 만드는 `#src-n` 은 L 의 `linkKind` 에서 `anchor` 로 분류된다. 같은 창 링크이고 ↗ 가 없다. S-2 의 `<sup>` 처리는 `WikiMarkdown` 의 anchor 분기 안에 둔다.
 - **API·폼·화면은 S-2 다.** 이번 커밋 뒤에도 `sources` 를 쓰는 경로가 없어 모든 문서가 `[]` 다. 해시 호환 테스트가 이를 보장한다.
@@ -254,7 +255,7 @@ W47 5.4·5.5 그대로다. 바뀐 점:
 E0 가드 ──> E1-1(스키마, sources 컬럼 포함) ──> [사람 db:push] 
 E1-1 ──> E1-2(revert-service, 판정) ──> E1-3(블라인드 적용)
 E1-2 ──> H4(personLabel 의 "판정" 분기)        ※ H4 는 E1-2 요약 형식만 쓴다
-K③④ ──> S-2(ItemForm) , K③ ──> /moderation-log 링크 한 줄
+K③④ ──> S-2(ItemForm)
 S-1 ──> S-2
 K③④ ──> [사람 육안 확인] ──> 가드 1번 ──> K-삭제
 G1(시드 정규화) ──> V(대화형·사람)
@@ -315,3 +316,46 @@ E1-2 가 넘치면(가장 큰 칸) E1-3 이 화요일 칸 2 로 밀리고, K③�
 | 블라인드 원문이 메타데이터·검색으로 샌다 | 2.3 위험 항목, `generateMetadata` 포함 |
 | 문구 가드가 정상 문구를 막는다 | 오탐이 없는 다섯 단어만 넣었다. 늘릴 때는 GLOSSARY `_Avoid_` 를 근거로 한다 |
 | 육안 확인 5주째 공백 | V 의 선행이 G1 로 풀린다. 가드 1번·K-삭제를 사람 확인 뒤에 둬서 확인을 강제한다 |
+
+## 9. EGM 검토 반영 (2026-12-07, 2절과 다르면 이 절이 우선)
+
+### 9.1 값과 스키마
+- 사건 `status`: 1a 는 `OPERATOR`·`RESOLVED` 만 쓴다. `outcome`: `RESTORED`·`REMOVED`·`PENALIZED`·`EXPIRED`(cron 만).
+- `Sanction.kind='PENALTY'`: `step`·`suspendedUntil`(0일이면 null)은 `penaltyStep(prior)` 값. `rewardBanPeriod` 는 `YYYY-MM`, `rewardBanCategoryId` 는 1단계 조치일 때 대상 분류 id.
+- `Sanction.kind='REPORT_BAN'`: `step=1`, `suspendedUntil=null`(계정 정지가 아니다). 유효 기간은 `createdAt + REPORT_BAN_DAYS(14)`.
+- 상수 추가(`JURY_RULES`): `CASE_DEADLINE_HOURS=72`, `REPORT_WINDOW_DAYS=30`.
+- 신고 대상: `COMMENT`=`TalkComment`, `POST_COMMENT`=`PostComment`, `POST`=`Post`.
+- E1-1 스키마는 2.1 목록에 `EditHistory.caseId String?` 를 더한다. `JurySeat`·`Item.sources` 선반영은 유지(결정 3).
+
+### 9.2 판정
+- 집계: 30일 안의 `OPEN`·미배정 신고만. 같은 대상의 사건에 30일 안에 쓰인 신고자는 다시 세지 않는다.
+- **운영자(`ADMIN_USER_IDS`)가 없으면 사건은 열되 블라인드하지 않는다.**
+- 신고 생성과 사건 개설은 한 트랜잭션. 전이는 `updateMany(where {id, status:'OPERATOR'})` count 1 일 때만.
+- `resolveCase` 하나를 판정 라우트와 cron 이 같이 쓴다. `EXPIRED` 는 블라인드 해제 + 신고 `DISMISSED` + 공개 기록(`actor:'RULE'`)만 하고, 신고 권한 정지 집계와 알림이 없다.
+- `AuditLog` 에 `TAKEDOWN` 이 있는 대상은 구제해도 블라인드를 풀지 않는다.
+- 본인이 작성했거나 신고한 사건은 판정할 수 없다(403).
+- `USER` 사건은 개설을 공개 기록에 남기지 않는다.
+- `applyRevert` 반환: `{ ok:true, revision }` 또는 `{ ok:false, status:400|422, error, block? }`.
+
+| 대상 | 작성자 | 허용 결과 | `REMOVED`·`PENALIZED` 의 내용 효과 |
+|---|---|---|---|
+| `POST`·`POST_COMMENT`·`COMMENT` | `authorId` | 셋 | `isRemoved=true` |
+| `ITEM`, 신고 리비전 = 최신 > 1 | 그 리비전 `editorId` | 셋 | 직전 리비전으로 되돌림. 막히면 기여만 무효 |
+| `ITEM`, 신고 리비전 = 1 = 최신 | `createdById` | 셋 | `Item.isRemoved=true` + 생성 기여 무효 |
+| `ITEM`, 신고 리비전 < 최신 | 그 리비전 `editorId` | 셋 | 내용 유지, 그 기여만 무효 |
+| `USER` | 대상 자신 | `RESTORED`·`PENALIZED` | 없음 |
+| `THEME` | `proposerId` | `RESTORED`·`PENALIZED` | 없음 |
+
+내용을 바꾸지 못한 경우는 공개 기록 `detail.applied=false` 로 남긴다. 기여를 무효화한 사용자는 `recomputeTrust` 한다.
+
+### 9.3 E1-3·H·S-1
+- E1-1~3 은 한 배포 단위다.
+- E1-3: 서버에서 가린 뒤 넘긴다(원문을 클라이언트 컴포넌트에 넘기지 않는다). 제목도 가린다. 블라인드를 읽는 화면은 `force-dynamic`. 알림 화면·`api/notifications` 도 본문을 내보내는지 확인한다.
+- H4: `personLabel` 은 `{ text, href? }` 를 돌려주고, "판정" 분기는 `EditHistory.caseId` 로 정한다(2.5 의 요약 접두어 방식은 쓰지 않는다).
+- H8: 여러 소분류가 섞인 목록에는 `top` 정렬을 두지 않는다. `descendantIds` 는 `taxonomy.ts`.
+- H5: `seed.ts` 의 `ThemeFollow` 생성도 뺀다.
+- S-1: 빈 출처(`[]`·null·없음)는 해시·diff·변경 필드에서 없는 것으로 본다.
+- 누락 파일: H2 `layout.tsx`, H8 `situation.ts`, E1-2 `GLOSSARY.md`, G1 `taxonomy.ts`·`GLOSSARY.md`.
+
+### 9.4 약어
+E0 배심 규칙 순수 함수, E1 신고 1a, S 출처, K `ink` 색 치환, H 12-06 화면 지적, G1 분류 가드·시드, V 첫 화면 점검.
