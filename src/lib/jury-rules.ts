@@ -22,7 +22,8 @@ export function shouldOpenCase(reports: ReportSignal[]): boolean {
   const byReporter = new Map<string, number>();
   for (const r of reports) {
     if (r.accountAgeDays < JURY_RULES.REPORTER_MIN_ACCOUNT_DAYS) continue;
-    if (!byReporter.has(r.reporterId)) byReporter.set(r.reporterId, r.weight);
+    const weight = Number.isFinite(r.weight) && r.weight > 0 ? r.weight : 0;
+    if (!byReporter.has(r.reporterId)) byReporter.set(r.reporterId, weight);
   }
   const total = [...byReporter.values()].reduce((a, b) => a + b, 0);
   // 부동소수 오차(0.1 씩 더하기)로 3.0 이 2.9999… 가 되지 않게 반올림한다.

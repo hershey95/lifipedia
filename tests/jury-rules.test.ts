@@ -16,6 +16,12 @@ describe('shouldOpenCase', () => {
   it('같은 신고자는 한 번만 센다', () => {
     expect(shouldOpenCase([rep('a'), rep('a'), rep('b'), rep('b')])).toBe(false);
   });
+  it('유한수가 아니거나 0 이하인 가중치는 합에 더하지 않는다', () => {
+    for (const bad of [NaN, -1, Infinity]) {
+      expect(shouldOpenCase([rep('a', 1.5), rep('b', 1.4), rep('c', bad)])).toBe(false);
+      expect(shouldOpenCase([rep('a', 1.5), rep('b', 1.5), rep('c', bad)])).toBe(true);
+    }
+  });
   it('가입 7일 미만은 제외, 7일은 포함', () => {
     expect(shouldOpenCase([rep('a'), rep('b'), rep('c', 1, 6)])).toBe(false);
     expect(shouldOpenCase([rep('a'), rep('b'), rep('c', 1, JURY_RULES.REPORTER_MIN_ACCOUNT_DAYS)])).toBe(true);
