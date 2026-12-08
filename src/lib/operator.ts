@@ -8,3 +8,6 @@ const operatorIds = (): string[] =>
 export const hasOperator = (): boolean => operatorIds().length > 0;
 
 export const isOperator = (userId: string | null | undefined): boolean => !!userId && operatorIds().includes(userId);
+
+/** 블라인드 가림(`visibleBody`)에 넘기는 보는 사람 */
+export const viewerOf = (me: { id: string } | null) => (me ? { id: me.id, operator: isOperator(me.id) } : null);

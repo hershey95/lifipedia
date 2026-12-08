@@ -7,12 +7,17 @@ import { useSession, signIn } from 'next-auth/react';
 import { BoardVoteButtons } from '@/components/BoardVoteButtons';
 import { ReportButton } from '@/components/ReportButton';
 import { ANSWER_RULES, BOARD_RULES } from '@/lib/board';
+import { BLINDED_PLACEHOLDER } from '@/lib/comments';
 
 export type AttachedItem = { id: string; name: string; slug: string; themeSlug: string; themeName: string };
 
 export type PostCommentNode = {
   id: string;
   isRemoved: boolean;
+  /** 블라인드(판정 중): 투표·답글·도움됨을 받지 않는다 */
+  blinded: boolean;
+  /** 블라인드라 이 사람에게는 본문이 없다 */
+  hidden: boolean;
   body: string;
   /** 서버에서 KST 로 만든 문자열 */
   createdLabel: string;
@@ -32,7 +37,13 @@ export type PostCommentNode = {
 };
 
 /** 서버가 buildCommentTree 로 만든 트리를 그린다. 답글 폼만 클라이언트 상태다. */
-export function PostThread({ postId, tree, isQuestion }: { postId: string; tree: PostCommentNode[]; isQuestion: boolean }) {
+export function PostThread({ postId, tree, isQuestion, locked }: {
+  postId: string;
+  tree: PostCommentNode[];
+  isQuestion: boolean;
+  /** 글이 블라인드: 새 댓글·투표를 받지 않는다 */
+  locked: boolean;
+}) {
   const [replyTo, setReplyTo] = useState<string | null>(null);
 
   function renderLevel(nodes: PostCommentNode[], nested: boolean): React.ReactNode {
@@ -49,7 +60,8 @@ export function PostThread({ postId, tree, isQuestion }: { postId: string; tree:
                   {c.authorId ? <Link href={`/u/${c.authorId}`}>{c.authorName}</Link> : c.authorName} · {c.createdLabel}
                   {c.helpful ? <span className="chip ml-2">도움됨</span> : null}
                 </p>
-                <p className="mt-1 whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]">{c.body}</p>
+                {c.blinded ? <p className="mt-1 text-xs text-fg-muted">{BLINDED_PLACEHOLDER}</p> : null}
+                {c.hidden ? null : <p className="mt-1 whitespace-pre-wrap text-sm leading-6 [overflow-wrap:anywhere]">{c.body}</p>}
                 {c.items.length > 0 ? (
                   <ul aria-label="첨부한 문서" className="mt-2 flex flex-wrap gap-2">
                     {c.items.map((it) => (
@@ -60,6 +72,7 @@ export function PostThread({ postId, tree, isQuestion }: { postId: string; tree:
                     ))}
                   </ul>
                 ) : null}
+                {locked || c.blinded ? null : (
                 <div className="mt-2 flex flex-wrap items-center gap-3">
                   <BoardVoteButtons
                     endpoint={`/api/post-comments/${c.id}/vote`}
@@ -80,6 +93,7 @@ export function PostThread({ postId, tree, isQuestion }: { postId: string; tree:
                   ) : null}
                   <ReportButton targetType="POST_COMMENT" targetId={c.id} />
                 </div>
+                )}
                 {replyTo === c.id ? (
                   <div className="mt-2">
                     <CommentForm postId={postId} parentId={c.id} canAttach={false} onDone={() => setReplyTo(null)} />
@@ -96,9 +110,9 @@ export function PostThread({ postId, tree, isQuestion }: { postId: string; tree:
 
   return (
     <div className="flex flex-col gap-6">
-      <CommentForm postId={postId} parentId={null} canAttach={isQuestion} />
+      {locked ? null : <CommentForm postId={postId} parentId={null} canAttach={isQuestion} />}
       {tree.length === 0 ? (
-        <p className="card text-sm text-fg-muted">아직 댓글이 없습니다. 첫 댓글을 남겨 주세요.</p>
+        <p className="card text-sm text-fg-muted">{locked ? '아직 댓글이 없습니다.' : '아직 댓글이 없습니다. 첫 댓글을 남겨 주세요.'}</p>
       ) : (
         renderLevel(tree, false)
       )}

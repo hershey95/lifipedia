@@ -201,6 +201,47 @@ describe('POST /api/posts/[id]/comments', () => {
   });
 });
 
+describe('블라인드 대상은 409 이고 쓰기가 없다', () => {
+  const blindedAt = new Date();
+  const ID = 'ckabcdefghijklmnopqrstuv1';
+  const post = (over: object = {}) => ({ id: 'p1', authorId: 'u2', kind: 'QUESTION', isRemoved: false, theme: { status: 'ACTIVE' }, ...over });
+  const comment = (over: object = {}) => ({
+    id: 'c1', postId: 'p1', parentId: null, authorId: 'u2', isRemoved: false, helpfulAt: null,
+    post: { authorId: 'u1', kind: 'QUESTION', isRemoved: false, theme: { status: 'ACTIVE' } },
+    ...over,
+  });
+  const expect409 = async (res: Response) => {
+    expect(res.status).toBe(409);
+    expect((await res.json()).error).toBe('판정 중인 글입니다.');
+    expect(db.$transaction).not.toHaveBeenCalled();
+    expect(db.postComment.update).not.toHaveBeenCalled();
+  };
+
+  it('글 투표', async () => {
+    db.post.findUnique.mockResolvedValue(post({ blindedAt }));
+    await expect409(await votePost(req({ type: 'UP' }), params({ id: 'p1' })));
+  });
+  it('글에 댓글', async () => {
+    db.post.findUnique.mockResolvedValue(post({ blindedAt }));
+    await expect409(await addComment(req({ bodyText: 'x' }), params({ id: 'p1' })));
+  });
+  it('블라인드 댓글에 답글', async () => {
+    db.post.findUnique.mockResolvedValue(post());
+    db.postComment.findUnique.mockResolvedValue({ postId: 'p1', blindedAt });
+    await expect409(await addComment(req({ bodyText: 'x', parentId: ID }), params({ id: 'p1' })));
+  });
+  it('댓글 투표 (댓글이나 그 글이 블라인드)', async () => {
+    db.postComment.findUnique.mockResolvedValue(comment({ blindedAt }));
+    await expect409(await voteComment(req({ type: 'UP' }), params({ id: 'c1' })));
+    db.postComment.findUnique.mockResolvedValue(comment({ post: { isRemoved: false, blindedAt, theme: { status: 'ACTIVE' } } }));
+    await expect409(await voteComment(req({ type: 'UP' }), params({ id: 'c1' })));
+  });
+  it('도움됨', async () => {
+    db.postComment.findUnique.mockResolvedValue(comment({ blindedAt }));
+    await expect409(await helpful(req({}), params({ id: 'c1' })));
+  });
+});
+
 describe('POST /api/post-comments/[id]/helpful', () => {
   const call = () => helpful(req({}), params({ id: 'c1' }));
   const answer = (over: Record<string, unknown> = {}) => ({

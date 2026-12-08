@@ -5,6 +5,7 @@ import { ok, fail, handleError, countSince } from '@/lib/api';
 import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
 import { ANSWER_RULES, BOARD_RULES, isAnswer } from '@/lib/board';
 import { blockedBodyUrls } from '@/lib/edit-filter';
+import { BLINDED_ERROR } from '@/lib/comments';
 
 export const dynamic = 'force-dynamic';
 
@@ -32,12 +33,20 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     const block = blockedBodyUrls([payload.bodyText]);
     if (block.length) return fail(422, 'blocked', { block });
 
-    const post = await prisma.post.findUnique({ where: { id: postId }, select: { id: true, kind: true, isRemoved: true } });
+    const post = await prisma.post.findUnique({
+      where: { id: postId },
+      select: { id: true, kind: true, isRemoved: true, blindedAt: true },
+    });
     if (!post || post.isRemoved) return fail(404, '글을 찾을 수 없습니다.');
+    if (post.blindedAt) return fail(409, BLINDED_ERROR);
 
     if (payload.parentId) {
-      const parent = await prisma.postComment.findUnique({ where: { id: payload.parentId }, select: { postId: true } });
+      const parent = await prisma.postComment.findUnique({
+        where: { id: payload.parentId },
+        select: { postId: true, blindedAt: true },
+      });
       if (!parent || parent.postId !== postId) return fail(400, '답글 대상을 찾을 수 없습니다.');
+      if (parent.blindedAt) return fail(409, BLINDED_ERROR);
     }
 
     if (itemIds.length > 0) {

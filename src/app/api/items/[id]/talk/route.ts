@@ -5,6 +5,7 @@ import { ok, fail, handleError, countSince } from '@/lib/api';
 import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
 import { notificationsFor } from '@/lib/notify';
 import { blockedBodyUrls } from '@/lib/edit-filter';
+import { BLINDED_ERROR } from '@/lib/comments';
 
 export const dynamic = 'force-dynamic';
 
@@ -36,9 +37,10 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     if (payload.parentId) {
       const parent = await prisma.talkComment.findUnique({
         where: { id: payload.parentId },
-        select: { itemId: true, authorId: true },
+        select: { itemId: true, authorId: true, blindedAt: true },
       });
       if (!parent || parent.itemId !== itemId) return fail(400, '답글 대상을 찾을 수 없습니다.');
+      if (parent.blindedAt) return fail(409, BLINDED_ERROR);
       parentAuthorId = parent.authorId;
     }
 

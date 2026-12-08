@@ -15,6 +15,22 @@ export const CONCEPT_RULES = {
   MIN_VOTER_ACCOUNT_DAYS: 7,
 } as const;
 
+/** 블라인드 대상 API 의 409 문구와 화면의 대체 문구 */
+export const BLINDED_ERROR = '판정 중인 글입니다.';
+export const BLINDED_PLACEHOLDER = '신고로 가려진 글(판정 중)';
+
+/**
+ * 블라인드면 작성자 본인과 운영자에게만 원문을, 나머지에게는 null 을 준다(제목도 이 함수로 가린다).
+ * 서버에서 부른다: 클라이언트 컴포넌트에는 원문을 넘기지 않는다.
+ */
+export function visibleBody(
+  row: { body: string; blindedAt: Date | null; authorId: string | null },
+  viewer: { id: string; operator: boolean } | null,
+): string | null {
+  if (!row.blindedAt) return row.body;
+  return viewer && (viewer.operator || viewer.id === row.authorId) ? row.body : null;
+}
+
 const DAY_MS = 86_400_000;
 const cap = (w: number) => Math.min(w, RANKING_CONSTANTS.MAX_VOTE_WEIGHT);
 

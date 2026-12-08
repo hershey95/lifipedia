@@ -2,6 +2,7 @@ import { prisma } from '@/lib/db';
 import { currentUser, isSuspended } from '@/lib/auth';
 import { ok, fail, handleError } from '@/lib/api';
 import { ANSWER_RULES, isAnswer } from '@/lib/board';
+import { BLINDED_ERROR } from '@/lib/comments';
 
 export const dynamic = 'force-dynamic';
 
@@ -19,11 +20,12 @@ export async function POST(_request: Request, ctx: { params: Promise<{ id: strin
     const comment = await prisma.postComment.findUnique({
       where: { id: commentId },
       select: {
-        id: true, postId: true, parentId: true, authorId: true, isRemoved: true, helpfulAt: true,
-        post: { select: { authorId: true, kind: true, isRemoved: true } },
+        id: true, postId: true, parentId: true, authorId: true, isRemoved: true, helpfulAt: true, blindedAt: true,
+        post: { select: { authorId: true, kind: true, isRemoved: true, blindedAt: true } },
       },
     });
     if (!comment || comment.isRemoved || comment.post.isRemoved) return fail(404, '댓글을 찾을 수 없습니다.');
+    if (comment.blindedAt || comment.post.blindedAt) return fail(409, BLINDED_ERROR);
     if (comment.post.authorId !== user.id) return fail(403, '글 작성자만 도움됨을 표시할 수 있습니다.');
     if (!isAnswer(comment.post, comment)) return fail(400, '추천 요청 글의 답변에만 표시할 수 있습니다.');
     if (comment.authorId === user.id) return fail(403, '본인 답변에는 표시할 수 없습니다.');

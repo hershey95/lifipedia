@@ -27,6 +27,8 @@ import {
 import { FEED_ORDER_BY, feedHref, parseFeedParams } from '@/lib/feed';
 import { parseBoardParams } from '@/lib/board';
 import { Board } from '@/components/Board';
+import { BLINDED_PLACEHOLDER, visibleBody } from '@/lib/comments';
+import { viewerOf } from '@/lib/operator';
 
 type Params = {
   params: Promise<{ slug: string }>;
@@ -54,7 +56,7 @@ async function loadTheme(slug: string) {
 
 /** 상황 갤러리의 인기 분류 카드. 60초 캐시(투표·편집 직후 최대 60초 지연, 인기는 30일 창 지표라 무방). asOf 는 안에서 만든다: 밖에서 넘기면 키가 매번 달라진다. */
 const loadSituationCards = unstable_cache(
-  async (situationId: string): Promise<{ cards: SituationCard[]; best: BestItem[]; unanswered: { id: string; title: string }[] }> => {
+  async (situationId: string): Promise<{ cards: SituationCard[]; best: BestItem[] }> => {
     const links = await prisma.situationCategory.findMany({ where: { situationId }, select: { categoryId: true } });
     const asOf = new Date();
     const since = new Date(asOf.getTime() - POPULARITY_RULES.WINDOW_DAYS * 86_400_000);
@@ -112,14 +114,7 @@ const loadSituationCards = unstable_cache(
       viewsTrackedDays,
       asOf,
     });
-    // 답변 없는 질문: 이 상황 갤러리 글 중 삭제 안 된 최상위 댓글이 없는 추천 요청 최신 5개 (ponytail: 작성자 본인 댓글도 답변으로 친다)
-    const unanswered = await prisma.post.findMany({
-      where: { themeId: situationId, kind: 'QUESTION', isRemoved: false, comments: { none: { parentId: null, isRemoved: false } } },
-      orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-      take: 5,
-      select: { id: true, title: true },
-    });
-    return { cards, best, unanswered };
+    return { cards, best };
   },
   ['situation-cards'],
   { revalidate: 60 },
@@ -187,6 +182,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
   const boardParams = parseBoardParams(sp);
 
   const me = await currentUser();
+  const viewer = viewerOf(me);
   const itemWhere = { themeId: theme.id, isRemoved: false };
   const [following, tierTops, listItems, talkRows, recent] = await Promise.all([
     me
@@ -215,7 +211,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
           orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
           take: 20,
           select: {
-            id: true, body: true, createdAt: true,
+            id: true, body: true, createdAt: true, blindedAt: true, authorId: true,
             author: { select: { name: true } },
             item: { select: { name: true, slug: true } },
           },
@@ -265,8 +261,20 @@ export default async function ThemePage({ params, searchParams }: Params) {
   if (theme.kind === 'SITUATION') {
     crumbs = [...(theme.parent?.kind === 'SITUATION' ? [theme.parent] : []), { slug: theme.slug, name: theme.name }];
     const links = await prisma.situationCategory.findMany({ where: { situationId: theme.id }, select: { categoryId: true } });
-    if (links.length > 0) ({ cards, best, unanswered } = await loadSituationCards(theme.id));
-    else cards = [];
+    if (links.length > 0) {
+      ({ cards, best } = await loadSituationCards(theme.id));
+      // 답변 없는 질문: 삭제 안 된 최상위 댓글이 없는 추천 요청 최신 5개 (ponytail: 작성자 본인 댓글도 답변으로 친다)
+      // 캐시 밖에서 읽는다: 블라인드된 제목이 60초 캐시에 남으면 안 된다
+      unanswered = await prisma.post.findMany({
+        where: {
+          themeId: theme.id, kind: 'QUESTION', isRemoved: false, blindedAt: null,
+          comments: { none: { parentId: null, isRemoved: false } },
+        },
+        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
+        take: 5,
+        select: { id: true, title: true },
+      });
+    } else cards = [];
   }
 
   const progress = promotionProgress(theme.followerCount, promotionThreshold());
@@ -564,6 +572,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
           base={`/theme/${encodeURIComponent(theme.slug)}`}
           params={boardParams}
           canWrite={isActive}
+          viewer={viewer}
         />
       ) : null}
 
@@ -680,7 +689,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
             <p className="card text-sm text-fg-muted">{bestOnly ?'아직 개념글이 없습니다.' : '아직 토론이 없습니다.'}</p>
           ) : (
             <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
-              {talkRows.map((c) => (
+              {talkRows.map((row) => ({ ...row, body: visibleBody(row, viewer) ?? BLINDED_PLACEHOLDER })).map((c) => (
                 <li key={c.id} className="px-4 py-3 text-sm">
                   <Link href={`/theme/${theme.slug}/item/${c.item.slug}/talk`} className="font-semibold">{c.item.name}</Link>
                   <span className="text-xs text-fg-subtle">
@@ -703,6 +712,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
           base={feedHref(theme.slug, { tab: 'board' })}
           params={boardParams}
           canWrite={isActive}
+          viewer={viewer}
         />
       ) : null}
 

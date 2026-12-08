@@ -111,6 +111,15 @@ describe('POST /api/talk/[commentId]/vote', () => {
     expect(tx.commentVote.create).not.toHaveBeenCalled();
   });
 
+  it('블라인드 댓글 409 이고 쓰기가 없다(개념글도 되지 않는다)', async () => {
+    db.talkComment.findUnique.mockResolvedValueOnce({
+      id: 'c1', parentId: null, authorId: 'u2', createdAt: new Date(), isRemoved: false, conceptAt: null, blindedAt: new Date(),
+      item: { isRemoved: false, theme: { status: 'ACTIVE' } },
+    });
+    expect((await call()).status).toBe(409);
+    expect(db.$transaction).not.toHaveBeenCalled();
+  });
+
   it('개념글 조건을 처음 채우면 conceptAt 을 기록하고 becameConcept 가 참', async () => {
     tx.commentVote.findMany.mockResolvedValue(['a', 'b', 'c', 'd', 'e'].map((u) => ({ ...voter(u), weight: 2 })));
     const body = await (await call()).json();

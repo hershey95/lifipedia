@@ -5,7 +5,7 @@ import { ok, fail, handleError, countSince } from '@/lib/api';
 import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
 import { voteWeightFor } from '@/lib/trust';
 import { canContribute } from '@/lib/theme-lifecycle';
-import { commentTally, isConcept } from '@/lib/comments';
+import { BLINDED_ERROR, commentTally, isConcept } from '@/lib/comments';
 import { notificationsFor } from '@/lib/notify';
 
 export const dynamic = 'force-dynamic';
@@ -32,11 +32,12 @@ export async function POST(request: Request, ctx: { params: Promise<{ commentId:
     const comment = await prisma.talkComment.findUnique({
       where: { id: commentId },
       select: {
-        id: true, itemId: true, parentId: true, authorId: true, createdAt: true, isRemoved: true, conceptAt: true,
+        id: true, itemId: true, parentId: true, authorId: true, createdAt: true, isRemoved: true, conceptAt: true, blindedAt: true,
         item: { select: { isRemoved: true, theme: { select: { status: true } } } },
       },
     });
     if (!comment || comment.isRemoved || comment.item.isRemoved) return fail(404, '댓글을 찾을 수 없습니다.');
+    if (comment.blindedAt) return fail(409, BLINDED_ERROR);
     if (comment.authorId === user.id) return fail(403, '본인 댓글에는 투표할 수 없습니다.');
     if (!canContribute(comment.item.theme.status)) return fail(403, '정식 갤러리에서만 투표할 수 있습니다.');
 

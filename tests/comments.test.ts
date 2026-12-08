@@ -6,9 +6,28 @@ import {
   isConcept,
   parseCommentSort,
   rootOrphans,
+  visibleBody,
   type CommentVoteInput,
 } from '@/lib/comments';
 import { wilsonLowerBound } from '@/lib/ranking';
+
+describe('visibleBody', () => {
+  const row = { body: '원문', blindedAt: new Date(), authorId: 'a' };
+  it('블라인드가 아니면 누구에게나 원문', () => {
+    expect(visibleBody({ ...row, blindedAt: null }, null)).toBe('원문');
+  });
+  it('블라인드면 타인·비로그인에게 null', () => {
+    expect(visibleBody(row, { id: 'b', operator: false })).toBeNull();
+    expect(visibleBody(row, null)).toBeNull();
+    expect(visibleBody({ ...row, authorId: null }, { id: 'b', operator: false })).toBeNull();
+  });
+  it('블라인드여도 작성자 본인에게는 원문', () => {
+    expect(visibleBody(row, { id: 'a', operator: false })).toBe('원문');
+  });
+  it('블라인드여도 운영자에게는 원문', () => {
+    expect(visibleBody(row, { id: 'b', operator: true })).toBe('원문');
+  });
+});
 
 const DAY = 86_400_000;
 const t0 = new Date('2026-11-01T00:00:00Z');

@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { useSession, signIn } from 'next-auth/react';
 import { BoardVoteButtons } from '@/components/BoardVoteButtons';
+import { BLINDED_PLACEHOLDER } from '@/lib/comments';
 
 export type TalkComment = {
   id: string;
@@ -21,6 +22,8 @@ export type TalkComment = {
   own: boolean;
   isConcept: boolean;
   isRemoved: boolean;
+  /** 블라인드(판정 중). 볼 수 없는 사람에게는 body 가 빈 문자열로 온다 */
+  blinded: boolean;
 };
 
 export function TalkThread({ itemId, comments }: { itemId: string; comments: TalkComment[] }) {
@@ -50,8 +53,9 @@ export function TalkThread({ itemId, comments }: { itemId: string; comments: Tal
               · <time dateTime={comment.createdAt}>{comment.createdAtLabel}</time>
               {comment.isConcept ? <span className="chip ml-2 bg-accent-soft text-accent-fg">개념글</span> : null}
             </p>
-            <p className="mt-1 whitespace-pre-wrap text-sm leading-6">{comment.body}</p>
-            {comment.isRemoved ? null : (
+            {comment.blinded ? <p className="mt-1 text-xs text-fg-muted">{BLINDED_PLACEHOLDER}</p> : null}
+            {comment.body ? <p className="mt-1 whitespace-pre-wrap text-sm leading-6">{comment.body}</p> : null}
+            {comment.isRemoved || comment.blinded ? null : (
               <div className="mt-2">
                 <BoardVoteButtons
                   endpoint={`/api/talk/${comment.id}/vote`}
@@ -63,7 +67,7 @@ export function TalkThread({ itemId, comments }: { itemId: string; comments: Tal
               </div>
             )}
 
-            {depth < 3 ? (
+            {depth < 3 && !comment.blinded ? (
               <button
                 type="button"
                 className="mt-1 text-xs text-accent-fg"

@@ -4,7 +4,8 @@ import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
 import { safeDecode } from '@/lib/api';
 import { currentUser } from '@/lib/auth';
-import { COMMENT_RULES, buildCommentTree, parseCommentSort, rootOrphans } from '@/lib/comments';
+import { COMMENT_RULES, buildCommentTree, parseCommentSort, rootOrphans, visibleBody } from '@/lib/comments';
+import { viewerOf } from '@/lib/operator';
 import { TalkThread } from '@/components/TalkThread';
 
 type Params = {
@@ -13,6 +14,8 @@ type Params = {
 };
 
 export const metadata: Metadata = { title: '토론', robots: { index: false } };
+// 블라인드 원문이 보는 사람마다 다르다: 캐시하지 않는다
+export const dynamic = 'force-dynamic';
 
 const SORT_LABEL = { best: '추천순', new: '최신순', old: '오래된순' } as const;
 
@@ -35,7 +38,7 @@ export default async function TalkPage({ params, searchParams }: Params) {
         take: COMMENT_RULES.MAX_PER_ITEM_FETCH,
         select: {
           id: true, body: true, createdAt: true, parentId: true, isRemoved: true,
-          upCount: true, downCount: true, bestScore: true, conceptAt: true,
+          upCount: true, downCount: true, bestScore: true, conceptAt: true, blindedAt: true,
           author: { select: { id: true, name: true, badgeLevel: true } },
           votes: me ? { where: { userId: me.id }, select: { type: true } } : false,
         },
@@ -48,6 +51,7 @@ export default async function TalkPage({ params, searchParams }: Params) {
   const flatten = (nodes: ReturnType<typeof buildCommentTree<(typeof item.comments)[number]>>): (typeof item.comments)[number][] =>
     nodes.flatMap((n) => [n, ...flatten(n.children)]);
   const ordered = flatten(buildCommentTree(item.comments, sort));
+  const viewer = viewerOf(me);
 
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
@@ -82,7 +86,10 @@ export default async function TalkPage({ params, searchParams }: Params) {
         comments={rootOrphans(ordered).map((comment) => ({
           id: comment.id,
           parentId: comment.parentId,
-          body: comment.isRemoved ? '(규칙 위반으로 삭제된 댓글입니다)' : comment.body,
+          body: comment.isRemoved
+            ? '(규칙 위반으로 삭제된 댓글입니다)'
+            : (visibleBody({ ...comment, authorId: comment.author?.id ?? null }, viewer) ?? ''),
+          blinded: !comment.isRemoved && Boolean(comment.blindedAt),
           createdAt: comment.createdAt.toISOString(),
           createdAtLabel: comment.createdAt.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' }),
           authorId: comment.author?.id ?? null,

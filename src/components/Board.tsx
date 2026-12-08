@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { prisma } from '@/lib/db';
 import { BOARD_RULES, POST_KINDS, POST_KIND_LABEL, boardHref, type BoardParams } from '@/lib/board';
 import { FEED_ORDER_BY } from '@/lib/feed';
+import { BLINDED_PLACEHOLDER, visibleBody } from '@/lib/comments';
 
 const fmt = (d: Date) => d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' });
 const SORT_LABEL = { hot: '인기', new: '최신', top: '추천순' } as const;
@@ -16,7 +17,9 @@ export async function Board({
   base,
   params,
   canWrite,
+  viewer,
 }: {
+  viewer: { id: string; operator: boolean } | null;
   themeId: string;
   themeSlug: string;
   base: string;
@@ -30,7 +33,7 @@ export async function Board({
     skip: (page - 1) * BOARD_RULES.PAGE_SIZE,
     take: BOARD_RULES.PAGE_SIZE + 1, // 한 개 더 읽어 다음 쪽이 있는지 안다
     select: {
-      id: true, kind: true, title: true, createdAt: true, upCount: true,
+      id: true, kind: true, title: true, createdAt: true, upCount: true, blindedAt: true, authorId: true,
       author: { select: { name: true } },
       _count: { select: { comments: { where: { isRemoved: false } } } },
     },
@@ -87,7 +90,7 @@ export async function Board({
             <li key={p.id} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 px-4 py-3 text-sm">
               <span className="chip">{POST_KIND_LABEL[p.kind]}</span>
               <Link href={`/theme/${encodeURIComponent(themeSlug)}/post/${p.id}`} className="min-w-0 flex-1 font-semibold [overflow-wrap:anywhere]">
-                {p.title}
+                {visibleBody({ ...p, body: p.title }, viewer) ?? BLINDED_PLACEHOLDER}
               </Link>
               <span className="text-xs text-fg-muted">
                 {p.author?.name ?? '탈퇴한 사용자'} · {fmt(p.createdAt)} · ▲{p.upCount} · 댓글 {p._count.comments}

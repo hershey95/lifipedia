@@ -49,6 +49,14 @@ describe('POST /api/items/[id]/talk 알림', () => {
   });
 });
 
+describe('POST /api/items/[id]/talk 블라인드', () => {
+  it('판정 중인 댓글에는 답글을 달 수 없다(409)', async () => {
+    db.talkComment.findUnique.mockResolvedValue({ itemId: 'i1', authorId: 'u2', blindedAt: new Date() });
+    expect((await talk({ bodyText: 'x', parentId: PARENT })).status).toBe(409);
+    expect(db.$transaction).not.toHaveBeenCalled();
+  });
+});
+
 describe('POST /api/notifications/read', () => {
   it('비로그인 401, 본문이 {all:true} 가 아니면 400', async () => {
     auth.user = null;
