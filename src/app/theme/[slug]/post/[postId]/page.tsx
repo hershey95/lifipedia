@@ -140,7 +140,7 @@ export default async function PostPage({ params, searchParams }: Params) {
       {post.blindedAt ? (
         <p role="status" className="card text-sm text-fg-muted">
           {BLINDED_PLACEHOLDER}
-          {body === null ? '' : '. 작성자와 운영자에게만 원문이 보입니다.'} 판정이 끝날 때까지 투표와 댓글을 받지 않습니다.
+          .{body === null ? '' : ' 작성자와 운영자에게만 원문이 보입니다.'} 판정이 끝날 때까지 투표와 댓글을 받지 않습니다.
         </p>
       ) : null}
       {body === null ? null : <WikiMarkdown source={body} ids={false} />}
