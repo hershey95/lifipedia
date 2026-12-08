@@ -52,7 +52,7 @@ export function ProposeThemeForm() {
       </label>
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">설명 <span className="font-normal text-ink/40">(선택)</span></span>
+        <span className="text-sm font-medium">설명 <span className="font-normal text-fg-subtle">(선택)</span></span>
         <textarea
           className="field min-h-24"
           value={description}

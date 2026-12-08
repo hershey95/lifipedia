@@ -227,7 +227,7 @@ export function ItemForm(props: Props) {
         </label>
 
         <label className="flex flex-col gap-1">
-          <span className="text-sm font-medium">대표 가격 (원) <span className="font-normal text-ink/40">(선택)</span></span>
+          <span className="text-sm font-medium">대표 가격 (원) <span className="font-normal text-fg-subtle">(선택)</span></span>
           <input
             className="field"
             type="number"
@@ -275,7 +275,7 @@ export function ItemForm(props: Props) {
       />
 
       <label className="flex flex-col gap-1">
-        <span className="text-sm font-medium">이미지 URL <span className="font-normal text-ink/40">(선택)</span></span>
+        <span className="text-sm font-medium">이미지 URL <span className="font-normal text-fg-subtle">(선택)</span></span>
         <input
           className="field"
           type="url"
@@ -285,7 +285,7 @@ export function ItemForm(props: Props) {
       </label>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="text-sm font-medium">구매 링크 <span className="font-normal text-ink/40">(선택, 최대 8개)</span></legend>
+        <legend className="text-sm font-medium">구매 링크 <span className="font-normal text-fg-subtle">(선택, 최대 8개)</span></legend>
         {values.purchaseLinks.map((link, index) => (
           <div key={index} className="flex gap-2">
             <input
