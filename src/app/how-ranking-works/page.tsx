@@ -19,7 +19,7 @@ export default function HowRankingWorksPage() {
     <article className="mx-auto flex max-w-3xl flex-col gap-8">
       <header>
         <h1 className="text-3xl font-bold">순위는 어떻게 정해지나요</h1>
-        <p className="mt-3 text-ink/70">
+        <p className="mt-3 text-fg">
           Lifipedia 에는 &lsquo;편집장&rsquo;이 없습니다. 운영자는 어떤 제품에도 가점을 줄 수 없고,
           Top 1을 지정하는 버튼도 존재하지 않습니다. 순위는 아래 공개된 식에 유저 활동을 넣어 나온 결과일 뿐입니다.
         </p>
@@ -62,7 +62,7 @@ export default function HowRankingWorksPage() {
       </Section>
 
       <Section title="3. 한 표의 무게 — 유저 신뢰도">
-        <p className="text-ink/75">
+        <p className="text-fg">
           모든 표가 똑같지는 않습니다. 기여 이력이 쌓인 유저의 표는 조금 더 무겁습니다.
           단, 가중치는 <strong>투표한 그 순간에 고정</strong>되므로 나중에 신뢰도가 바뀌어도
           과거 순위는 그대로 재현됩니다.
@@ -71,13 +71,13 @@ export default function HowRankingWorksPage() {
 {`신뢰도 = min(1 + log10(1 + 기여수), ${RANKING_CONSTANTS.MAX_VOTE_WEIGHT})
 가입 ${RANKING_CONSTANTS.NEW_ACCOUNT_DAYS}일 미만 계정의 표 = 신뢰도 × ${RANKING_CONSTANTS.NEW_ACCOUNT_MULTIPLIER}`}
         </pre>
-        <p className="mt-3 text-sm text-ink/65">
+        <p className="mt-3 text-sm text-fg-muted">
           가중치 상한이 {RANKING_CONSTANTS.MAX_VOTE_WEIGHT}인 이유는, 고신뢰 유저 몇 명이 다수의 의견을
           뒤집지 못하게 하기 위해서입니다. 신뢰도는 오직 기여로만 오르며 운영자가 손댈 수 없습니다.
         </p>
         <table className="mt-4 w-full text-sm">
           <thead>
-            <tr className="border-b border-border text-left text-ink/50">
+            <tr className="border-b border-border text-left text-fg-subtle">
               <th className="py-1 font-medium">뱃지</th>
               <th className="py-1 font-medium">필요 기여 수</th>
             </tr>
@@ -94,7 +94,7 @@ export default function HowRankingWorksPage() {
       </Section>
 
       <Section title="4. 어뷰징 방지">
-        <ul className="flex list-disc flex-col gap-2 pl-5 text-ink/75">
+        <ul className="flex list-disc flex-col gap-2 pl-5 text-fg">
           <li>한 유저는 한 항목에 한 표만 가집니다. 같은 버튼을 다시 누르면 투표가 취소됩니다.</li>
           <li>시간당 투표 {ABUSE_LIMITS.VOTES_PER_HOUR}회, 편집 {ABUSE_LIMITS.EDITS_PER_HOUR}회, 하루 상황 갤러리 제안{ABUSE_LIMITS.THEME_PROPOSALS_PER_DAY}회로 제한합니다.</li>
           <li>
@@ -110,7 +110,7 @@ export default function HowRankingWorksPage() {
       </Section>
 
       <Section title="5. 상황 갤러리는 어떻게 정식이 되나요">
-        <p className="text-ink/75">
+        <p className="text-fg">
           누구나 상황 갤러리를 제안할 수 있습니다. 팔로워가 <strong>{promotionThreshold()}명</strong>에 도달하는 순간
           운영자 승인 없이 자동으로 정식 상황 갤러리가 되고, 위키 작성과 순위 산정, 게시판 글쓰기가 열립니다.
           {THEME_LIFECYCLE.dormantAfterDays}일 동안 활동이 없으면 휴면 처리되어 읽기 전용이 됩니다.
@@ -118,7 +118,7 @@ export default function HowRankingWorksPage() {
       </Section>
 
       <Section title="6. 순위는 언제 박제되나요">
-        <p className="text-ink/75">
+        <p className="text-fg">
           매달 1일에 지난달 순위가, 매년 1월 1일에 지난해 순위가 스냅샷으로 저장됩니다. 스냅샷은
           <strong> 그 기간에 들어온 표만으로 </strong>다시 계산되므로, &lsquo;2024년의 1위&rsquo;와 &lsquo;지금의 1위&rsquo;는
           서로 독립적인 기록입니다. <Link href="/rankings">아카이브 보기</Link>
@@ -126,11 +126,11 @@ export default function HowRankingWorksPage() {
       </Section>
 
       <Section title="7. 문서 보호" id="protection">
-        <p className="text-ink/75">
+        <p className="text-fg">
           보호 단계는 저장하지 않고 매번 계산하며, 조건이 사라지면 자동으로 풀립니다. 보호는 편집과 되돌리기에만
           적용되고 투표·토론·신고는 막지 않습니다.
         </p>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-ink/75">
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-fg">
           <li>
             <strong>반보호</strong>: 최근 {PROTECTION_RULES.EDIT_WAR_WINDOW_HOURS}시간 되돌리기{' '}
             {PROTECTION_RULES.EDIT_WAR_SEMI_REVERTS}회 이상, 가격대 1위 문서, 또는 서로 다른{' '}
@@ -145,10 +145,10 @@ export default function HowRankingWorksPage() {
       </Section>
 
       <Section title="인기 (상황 갤러리 안의 분류 정렬)" id="popularity">
-        <p className="text-ink/75">
+        <p className="text-fg">
           인기는 점수와 별개입니다. 문서 순위에는 들어가지 않습니다(ADR 0001). 상황 갤러리의 분류 카드를 정렬하는 데만 씁니다.
         </p>
-        <ul className="mt-3 list-disc space-y-1 pl-5 text-ink/75">
+        <ul className="mt-3 list-disc space-y-1 pl-5 text-fg">
           <li>최근 {POPULARITY_RULES.WINDOW_DAYS}일 안의 활동만 셉니다.</li>
           <li>가중 투표 합 + 편집 1건당 {POPULARITY_RULES.EDIT_WEIGHT}점 + 댓글 1건당 {POPULARITY_RULES.COMMENT_WEIGHT}점.</li>
           <li>추천과 비추천 모두 활동으로 셉니다.</li>
@@ -191,7 +191,7 @@ export default function HowRankingWorksPage() {
         <p className="mt-3 text-sm text-fg-muted [overflow-wrap:anywhere]">차단하는 도메인(하위 도메인 포함): {BLOCKED_DOMAINS.join(', ')}</p>
       </Section>
 
-      <p className="rounded-xl bg-accent/5 p-4 text-sm text-ink/70">
+      <p className="rounded-xl bg-accent/5 p-4 text-sm text-fg">
         이 문서에 적힌 상수는 실제 코드(<code>src/lib/ranking.ts</code>)에서 직접 읽어와 표시됩니다.
         문서와 구현이 어긋날 수 없습니다.
       </p>
@@ -212,7 +212,7 @@ function Item({ term, children }: { term: string; children: React.ReactNode }) {
   return (
     <div>
       <dt className="font-semibold">{term}</dt>
-      <dd className="mt-1 text-ink/75">{children}</dd>
+      <dd className="mt-1 text-fg">{children}</dd>
     </div>
   );
 }

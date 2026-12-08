@@ -17,7 +17,7 @@ export default async function SearchPage({
   const query = q?.trim() ?? '';
 
   if (!query) {
-    return <p className="card text-sm text-ink/60">검색어를 입력해 주세요.</p>;
+    return <p className="card text-sm text-fg-muted">검색어를 입력해 주세요.</p>;
   }
 
   const contains = { contains: query };
@@ -65,7 +65,7 @@ export default async function SearchPage({
       <section>
         <h2 className="mb-2 text-lg font-bold">분류·상황 갤러리 {themes.length}</h2>
         {themes.length === 0 ? (
-          <p className="card text-sm text-ink/60">
+          <p className="card text-sm text-fg-muted">
             일치하는 분류·상황 갤러리가 없습니다. <Link href="/themes/new">이 주제로 상황 갤러리를 제안해 보세요.</Link>
           </p>
         ) : (
@@ -74,7 +74,7 @@ export default async function SearchPage({
               <li key={theme.slug}>
                 <Link href={`/theme/${theme.slug}`} className="btn-ghost no-underline">
                   {theme.name}
-                  <span className="ml-2 text-xs text-ink/45">{theme.followerCount}</span>
+                  <span className="ml-2 text-xs text-fg-subtle">{theme.followerCount}</span>
                 </Link>
               </li>
             ))}
@@ -85,7 +85,7 @@ export default async function SearchPage({
       <section>
         <h2 className="mb-2 text-lg font-bold">제품 {items.length}</h2>
         {items.length === 0 ? (
-          <p className="card text-sm text-ink/60">일치하는 제품 문서가 없습니다.</p>
+          <p className="card text-sm text-fg-muted">일치하는 제품 문서가 없습니다.</p>
         ) : (
           <ul className="flex flex-col gap-2">
             {items.map((item) => (
@@ -94,7 +94,7 @@ export default async function SearchPage({
                   <Link href={`/theme/${item.theme.slug}/item/${item.slug}`} className="font-semibold no-underline">
                     {item.name}
                   </Link>
-                  <p className="mt-1 flex items-center gap-2 text-xs text-ink/50">
+                  <p className="mt-1 flex items-center gap-2 text-xs text-fg-subtle">
                     <TierBadge tier={item.tier as Tier} />
                     <Link href={`/theme/${item.theme.slug}`} className="text-inherit no-underline">
                       {item.theme.category ? `${item.theme.category} / ` : ''}
@@ -102,7 +102,7 @@ export default async function SearchPage({
                     </Link>
                   </p>
                 </div>
-                <span className="text-sm font-bold tabular-nums text-ink/60">{item.score.toFixed(1)}</span>
+                <span className="text-sm font-bold tabular-nums text-fg-muted">{item.score.toFixed(1)}</span>
               </li>
             ))}
           </ul>
