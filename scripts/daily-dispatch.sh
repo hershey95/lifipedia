@@ -62,9 +62,11 @@ FACTS="docs/reviews/daily/$DATE-facts.txt"
 
 claude -p "docs/reviews/RELAY.md 의 '무인 실행 모드', '정성 평가', '상호 피드백 시퀀스'를 따라 오늘($DATE) 점검·보고해라. Gemini 상태: $STATUS. 시작 전 Gemini 클론 BASE: $BASE. 스크립트가 수집한 사실 파일: $FACTS (먼저 읽을 것). Gemini 의 리뷰·답신은 $GEM/docs/reviews/inbox/claude/ 에서 읽는다. 영상 프로젝트: docs/reviews/video/PLAN.md 의 오늘 칸을 안티-영상 산출물(워크트리 $VID 의 docs/reviews/video/ 와 커밋, 사실 파일의 '안티-영상 워크트리'·'최근 Orca 메일' 절)과 대조해 상태를 갱신하고 내일 안티-영상 지시를 docs/reviews/video/NEXT.md 에 쓴다(보고서에는 한 줄). 보고서: docs/reviews/daily/$DATE-daily-report.md (맨 위 '중요 보고'에 사용자 결정이 필요한 것만). 피드백: docs/reviews/inbox/gemini/$DATE-feedback.md, 수용 답신: docs/reviews/inbox/gemini/$DATE-feedback-response.md. 사용자 승인을 기다리지 말고 판단해서 조치해라." \
   --model sonnet --permission-mode dontAsk --add-dir "$GEM" --add-dir "$VID" \
-  --allowedTools "Read" "WebFetch" "Edit(docs/reviews/daily/**)" "Edit(docs/reviews/inbox/gemini/**)" "Edit(docs/reviews/video/**)" \
+  --allowedTools "Read" "Grep" "Glob" "WebFetch" "Edit(docs/reviews/daily/**)" "Edit(docs/reviews/inbox/gemini/**)" "Edit(docs/reviews/video/**)" \
     "Bash(/Users/macmini/.gemini/antigravity/worktrees/Lifipedia/lifipedia-nas-deployment-setup/scripts/gemini-send.sh:*)" \
     "Bash(scripts/gemini-send.sh:*)" "Bash(./scripts/gemini-send.sh:*)" \
+    "Bash(npx vitest run:*)" "Bash(npx tsc --noEmit:*)" \
+    "Bash(git -C /Users/macmini/Lifipedia log:*)" "Bash(git -C /Users/macmini/Lifipedia show:*)" "Bash(git -C /Users/macmini/Lifipedia diff:*)" \
   --disallowedTools "Bash(git push:*)" "Bash(rm:*)" >> "$LOG" 2>&1
 log "claude inspect exit=$?"
 

@@ -44,7 +44,7 @@ npx prisma db push --skip-generate >> "$LOG" 2>&1 || log "임시 DB 준비 실�
 perl -e 'alarm shift; exec @ARGV' 10800 claude -p "$COMMON $TASK" \
   --model "$MODEL" --permission-mode dontAsk --max-budget-usd 20 \
   --allowedTools "Read" "Grep" "Glob" "Edit" "Write" \
-    "Bash(npm run:*)" "Bash(npm test:*)" "Bash(npx tsc:*)" "Bash(npx vitest:*)" "Bash(npx prisma generate:*)" "Bash(npx prisma validate:*)" "Bash(npx prisma db push:*)" \
+    "Bash(npm run:*)" "Bash(npm test:*)" "Bash(npx tsc:*)" "Bash(npx vitest:*)" "Bash(npx prisma generate:*)" "Bash(npx prisma validate:*)" \
     "Bash(git add:*)" "Bash(git commit:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(grep:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(curl:*)" "Bash(python3 scripts/collect-facts.py:*)" \
   --disallowedTools "Bash(git push:*)" "Bash(git reset:*)" "Bash(git checkout:*)" "Bash(rm:*)" "Edit(scripts/**)" "Edit(prisma/*.db)" "Edit(.env*)" >> "$LOG" 2>&1
 log "claude exit=$?"
