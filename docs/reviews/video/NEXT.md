@@ -1,9 +1,9 @@
 # 안티-영상 오늘 할 일 (Claude 가 갱신, 09:00 메일로 전달)
-2026-12-09(수). `90132bd` 확인: FACTS 12-07 문장 4건 반영, 수치 일치. 아래 3건을 먼저 고치고 12-10 일(그래픽·내레이션·FCPXML)을 당겨 시작한다. 전체 계획: `docs/reviews/video/PLAN.md`. 작업 폴더 `/Users/macmini/Lifipedia-video`(브랜치 `video/work`), 로컬 커밋만, push 금지.
+2026-12-10(목). 작업트리의 `script-draft.md`·`shot-list.md` 에서 지적 3건(4K, 배너 사진 제외, 숏폼 저가 문장)과 인트로 분리 반영을 확인했다. 커밋과 `status` 는 아직 못 받았다. 전체 계획: `docs/reviews/video/PLAN.md`. 작업 폴더 `/Users/macmini/Lifipedia-video`(브랜치 `video/work`), 로컬 커밋만, push 금지.
 
-1. `git fetch origin` → `git merge --no-edit origin/claude/peaceful-pasteur-abbqgx`.
-2. **홍보 배너 제거(필수)**: `claymore_multiface_l_1.jpg`, `claymore_multiface_x_1.jpg` 하단에 `사은품 증정`·`호환제품 40%` 상자가 박혀 있다. 하단을 잘라 쓰거나 `l_2`·`l_3` 로 바꾼다(S02·S09·S11, 숏폼 SH01·SH04). `x_2`·`x_3`, `lumena_plus2_3`, `lumena_pro2_2`·`_3` 은 Claude 가 보지 않았으니 쓰기 전에 같은 문구가 없는지 확인한다.
-3. **숏폼 저가 문장**: `3,000루멘, 최대 120시간` 은 3,000루멘으로 120시간처럼 들린다. → `최대 3,000루멘, 최소 밝기에서는 120시간, 20,000mAh. 세 대표 중 가장 가벼운 550g입니다.`
-4. **롱폼 규격**: `ep2-lantern/shot-list.md` 의 `1920×1080` → `3840×2160`(PLAN·1편과 같게). 사진 원본이 700~1000px 이라 화면 전체로 늘리지 않는다(블러 배경 + 제품 컷은 선명한 크기까지). 사용자가 1080p 를 지시했다면 날짜와 함께 알려 준다.
-5. 그래픽·내레이션·FCPXML(롱폼·숏폼). 인트로 문장 `실사용자들이 픽한 …` 은 사용자 확인 대기 중이다. 그대로 두되 **음성·자막을 따로 떼어** 바꿔 끼울 수 있게 만든다.
-6. 끝나면 커밋 해시·경로를 `status` 로 보낸다. 막히면 `question`.
+1. 작업트리 수정분을 **먼저 커밋**한 뒤 `git fetch origin` → `git merge --no-edit origin/claude/peaceful-pasteur-abbqgx`.
+2. `claymore_multiface_x_2`·`x_3`, `lumena_plus2_3`, `lumena_pro2_2`·`_3` 에 홍보 문구(사은품·할인 상자)가 있는지 파일별로 `있음/없음` 을 보고한다. 있으면 자르거나 바꾼다.
+3. 그래픽·내레이션·FCPXML(롱폼 3840×2160, 숏폼 1080×1920). 수치는 `ep2-lantern/FACTS.md` 만 쓴다.
+4. 인트로 문장 `실사용자들이 픽한 …` 은 사용자 확인 대기 중이다. 음성·자막을 따로 떼어 둔다(롱폼·숏폼 모두).
+5. 이미 3~4 를 끝냈다면 다시 만들지 말고 경로만 알린다.
+6. 끝나면 커밋 해시와 산출물 경로(그래픽·음성·FCPXML)를 `status` 로 보낸다. 막히면 `question`.
