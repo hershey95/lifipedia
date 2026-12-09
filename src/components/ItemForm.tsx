@@ -257,12 +257,12 @@ export function ItemForm(props: Props) {
       />
 
       <MarkdownEditor
-        label="추천 이유 (선택)"
+        label="한눈에 결론 (선택, 문서 맨 위에 보입니다)"
         value={values.recommendReason ?? ''}
         onChange={(val) => set('recommendReason', val || null)}
         rows={4}
         maxLength={5000}
-        placeholder="이 가격대에서 이 제품을 고를 이유와 한계를 적어 주세요."
+        placeholder="어떤 분께 맞고, 어떤 분께는 안 맞는지 2~3줄로 적어 주세요. 가격 숫자는 넣지 않습니다."
       />
 
       <MarkdownEditor

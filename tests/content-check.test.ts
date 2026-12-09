@@ -24,6 +24,26 @@ describe('checkContent', () => {
     expect(errors([item()])).toEqual([]);
   });
 
+  describe('구매 판단형 문서 문체(2026-12-10)', () => {
+    const warns = (over: Record<string, unknown>) =>
+      run([item(over)]).filter((i) => i.level === 'warn').map((i) => i.msg).join('\n');
+
+    it('소제목에 가격 숫자를 박으면 경고(가격이 바뀌면 본문이 어긋난다)', () => {
+      expect(warns({ description: '## 237만 원을 쓰는 이유\n' + '가'.repeat(250) })).toContain('소제목에 가격');
+      expect(warns({ description: '## 99,000원 대 랜턴\n' + '가'.repeat(250) })).toContain('소제목에 가격');
+      expect(warns({ description: '## 이 제품을 고르는 이유\n' + '가'.repeat(250) })).not.toContain('소제목에 가격');
+    });
+
+    it('추천 이유가 검증 기록 말투면 경고', () => {
+      expect(warns({ recommendReason: '공식 사양과 가격이 확인되는 텐트입니다.' })).toContain('추천 이유');
+      expect(warns({ recommendReason: '눈이 많이 오는 겨울 산행을 자주 가는 분께 맞습니다.' })).not.toContain('추천 이유');
+    });
+
+    it('본문의 "공식 페이지는 ~라고 설명합니다" 반복은 경고', () => {
+      expect(warns({ description: '공식 페이지는 적설 하중을 잘 견딘다고 설명합니다.\n' + '가'.repeat(250) })).toContain('공식 페이지는');
+    });
+  });
+
   it('출처가 2개 미만이면 오류', () => {
     expect(errors([item({ sources: [item().sources[0]] })]).join()).toContain('출처가 1개');
   });

@@ -83,6 +83,12 @@ export function checkContent(data: unknown, galleries: string[]): Issue[] {
     const hit = BANNED.filter((w) => text.includes(w));
     if (hit.length) add('error', `광고성·근거 없는 표현: ${hit.join(', ')}`, tag);
 
+    // 구매 판단형 문서 문체(2026-12-10, CONTENT_RESEARCH_GUIDELINE §4)
+    const desc = String(it.description ?? '');
+    if (/^#{2,3}[^\n]*\d[\d,]*\s*(만\s*)?원/m.test(desc)) add('warn', '소제목에 가격 숫자가 있습니다. 가격은 priceKrw 와 가격 기준 줄에만 둡니다', tag);
+    if (/확인되는|확인됩니다/.test(String(it.recommendReason ?? ''))) add('warn', '추천 이유가 검증 기록 말투입니다. 누구에게 맞는지 고르는 기준으로 씁니다', tag);
+    if (/공식 (페이지|사이트)는[^\n.]*(설명|소개)합니다/.test(desc)) add('warn', '본문에 "공식 페이지는 ~설명합니다"가 있습니다. 출처는 출처란에 두고 내용만 씁니다', tag);
+
     const links = [...String(it.description ?? '').matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]);
     for (const l of links) if (!galleries.includes(l)) add('error', `존재하지 않는 교차링크 [[${l}]]`, tag);
     if (links.length > 2) add('warn', `교차링크가 ${links.length}개입니다 (0~2개 권장)`, tag);

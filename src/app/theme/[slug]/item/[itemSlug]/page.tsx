@@ -185,6 +185,16 @@ export default async function ItemPage({ params, searchParams }: Params) {
 
       <div className="grid gap-6 lg:grid-cols-[1fr_300px]">
         <article className="flex flex-col gap-6">
+          {/* 한눈에 결론: 고르러 온 독자가 먼저 보는 칸(구매 판단형 구조, 2026-12-10) */}
+          {item.recommendReason ? (
+            <section aria-labelledby="verdict-h" className="rounded-xl border border-accent/30 bg-accent-soft p-5">
+              <h2 id="verdict-h" className="mb-2 text-sm font-semibold text-accent-fg">한눈에 결론</h2>
+              <div className="text-base text-fg">
+                <WikiMarkdown source={item.recommendReason} ids={false} resolve={resolve} />
+              </div>
+            </section>
+          ) : null}
+
           {toc.length >= 3 ? (
             <nav aria-label="목차" className="rounded-xl border border-border bg-bg-subtle p-4 text-sm">
               <p className="mb-2 font-semibold text-fg">목차</p>
@@ -201,12 +211,6 @@ export default async function ItemPage({ params, searchParams }: Params) {
           <Section title="설명">
             <WikiMarkdown source={item.description} resolve={resolve} />
           </Section>
-
-          {item.recommendReason ? (
-            <Section title="추천 이유">
-              <WikiMarkdown source={item.recommendReason} ids={false} resolve={resolve} />
-            </Section>
-          ) : null}
 
           {item.specSummary ? (
             <Section title="스펙 요약">
