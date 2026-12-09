@@ -126,6 +126,30 @@
   a.chip:hover {
     @apply border-border-strong text-fg;
   }
+  /* 보기 전환 탭: 선택은 aria-current 로 표시한다(밑줄). 부모 nav 는 border-b pb-2. */
+  .tab-link {
+    @apply -mb-[9px] border-b-2 border-transparent px-1 pb-2 text-fg-muted no-underline transition-colors hover:text-fg;
+  }
+  .tab-link[aria-current] {
+    @apply border-accent font-semibold text-fg;
+  }
+  /* 글 종류·가격대 필터 칩 */
+  .filter-chip {
+    @apply inline-flex items-center whitespace-nowrap rounded-full border border-border bg-surface px-3 py-1 text-sm text-fg-muted no-underline transition-colors hover:border-border-strong hover:text-fg;
+  }
+  .filter-chip[aria-current] {
+    @apply border-fg bg-fg text-bg hover:text-bg;
+  }
+  /* 정렬 세그먼트 */
+  .seg {
+    @apply inline-flex rounded-lg bg-bg-subtle p-0.5;
+  }
+  .seg > a {
+    @apply rounded-md px-3 py-1 text-sm text-fg-muted no-underline transition-colors hover:text-fg;
+  }
+  .seg > a[aria-current] {
+    @apply bg-surface font-semibold text-fg shadow-sm;
+  }
   .field {
     @apply w-full rounded-lg border border-border bg-surface px-3 py-2.5 text-sm text-fg placeholder:text-fg-subtle outline-none focus:border-accent focus:ring-2 focus:ring-accent/30 transition-colors;
   }

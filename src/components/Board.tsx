@@ -52,28 +52,22 @@ export async function Board({
         ) : null}
       </div>
 
-      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <nav aria-label="글 종류" className="flex flex-wrap items-center gap-2">
           {[null, ...POST_KINDS].map((k) => (
             <Link
               key={k ?? 'all'}
               href={boardHref(base, { kind: k, sort })}
               aria-current={kind === k ? 'page' : undefined}
-              className={kind === k ? 'font-bold' : ''}
+              className="filter-chip"
             >
               {k ? POST_KIND_LABEL[k] : '전체'}
             </Link>
           ))}
         </nav>
-        <nav aria-label="글 정렬" className="flex flex-wrap items-center gap-2">
-          <span className="text-fg-muted">정렬</span>
+        <nav aria-label="글 정렬" className="seg">
           {(['hot', 'new', 'top'] as const).map((s) => (
-            <Link
-              key={s}
-              href={boardHref(base, { kind, sort: s })}
-              aria-current={sort === s ? 'page' : undefined}
-              className={sort === s ? 'font-bold' : ''}
-            >
+            <Link key={s} href={boardHref(base, { kind, sort: s })} aria-current={sort === s ? 'page' : undefined}>
               {SORT_LABEL[s]}
             </Link>
           ))}

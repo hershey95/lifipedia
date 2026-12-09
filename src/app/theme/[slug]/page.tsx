@@ -306,7 +306,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
             key={t}
             href={feedHref(theme.slug, { tab: t })}
             aria-current={current ? 'page' : undefined}
-            className={current ? 'font-bold' : ''}
+            className="tab-link"
           >
             {label}
           </Link>
@@ -623,33 +623,30 @@ export default async function ThemePage({ params, searchParams }: Params) {
 
       {isActive && tab === 'list' ? (
         <section className="flex flex-col gap-3">
-          <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-            <p className="flex flex-wrap items-center gap-2">
-              <span className="text-fg-muted">정렬</span>
-              {sorts.map((s) => (
-                <Link
-                  key={s}
-                  href={feedHref(theme.slug, { tab: 'list', sort: s, tier: tierFilter })}
-                  aria-current={listSort === s ? 'page' : undefined}
-                  className={listSort === s ? 'font-bold' : ''}
-                >
-                  {{ hot: '인기', new: '최신', top: '추천순' }[s]}
-                </Link>
-              ))}
-            </p>
-            <p className="flex flex-wrap items-center gap-2">
-              <span className="text-fg-muted">가격대</span>
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <nav aria-label="가격대" className="flex flex-wrap items-center gap-2">
               {[null, ...TIERS].map((t) => (
                 <Link
                   key={t ?? 'all'}
                   href={feedHref(theme.slug, { tab: 'list', sort, tier: t })}
                   aria-current={tierFilter === t ? 'page' : undefined}
-                  className={tierFilter === t ? 'font-bold' : ''}
+                  className="filter-chip"
                 >
                   {t ? TIER_LABELS[t] : '전체'}
                 </Link>
               ))}
-            </p>
+            </nav>
+            <nav aria-label="정렬" className="seg">
+              {sorts.map((s) => (
+                <Link
+                  key={s}
+                  href={feedHref(theme.slug, { tab: 'list', sort: s, tier: tierFilter })}
+                  aria-current={listSort === s ? 'page' : undefined}
+                >
+                  {{ hot: '인기', new: '최신', top: '추천순' }[s]}
+                </Link>
+              ))}
+            </nav>
           </div>
           <p className="text-xs text-fg-subtle">
             {mixed
