@@ -116,6 +116,7 @@
 ## W51 (12/7~12/13)
 설계서: `docs/design/2026-W51-moderation-sources-screens.md` (3절 요일표 순서로 집는다. 절 번호는 이 설계서 기준). ROADMAP 에 W51 표가 없어 W50 11-29 조정·W50 회고 4절·12-06 사용자 지시(H)를 기준으로 했고, 바꾼 것의 이유는 설계서 1절에 있다. 하루 2작업, 커밋마다 `tsc`·`vitest`, 작업 끝에 `build`. 스키마는 E1-1 한 커밋에만 있다(`Item.sources` 포함).
 - [x] (eae3c08, 6b863da, DB mock 테스트 기준·dev.db 미반영) E1-1 스키마(사건·제재·공개 기록·`blindedAt`·`Report.caseId/revisionId`·`JurySeat`·**`Item.sources`**, 추가만) + `shouldOpenCase` `weight` 가드 + `moderation-service.openCaseIfNeeded` + `api/reports` `USER`·신고 정지 403 (2.1) — 월
+  - 2026-12-10 `dev.db` 반영 완료(대화형 Claude, 사용자 지시). **주의**: SQLite `db push` 가 기존 행의 `Item.sources` 를 `@default("[]")` 대신 빈 문자열로 채워 문서 화면이 P2023 으로 죽었다. `update Item set sources='[]' where sources=''` 로 고쳤다. 운영 DB 에 반영할 때도 같은 확인이 필요하다(다른 Json 열은 해당 없음).
 - [~] **사람만**: E1-1 커밋 뒤 `dev.db` 백업 → `npm run db:push` (사용자 결정 1, 12-06 확정). 무인 세션은 임시 DB 로 진행하고 dev 보고에 "dev.db 미반영"을 적는다
 - [x] (183d437, 36a5e66, e189929, 1c3007f, 화면 육안 미확인) E1-2 `revert-service` 추출(별도 커밋) + `isOperator`(`ADMIN_USER_IDS`, 없으면 403) + `api/admin/cases`·`resolve`·`takedown` + 판정 효과·제재·허위 신고 정지 + lifecycle 기한 구제 + `/admin/cases`·`/moderation-log` + GLOSSARY 사건·제재·공개 기록 (2.2) — 월. 끝나면 보안 검토
 - [x] (9a3045f, tsc·vitest 465·build 통과, DB mock 테스트 기준·화면 육안 미확인) E1-3 블라인드 적용: `visibleBody` + 글·댓글 화면·API 409·`generateMetadata` (2.3) — 화
