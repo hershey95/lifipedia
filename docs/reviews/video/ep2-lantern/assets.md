@@ -23,7 +23,7 @@
 * **4K 그래픽 (`3840×2160` PNG, 하단 흰 띠 없음 시각 확인)**:
   * `opening_lineup.png`, `spec_plus2.png`, `spec_pro2.png`, `spec_multiface_l.png`, `safety_warning.png`, `summary_table.png`
 * **`edge-tts` 한국어 내레이션 (`ko-KR-SunHiNeural`, `48kHz stereo WAV`, `-14 LUFS`)**:
-  * **인트로 분리 트랙 (교체 가능)**: `00_intro.wav` (3.85s), `short_00_intro.wav` (3.77s)
+  * **인트로 분리 트랙 (확정: `"비교하고 찾는 수고, 저희가 대신합니다."`)**: `00_intro.wav` (2.77s), `short_00_intro.wav` (2.72s)
   * **롱폼 본편 (6트랙)**: `01_hook.wav` (14.35s), `02_low_plus2.wav` (34.42s), `03_mid_pro2.wav`, `04_high_multiface_l.wav`, `05_safety.wav`, `06_outro.wav` (26.77s)
   * **숏폼 본편 (1트랙)**: `short_01_body.wav` (57.49s)
 
@@ -31,7 +31,7 @@
 
 ## 3. Final Cut Pro 타임라인 (`.fcpxml` v1.10, XML 유효 검증 완료)
 
-* **롱폼 (`3840×2160` 4K 30fps, 193.0초)**: `/Users/macmini/Movies/lifipedia-video-assets/camping-lantern/camping-lantern-3way-longform.fcpxml`
+* **롱폼 (`3840×2160` 4K 30fps, 191.93초)**: `/Users/macmini/Movies/lifipedia-video-assets/camping-lantern/camping-lantern-3way-longform.fcpxml`
   * 인트로(`S01_Intro_Swappable`)는 `00_intro.wav` 및 `S01_Intro_Title_Swappable` 자막 클립으로 분리 배치
-* **숏폼 (`1080×1920` 9:16 30fps, 61.3초)**: `/Users/macmini/Movies/lifipedia-video-assets/camping-lantern/camping-lantern-3way-shortform.fcpxml`
+* **숏폼 (`1080×1920` 9:16 30fps, 60.23초)**: `/Users/macmini/Movies/lifipedia-video-assets/camping-lantern/camping-lantern-3way-shortform.fcpxml`
   * 인트로(`SH01_Intro_Swappable`)는 `short_00_intro.wav` 및 `SH01_Intro_Title_Swappable` 자막 클립으로 분리 배치
