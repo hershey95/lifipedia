@@ -1,5 +1,24 @@
 import { describe, expect, it } from 'vitest';
-import { categoryPath, isLeaf, planReassignment, tierTopsByLeaf, type CategoryNode } from '@/lib/taxonomy';
+import { categoryPath, descendantIds, isLeaf, planReassignment, tierTopsByLeaf, type CategoryNode } from '@/lib/taxonomy';
+
+describe('descendantIds', () => {
+  const tree: CategoryNode[] = [
+    { id: 'grand', parentId: 'child' }, // 순서가 거꾸로여도 손자까지 모은다
+    { id: 'child', parentId: 'root' },
+    { id: 'root', parentId: null },
+    { id: 'other', parentId: null },
+    { id: 'otherChild', parentId: 'other' },
+  ];
+  it('자기와 손자까지 포함한다', () => {
+    expect(descendantIds('root', tree).sort()).toEqual(['child', 'grand', 'root']);
+  });
+  it('다른 대분류를 섞지 않는다', () => {
+    expect(descendantIds('other', tree).sort()).toEqual(['other', 'otherChild']);
+  });
+  it('리프면 자기만', () => {
+    expect(descendantIds('grand', tree)).toEqual(['grand']);
+  });
+});
 
 const cats: CategoryNode[] = [
   { id: 'camp', parentId: null },

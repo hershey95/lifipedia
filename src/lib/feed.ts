@@ -34,6 +34,11 @@ export function feedHref(slug: string, p: Partial<FeedParams>): string {
   return `/theme/${encodeURIComponent(slug)}${s ? `?${s}` : ''}`;
 }
 
+/** 목록 탭에 둘 정렬. 여러 종류가 섞인 목록은 최신순만(ADR 0006). */
+export function listSorts(mixed: boolean): FeedParams['sort'][] {
+  return mixed ? ['new'] : [...SORTS];
+}
+
 export const FEED_ORDER_BY = {
   hot: [{ score: 'desc' }, { id: 'desc' }],
   new: [{ createdAt: 'desc' }, { id: 'desc' }],

@@ -3,7 +3,7 @@
  * 설계: docs/design/2026-W47-taxonomy-situation.md 2·3·4절
  */
 import { POPULARITY_RULES, popularity, sortByPopularity } from './popularity';
-import { categoryPath } from './taxonomy';
+import { categoryPath, descendantIds } from './taxonomy';
 
 type Cat = { id: string; slug: string; name: string; parentId: string | null; followerCount: number };
 
@@ -17,21 +17,6 @@ export type SituationCard = {
   followerCount: number;
   topItem: { name: string; slug: string; themeSlug: string } | null;
 };
-
-/** 자기 + 모든 하위 분류 id (리프가 문서를 가진다) */
-function subtree(cats: { id: string; parentId: string | null }[], rootId: string): Set<string> {
-  const ids = new Set([rootId]);
-  for (let grew = true; grew; ) {
-    grew = false;
-    for (const c of cats) {
-      if (c.parentId && ids.has(c.parentId) && !ids.has(c.id)) {
-        ids.add(c.id);
-        grew = true;
-      }
-    }
-  }
-  return ids;
-}
 
 export const CATEGORY_SUMMARY_RULES = { MIN_ITEMS_TO_RANK: 3 } as const;
 export type ChildSummary = { slug: string; name: string; itemCount: number; top: { name: string; slug: string } | null };
@@ -47,7 +32,7 @@ export function summarizeChildren(input: {
   const ranked: (ChildSummary & { id: string; score: number })[] = [];
   const merged: { id: string; score: number; name: string; slug: string; themeSlug: string }[] = [];
   for (const child of input.cats.filter((c) => c.parentId === input.parentId)) {
-    const ids = subtree(input.cats, child.id);
+    const ids = new Set(descendantIds(child.id, input.cats));
     const mine = input.items.filter((i) => ids.has(i.themeId));
     if (mine.length === 0) continue;
     if (mine.length >= CATEGORY_SUMMARY_RULES.MIN_ITEMS_TO_RANK) {
@@ -83,7 +68,7 @@ export function buildSituationCards(input: {
   const rows = input.linkedIds.flatMap((id) => {
     const cat = byId.get(id);
     if (!cat) return [];
-    const ids = subtree(cats, id);
+    const ids = new Set(descendantIds(id, cats));
     const mine = items.filter((i) => ids.has(i.themeId));
     const top = [...mine].sort(byScore)[0];
     const score = popularity(
@@ -129,7 +114,7 @@ export function buildBestItems(input: {
 }): BestItem[] {
   const { cats, asOf } = input;
   const slugOf = new Map(cats.map((c) => [c.id, c.slug]));
-  const placed = new Set(input.linkedIds.flatMap((id) => [...subtree(cats, id)]));
+  const placed = new Set(input.linkedIds.flatMap((id) => descendantIds(id, cats)));
   const since = asOf.getTime() - POPULARITY_RULES.WINDOW_DAYS * 86_400_000;
   const inWindow = (d: Date) => d.getTime() >= since && d.getTime() <= asOf.getTime();
   const mine = <T extends { itemId: string }>(rows: T[], id: string) => rows.filter((r) => r.itemId === id);
@@ -171,7 +156,7 @@ export function pickMonthlyPopular(input: {
   votes: { itemId: string; type: 'UP' | 'DOWN'; weight: number; createdAt: Date }[];
   asOf: Date;
 }): { tier: ItemTier; item: { id: string; name: string; slug: string; themeId: string }; sum: number }[] {
-  const ids = subtree(input.cats, input.parentId);
+  const ids = new Set(descendantIds(input.parentId, input.cats));
   const since = input.asOf.getTime() - MONTHLY_POPULAR_RULES.WINDOW_DAYS * 86_400_000;
   const sums = new Map<string, number>();
   // ponytail: createdAt 창, 창 밖에서 방향만 바꾼 표는 빠진다. 바꾼 시점까지 셀 필요가 생기면 updatedAt

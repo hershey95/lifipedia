@@ -12,7 +12,7 @@ import { FollowButton } from '@/components/FollowButton';
 import { AdSlot } from '@/components/AdSlot';
 import { TierBadge } from '@/components/TierBadge';
 import { RANKING_CONSTANTS } from '@/lib/ranking';
-import { categoryPath, tierTopsByLeaf } from '@/lib/taxonomy';
+import { categoryPath, descendantIds, tierTopsByLeaf } from '@/lib/taxonomy';
 import { POPULARITY_RULES } from '@/lib/popularity';
 import { viewDay } from '@/lib/views';
 import { ViewBeacon } from '@/components/ViewBeacon';
@@ -24,7 +24,7 @@ import {
   type BestItem,
   type SituationCard,
 } from '@/lib/situation';
-import { FEED_ORDER_BY, feedHref, parseFeedParams } from '@/lib/feed';
+import { FEED_ORDER_BY, feedHref, listSorts, parseFeedParams } from '@/lib/feed';
 import { parseBoardParams } from '@/lib/board';
 import { Board } from '@/components/Board';
 import { BLINDED_PLACEHOLDER, visibleBody } from '@/lib/comments';
@@ -184,7 +184,21 @@ export default async function ThemePage({ params, searchParams }: Params) {
 
   const me = await currentUser();
   const viewer = viewerOf(me);
-  const itemWhere = { themeId: theme.id, isRemoved: false };
+  const [cats, links] = await Promise.all([
+    prisma.theme.findMany({ where: { kind: 'CATEGORY' }, select: { id: true, slug: true, name: true, parentId: true } }),
+    theme.kind === 'SITUATION'
+      ? prisma.situationCategory.findMany({ where: { situationId: theme.id }, select: { categoryId: true } })
+      : Promise.resolve([]),
+  ]);
+  // 목록·토론·최근 변경의 범위(H8): 자기 + 하위 분류, 상황 갤러리는 배치된 분류까지. 순위 탭은 자기 것만.
+  // ponytail: in 목록. 분류가 수천 개가 되면 배치 조인 쿼리
+  const scopeIds = [
+    ...new Set([theme.id, ...[theme.id, ...links.map((l) => l.categoryId)].flatMap((id) => descendantIds(id, cats))]),
+  ];
+  const mixed = theme.kind === 'SITUATION' || scopeIds.length > 1;
+  const sorts = listSorts(mixed);
+  const listSort = sorts.includes(sort) ? sort : sorts[0];
+  const itemWhere = { themeId: { in: scopeIds }, isRemoved: false };
   const [following, tierTops, listItems, talkRows, recent] = await Promise.all([
     me
       ? prisma.themeFollow.findUnique({
@@ -198,10 +212,11 @@ export default async function ThemePage({ params, searchParams }: Params) {
     tab === 'list'
       ? prisma.item.findMany({
           where: { ...itemWhere, ...(tierFilter && { tier: tierFilter }) },
-          orderBy: [...FEED_ORDER_BY[sort]],
+          orderBy: [...FEED_ORDER_BY[listSort]],
           take: LIST_MAX,
           select: {
             id: true, slug: true, name: true, tier: true, priceKrw: true, upCount: true, updatedAt: true,
+            theme: { select: { slug: true, name: true } },
             _count: { select: { comments: { where: { isRemoved: false } } } },
           },
         })
@@ -214,7 +229,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
           select: {
             id: true, body: true, createdAt: true, blindedAt: true, authorId: true,
             author: { select: { name: true } },
-            item: { select: { name: true, slug: true } },
+            item: { select: { name: true, slug: true, theme: { select: { slug: true } } } },
           },
         })
       : Promise.resolve([]),
@@ -222,7 +237,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
       where: { item: itemWhere },
       orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
       take: 5,
-      select: { id: true, revision: true, createdAt: true, item: { select: { name: true, slug: true } } },
+      select: { id: true, revision: true, createdAt: true, item: { select: { name: true, slug: true, theme: { select: { slug: true } } } } },
     }),
   ]);
 
@@ -233,10 +248,6 @@ export default async function ThemePage({ params, searchParams }: Params) {
   let childGroups: { child: { slug: string; name: string }; count: number; tops: Partial<Record<(typeof TIERS)[number], GroupItem>> }[] = [];
   const catSlug = new Map<string, string>();
   if (theme.kind === 'CATEGORY') {
-    const cats = await prisma.theme.findMany({
-      where: { kind: 'CATEGORY' },
-      select: { id: true, slug: true, name: true, parentId: true },
-    });
     const byId = new Map(cats.map((c) => [c.id, c]));
     crumbs = (categoryPath(theme.id, cats) ?? [theme.id]).map((id) => byId.get(id)!).filter(Boolean);
     children = cats.filter((c) => c.parentId === theme.id).sort((a, b) => a.name.localeCompare(b.name, 'ko'));
@@ -261,7 +272,6 @@ export default async function ThemePage({ params, searchParams }: Params) {
   let unanswered: { id: string; title: string }[] = [];
   if (theme.kind === 'SITUATION') {
     crumbs = [...(theme.parent?.kind === 'SITUATION' ? [theme.parent] : []), { slug: theme.slug, name: theme.name }];
-    const links = await prisma.situationCategory.findMany({ where: { situationId: theme.id }, select: { categoryId: true } });
     if (links.length > 0) {
       ({ cards, best } = await loadSituationCards(theme.id));
       // 답변 없는 질문: 삭제 안 된 최상위 댓글이 없는 추천 요청 최신 5개 (ponytail: 작성자 본인 댓글도 답변으로 친다)
@@ -281,6 +291,29 @@ export default async function ThemePage({ params, searchParams }: Params) {
   const progress = promotionProgress(theme.followerCount, promotionThreshold());
   const isActive = theme.status === 'ACTIVE';
   const galleryName = theme.kind === 'CATEGORY' ? '분류 갤러리' : '상황 갤러리';
+  // 상황 갤러리는 목록·토론 탭에서 카드·게시판을 접어 목록이 바로 보이게 한다.
+  const overview = theme.kind !== 'SITUATION' || !isActive || tab === 'rank' || tab === 'board';
+  const tabs =
+    theme.kind === 'CATEGORY'
+      ? ([['rank', '순위'], ['list', '목록'], ['talk', '토론'], ['board', '게시판']] as const)
+      : ([['rank', '둘러보기'], ['list', '문서 전체'], ['talk', '토론']] as const);
+  const tabNav = isActive ? (
+    <nav aria-label="갤러리 보기" className="flex gap-4 border-b border-border pb-2 text-sm">
+      {tabs.map(([t, label]) => {
+        const current = tab === t || (theme.kind === 'SITUATION' && t === 'rank' && overview);
+        return (
+          <Link
+            key={t}
+            href={feedHref(theme.slug, { tab: t })}
+            aria-current={current ? 'page' : undefined}
+            className={current ? 'font-bold' : ''}
+          >
+            {label}
+          </Link>
+        );
+      })}
+    </nav>
+  ) : null;
 
   const tierSection = isActive && tab === 'rank' ? (
         <section className="flex flex-col gap-6">
@@ -505,7 +538,9 @@ export default async function ThemePage({ params, searchParams }: Params) {
         </section>
       ) : null}
 
-      {cards ? (
+      {theme.kind === 'SITUATION' ? tabNav : null}
+
+      {overview && cards ? (
         <section aria-labelledby="cards-h" className="flex flex-col gap-3">
           <div className="flex flex-wrap items-baseline justify-between gap-2">
             <h2 id="cards-h" className="text-xl font-bold">지금 인기 분류</h2>
@@ -540,7 +575,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
         </section>
       ) : null}
 
-      {best.length > 0 ? (
+      {overview && best.length > 0 ? (
         <section aria-labelledby="best-h" className="flex flex-col gap-2">
           <h2 id="best-h" className="text-xl font-bold">베스트 문서</h2>
           <ol className="flex flex-col gap-1 text-sm">
@@ -553,7 +588,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
         </section>
       ) : null}
 
-      {unanswered.length > 0 ? (
+      {overview && unanswered.length > 0 ? (
         <section aria-labelledby="unanswered-h" className="flex flex-col gap-2">
           <h2 id="unanswered-h" className="text-xl font-bold">답변 없는 질문</h2>
           <ul className="flex flex-col gap-1 text-sm">
@@ -566,7 +601,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
         </section>
       ) : null}
 
-      {theme.kind === 'SITUATION' ? (
+      {theme.kind === 'SITUATION' && overview ? (
         <Board
           themeId={theme.id}
           themeSlug={theme.slug}
@@ -579,39 +614,19 @@ export default async function ThemePage({ params, searchParams }: Params) {
 
       <AdSlot slot="theme-top" />
 
-      {isActive && theme.kind === 'CATEGORY' ? (
-        <nav aria-label="갤러리 보기" className="flex gap-4 border-b border-border pb-2 text-sm">
-          {(
-            [
-              ['rank', '순위'],
-              ['list', '목록'],
-              ['talk', '토론'],
-              ['board', '게시판'],
-            ] as const
-          ).map(([t, label]) => (
-            <Link
-              key={t}
-              href={feedHref(theme.slug, { tab: t })}
-              aria-current={tab === t ? 'page' : undefined}
-              className={tab === t ? 'font-bold' : ''}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-      ) : null}
+      {theme.kind === 'CATEGORY' ? tabNav : null}
 
       {isActive && tab === 'list' ? (
         <section className="flex flex-col gap-3">
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
             <p className="flex flex-wrap items-center gap-2">
               <span className="text-fg-muted">정렬</span>
-              {(['hot', 'new', 'top'] as const).map((s) => (
+              {sorts.map((s) => (
                 <Link
                   key={s}
                   href={feedHref(theme.slug, { tab: 'list', sort: s, tier: tierFilter })}
-                  aria-current={sort === s ? 'page' : undefined}
-                  className={sort === s ? 'font-bold' : ''}
+                  aria-current={listSort === s ? 'page' : undefined}
+                  className={listSort === s ? 'font-bold' : ''}
                 >
                   {{ hot: '인기', new: '최신', top: '추천순' }[s]}
                 </Link>
@@ -631,10 +646,21 @@ export default async function ThemePage({ params, searchParams }: Params) {
               ))}
             </p>
           </div>
-          <p className="text-xs text-fg-subtle">인기 = 마지막 투표 시점의 점수입니다. 순위 탭과 순서가 다를 수 있습니다.</p>
+          <p className="text-xs text-fg-subtle">
+            {mixed
+              ? '여러 종류의 문서가 섞여 있어 최신순으로만 보여 줍니다. 순위는 소분류에서 매깁니다.'
+              : '인기 = 마지막 투표 시점의 점수입니다. 순위 탭과 순서가 다를 수 있습니다.'}
+          </p>
           {listItems.length === 0 ? (
             <p className="card text-sm text-fg-muted">
-              아직 문서가 없습니다. <Link href={`/theme/${theme.slug}/item/new`}>첫 문서를 작성해 보세요.</Link>
+              {tierFilter ? '이 가격대의 문서가 없습니다.' : '아직 문서가 없습니다.'}
+              {mixed ? (
+                ' 문서는 소분류에서 만듭니다.'
+              ) : (
+                <>
+                  {' '}<Link href={`/theme/${theme.slug}/item/new`}>첫 문서를 작성해 보세요.</Link>
+                </>
+              )}
             </p>
           ) : (
             <div className="overflow-x-auto">
@@ -642,7 +668,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
                 <caption className="sr-only">{theme.name} 문서 목록</caption>
                 <thead className="text-left text-xs text-fg-muted">
                   <tr>
-                    <th scope="col" className="py-1 pr-2">번호</th>
+                    <th scope="col" className="py-1 pr-2">{mixed ? '분류' : '번호'}</th>
                     <th scope="col" className="py-1 pr-2">가격대</th>
                     <th scope="col" className="py-1 pr-2">제품</th>
                     <th scope="col" className="py-1 pr-2 text-right">가격</th>
@@ -653,11 +679,13 @@ export default async function ThemePage({ params, searchParams }: Params) {
                 <tbody className="divide-y divide-border">
                   {listItems.map((it, i) => (
                     <tr key={it.id}>
-                      <td className="py-2 pr-2 tabular-nums text-fg-subtle">{i + 1}</td>
+                      <td className="py-2 pr-2 tabular-nums text-fg-subtle">
+                        {mixed ? <Link href={`/theme/${it.theme.slug}`}>{it.theme.name}</Link> : i + 1}
+                      </td>
                       <td className="py-2 pr-2"><TierBadge tier={it.tier} /></td>
                       <td className="py-2 pr-2">
-                        <Link href={`/theme/${theme.slug}/item/${it.slug}`} className="font-semibold">{it.name}</Link>{' '}
-                        <Link href={`/theme/${theme.slug}/item/${it.slug}/talk`} className="text-xs text-fg-subtle">
+                        <Link href={`/theme/${it.theme.slug}/item/${it.slug}`} className="font-semibold">{it.name}</Link>{' '}
+                        <Link href={`/theme/${it.theme.slug}/item/${it.slug}/talk`} className="text-xs text-fg-subtle">
                           [{it._count.comments}]
                         </Link>
                       </td>
@@ -673,7 +701,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
             </div>
           )}
           {listItems.length >= LIST_MAX ? (
-            <p className="text-xs text-fg-subtle">상위 {LIST_MAX}개만 표시합니다.</p>
+            <p className="text-xs text-fg-subtle">{mixed ? '최신' : '상위'} {LIST_MAX}개만 표시합니다.</p>
           ) : null}
         </section>
       ) : null}
@@ -692,7 +720,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
             <ul className="flex flex-col divide-y divide-border rounded-xl border border-border">
               {talkRows.map((row) => ({ ...row, body: visibleBody(row, viewer) ?? BLINDED_PLACEHOLDER })).map((c) => (
                 <li key={c.id} className="px-4 py-3 text-sm">
-                  <Link href={`/theme/${theme.slug}/item/${c.item.slug}/talk`} className="font-semibold">{c.item.name}</Link>
+                  <Link href={`/theme/${c.item.theme.slug}/item/${c.item.slug}/talk`} className="font-semibold">{c.item.name}</Link>
                   <span className="text-xs text-fg-subtle">
                     {' '}· {personLabel(c.author).text} ·{fmt(c.createdAt)}
                   </span>
@@ -731,7 +759,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
             {recent.map((r) => (
               <li key={r.id}>
                 <time dateTime={r.createdAt.toISOString()}>{fmt(r.createdAt)}</time> ·{' '}
-                <Link href={`/theme/${theme.slug}/item/${r.item.slug}`}>{r.item.name}</Link> r{r.revision}
+                <Link href={`/theme/${r.item.theme.slug}/item/${r.item.slug}`}>{r.item.name}</Link> r{r.revision}
               </li>
             ))}
           </ul>

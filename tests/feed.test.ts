@@ -1,5 +1,12 @@
 import { describe, expect, it } from 'vitest';
-import { feedHref, parseFeedParams } from '@/lib/feed';
+import { feedHref, listSorts, parseFeedParams } from '@/lib/feed';
+
+describe('listSorts', () => {
+  it('섞인 목록은 최신순만 (점수·추천순은 다른 종류를 한 순위처럼 보이게 한다, ADR 0006)', () => {
+    expect(listSorts(true)).toEqual(['new']);
+    expect(listSorts(false)).toEqual(['hot', 'new', 'top']);
+  });
+});
 
 describe('feed', () => {
   it('빈 입력은 기본값', () => {

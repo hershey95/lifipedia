@@ -26,6 +26,21 @@ export function isLeaf(id: string, cats: CategoryNode[]): boolean {
   return !cats.some((c) => c.parentId === id);
 }
 
+/** 자기 + 모든 하위 분류 id. */
+export function descendantIds(rootId: string, cats: CategoryNode[]): string[] {
+  const ids = new Set([rootId]);
+  for (let grew = true; grew; ) {
+    grew = false;
+    for (const c of cats) {
+      if (c.parentId && ids.has(c.parentId) && !ids.has(c.id)) {
+        ids.add(c.id);
+        grew = true;
+      }
+    }
+  }
+  return [...ids];
+}
+
 /** 문서를 리프 분류로 옮기는 계획. 비리프·없는 분류가 대상이면 미매핑(사람 확인)으로 둔다. */
 export function planReassignment(
   items: { id: string; themeId: string }[],

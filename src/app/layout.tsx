@@ -57,11 +57,11 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Providers>
           <Header unreadCount={unreadCount} />
 
-          {/* 좌측 사이드바 + 본문 */}
+          {/* 본문 + 사이드바. DOM 은 본문 먼저(좁은 화면의 첫 화면·초점), 넓은 화면에서만 사이드바가 왼쪽 */}
           <div className="wrap py-6">
             <div className="flex flex-col lg:flex-row items-start gap-6">
-              <Sidebar groups={sidebarGroups} />
               <main className="flex-1 w-full min-w-0">{children}</main>
+              <Sidebar groups={sidebarGroups} />
             </div>
           </div>
 

@@ -33,7 +33,7 @@ export function Sidebar({ groups }: SidebarProps) {
   };
 
   return (
-    <aside className="w-full lg:w-64 shrink-0 space-y-6 select-none">
+    <aside className="w-full lg:order-first lg:w-64 shrink-0 space-y-6 select-none">
       <div className="card p-4 space-y-4">
         <h2 className="border-b border-border pb-3 text-sm font-semibold text-fg">상황 갤러리</h2>
 
