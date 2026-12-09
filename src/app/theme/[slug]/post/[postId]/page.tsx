@@ -7,6 +7,7 @@ import { currentUser } from '@/lib/auth';
 import { POST_KIND_LABEL, isAnswer, itemTallyForPost } from '@/lib/board';
 import { BLINDED_PLACEHOLDER, buildCommentTree, COMMENT_RULES, parseCommentSort, visibleBody, type CommentNode } from '@/lib/comments';
 import { viewerOf } from '@/lib/operator';
+import { personLabel } from '@/lib/people';
 import { WikiMarkdown } from '@/components/WikiMarkdown';
 import { BoardVoteButtons } from '@/components/BoardVoteButtons';
 import { PostThread, type PostCommentNode } from '@/components/PostThread';
@@ -104,7 +105,7 @@ export default async function PostPage({ params, searchParams }: Params) {
     hidden: text === null,
     createdLabel: fmt(n.createdAt),
     authorId: n.authorId,
-    authorName: n.author?.name ?? '탈퇴한 사용자',
+    authorName: personLabel(n.author).text,
     upCount: n.upCount,
     downCount: n.downCount,
     myVote: (n.votes?.[0]?.type as 'UP' | 'DOWN' | undefined) ?? null,
@@ -133,7 +134,7 @@ export default async function PostPage({ params, searchParams }: Params) {
           <h1 className="text-2xl font-bold [overflow-wrap:anywhere]">{title ?? BLINDED_PLACEHOLDER}</h1>
         </div>
         <p className="mt-1 text-xs text-fg-muted">
-          {post.author?.name ?? '탈퇴한 사용자'} · <time dateTime={post.createdAt.toISOString()}>{fmt(post.createdAt)}</time>
+          {personLabel(post.author).text} ·<time dateTime={post.createdAt.toISOString()}>{fmt(post.createdAt)}</time>
         </p>
       </header>
 

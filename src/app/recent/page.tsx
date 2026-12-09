@@ -7,6 +7,7 @@ import {
   changeKind, decodeCursor, encodeCursor, parseRecentParams, recentHref, recentWhere, type ChangeKind,
 } from '@/lib/recent';
 import { changeTags } from '@/lib/edit-filter';
+import { personLabel } from '@/lib/people';
 import type { ItemSnapshot } from '@/lib/wiki';
 
 export const dynamic = 'force-dynamic';
@@ -39,8 +40,8 @@ export default async function RecentPage({
     orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
     take: PAGE + 1,
     select: {
-      id: true, itemId: true, revision: true, revertOfRevision: true, summary: true, createdAt: true, snapshot: true,
-      editor: { select: { id: true, name: true } },
+      id: true, itemId: true, revision: true, revertOfRevision: true, summary: true, createdAt: true, snapshot: true, caseId: true,
+      editor:{ select: { id: true, name: true } },
       item: { select: { name: true, slug: true, theme: { select: { slug: true } } } },
     },
   });
@@ -105,6 +106,7 @@ export default async function RecentPage({
           {page.map((r) => {
             const kind = changeKind(r.revision, r.revertOfRevision);
             const ev = byEdit.get(r.id);
+            const who = personLabel(r.editor, r.caseId);
             const prev = prevSnapshot.get(`${r.itemId}:${r.revision - 1}`);
             // '새 문서'·'되돌림'은 위의 종류 라벨이 이미 보여 준다.
             const tags = prev
@@ -129,12 +131,12 @@ export default async function RecentPage({
                 >
                   r{r.revision}
                 </Link>
-                {r.editor ? (
-                  <Link href={`/u/${r.editor.id}`} className="text-fg-muted">
-                    {r.editor.name ?? '익명'}
+                {r.editor || who.href ? (
+                  <Link href={r.editor ? `/u/${r.editor.id}` : who.href!} className="text-fg-muted">
+                    {who.text}
                   </Link>
                 ) : (
-                  <span className="text-fg-subtle">탈퇴한 사용자</span>
+                  <span className="text-fg-subtle">{who.text}</span>
                 )}
                 {r.summary ? <span className="text-fg-subtle [overflow-wrap:anywhere]">— {r.summary}</span> : null}
                 {ev && (!ev.credited || ev.voidedAt) ? (

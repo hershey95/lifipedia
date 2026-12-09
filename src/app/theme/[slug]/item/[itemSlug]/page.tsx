@@ -18,6 +18,7 @@ import { extractToc } from '@/lib/markdown';
 import { stubReasons } from '@/lib/upkeep';
 import { isAllowedUrl, parseRev, safeSnapshotLinks } from '@/lib/revision';
 import { safeDecode } from '@/lib/api';
+import { personLabel } from '@/lib/people';
 import { buildWikiResolver, findBacklinks } from '@/lib/wikilinks';
 import { loadDocInfo } from '@/lib/doc-info';
 import { pastItemView, toSnapshot, type ItemSnapshot } from '@/lib/wiki';
@@ -149,7 +150,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
           )}
           <p className="mt-2 text-sm text-fg-muted">
             {item.priceKrw ? `${item.priceKrw.toLocaleString('ko-KR')}원 · ` : ''}
-            리비전 {item.revision} · 작성 {item.createdBy?.name ?? '작성자 정보 없음'} ·{' '}
+            리비전 {item.revision} · {item.createdBy ? `작성 ${personLabel(item.createdBy).text} · ` : ''}
             <Link href={`/theme/${item.theme.slug}/item/${item.slug}/history`}>
               편집 이력 {item._count.edits}
             </Link>{' '}
@@ -262,7 +263,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
                 <summary className="cursor-pointer font-semibold">문서 정보</summary>
                 <dl className="mt-2 flex flex-col gap-1">
                   <Row label="만든 날" value={item.createdAt.toLocaleDateString('ko-KR', { timeZone: 'Asia/Seoul' })} />
-                  <Row label="만든 사람" value={item.createdBy?.name ?? '작성자 정보 없음'} />
+                  <Row label="만든 사람" value={personLabel(item.createdBy).text} />
                   <Row label="리비전" value={`${item.revision}`} />
                   <Row label="편집자" value={`${info.editorCount.toLocaleString('ko-KR')}명`} />
                   <Row label="역링크" value={`${info.backlinkCount.toLocaleString('ko-KR')}개`} />
@@ -293,7 +294,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
               </div>
             ) : null}
             <p className="text-xs text-fg-muted">
-              모든 항목은 공개된 동일한 식으로 계산됩니다. <Link href="/how-ranking-works">산정 방식</Link>
+              모든 문서는 공개된 동일한 식으로 계산됩니다. <Link href="/how-ranking-works">산정 방식</Link>
             </p>
           </div>
 

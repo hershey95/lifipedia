@@ -6,6 +6,7 @@ import { safeDecode } from '@/lib/api';
 import { currentUser } from '@/lib/auth';
 import { COMMENT_RULES, buildCommentTree, parseCommentSort, rootOrphans, visibleBody } from '@/lib/comments';
 import { viewerOf } from '@/lib/operator';
+import { personLabel } from '@/lib/people';
 import { TalkThread } from '@/components/TalkThread';
 
 type Params = {
@@ -93,7 +94,7 @@ export default async function TalkPage({ params, searchParams }: Params) {
           createdAt: comment.createdAt.toISOString(),
           createdAtLabel: comment.createdAt.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' }),
           authorId: comment.author?.id ?? null,
-          authorName: comment.author?.name ?? '탈퇴한 사용자',
+          authorName: personLabel(comment.author).text,
           upCount: comment.upCount,
           downCount: comment.downCount,
           myVote: comment.votes?.[0]?.type ?? null,

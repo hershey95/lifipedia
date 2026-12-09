@@ -29,6 +29,7 @@ import { parseBoardParams } from '@/lib/board';
 import { Board } from '@/components/Board';
 import { BLINDED_PLACEHOLDER, visibleBody } from '@/lib/comments';
 import { viewerOf } from '@/lib/operator';
+import { personLabel } from '@/lib/people';
 
 type Params = {
   params: Promise<{ slug: string }>;
@@ -370,7 +371,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
                 <Link href={`/themes?category=${encodeURIComponent(theme.category)}`}>#{theme.category}</Link> ·{' '}
               </>
             ) : null}
-            제안: {theme.proposer?.name ?? '탈퇴한 사용자'}
+            제안: {personLabel(theme.proposer).text}
             {theme.kind === 'CATEGORY' && children.length === 0 ? ` · 문서 ${theme._count.items.toLocaleString('ko-KR')}개` : null}
           </p>
         </div>
@@ -693,7 +694,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
                 <li key={c.id} className="px-4 py-3 text-sm">
                   <Link href={`/theme/${theme.slug}/item/${c.item.slug}/talk`} className="font-semibold">{c.item.name}</Link>
                   <span className="text-xs text-fg-subtle">
-                    {' '}· {c.author?.name ?? '탈퇴한 사용자'} · {fmt(c.createdAt)}
+                    {' '}· {personLabel(c.author).text} ·{fmt(c.createdAt)}
                   </span>
                   <p className="mt-1 text-fg [overflow-wrap:anywhere]">
                     {c.body.length > 120 ? `${c.body.slice(0, 120)}…` : c.body}

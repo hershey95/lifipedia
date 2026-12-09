@@ -3,6 +3,7 @@ import { prisma } from '@/lib/db';
 import { BOARD_RULES, POST_KINDS, POST_KIND_LABEL, boardHref, type BoardParams } from '@/lib/board';
 import { FEED_ORDER_BY } from '@/lib/feed';
 import { BLINDED_PLACEHOLDER, visibleBody } from '@/lib/comments';
+import { personLabel } from '@/lib/people';
 
 const fmt = (d: Date) => d.toLocaleString('ko-KR', { timeZone: 'Asia/Seoul', dateStyle: 'short', timeStyle: 'short' });
 const SORT_LABEL = { hot: '인기', new: '최신', top: '추천순' } as const;
@@ -93,7 +94,7 @@ export async function Board({
                 {visibleBody({ ...p, body: p.title }, viewer) ?? BLINDED_PLACEHOLDER}
               </Link>
               <span className="text-xs text-fg-muted">
-                {p.author?.name ?? '탈퇴한 사용자'} · {fmt(p.createdAt)} · ▲{p.upCount} · 댓글 {p._count.comments}
+                {personLabel(p.author).text} ·{fmt(p.createdAt)} · ▲{p.upCount} · 댓글 {p._count.comments}
               </span>
             </li>
           ))}

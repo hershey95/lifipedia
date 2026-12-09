@@ -7,6 +7,7 @@ import { currentUser, isSuspended } from '@/lib/auth';
 import { buildDiff, toSnapshot, type ItemSnapshot } from '@/lib/wiki';
 import { parseRevRange } from '@/lib/revision';
 import { changeTags } from '@/lib/edit-filter';
+import { personLabel } from '@/lib/people';
 import { CONTRIBUTION_RULES, REVERT_LOOKBACK_REVISIONS } from '@/lib/contribution-rules';
 import { RevertButton } from '@/components/RevertButton';
 import { canEditAt, protectionMessage, userLevel } from '@/lib/protection';
@@ -35,8 +36,8 @@ export default async function HistoryPage({ params, searchParams }: Params) {
       edits: {
         orderBy: { revision: 'desc' },
         select: {
-          id: true, revision: true, summary: true, diff: true, createdAt: true, snapshot: true, revertOfRevision: true,
-          editor: { select: { id: true, name: true, badgeLevel: true } },
+          id: true, revision: true, summary: true, diff: true, createdAt: true, snapshot: true, revertOfRevision: true, caseId: true,
+          editor:{ select: { id: true, name: true, badgeLevel: true } },
         },
       },
     },
@@ -129,6 +130,7 @@ export default async function HistoryPage({ params, searchParams }: Params) {
                     edit.revertOfRevision,
                   )
                 : [];
+            const who = personLabel(edit.editor, edit.caseId);
             const canRevert =
               !revertNote &&
               edit.revision < item.revision &&
@@ -144,10 +146,10 @@ export default async function HistoryPage({ params, searchParams }: Params) {
                     {edit.summary ? <span className="ml-2 font-normal text-fg">{edit.summary}</span> : null}
                   </h2>
                   <p className="text-xs text-fg-subtle">
-                    {edit.editor ? (
-                      <Link href={`/u/${edit.editor.id}`}>{edit.editor.name ?? '이름 없음'}</Link>
+                    {edit.editor || who.href ? (
+                      <Link href={edit.editor ? `/u/${edit.editor.id}` : who.href!}>{who.text}</Link>
                     ) : (
-                      '탈퇴한 사용자'
+                      who.text
                     )}{' '}
                     · {edit.createdAt.toISOString().slice(0, 16).replace('T', ' ')}
                   </p>
