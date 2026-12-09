@@ -87,6 +87,7 @@ export function checkContent(data: unknown, galleries: string[]): Issue[] {
     const desc = String(it.description ?? '');
     if (/^#{2,3}[^\n]*\d[\d,]*\s*(만\s*)?원/m.test(desc)) add('warn', '소제목에 가격 숫자가 있습니다. 가격은 priceKrw 와 가격 기준 줄에만 둡니다', tag);
     if (/확인되는|확인됩니다/.test(String(it.recommendReason ?? ''))) add('warn', '추천 이유가 검증 기록 말투입니다. 누구에게 맞는지 고르는 기준으로 씁니다', tag);
+    if (/오버\s?스펙|과한 사양/.test(text)) add('warn', '"오버스펙·과한 사양" 표현이 있습니다. 고가 제품의 단점은 무게·부피·추가 구매품 같은 실제 트레이드오프로 씁니다', tag);
     if (/공식 (페이지|사이트)는[^\n.]*(설명|소개)합니다/.test(desc)) add('warn', '본문에 "공식 페이지는 ~설명합니다"가 있습니다. 출처는 출처란에 두고 내용만 씁니다', tag);
 
     const links = [...String(it.description ?? '').matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]);

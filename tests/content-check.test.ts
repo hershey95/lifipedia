@@ -39,6 +39,11 @@ describe('checkContent', () => {
       expect(warns({ recommendReason: '눈이 많이 오는 겨울 산행을 자주 가는 분께 맞습니다.' })).not.toContain('추천 이유');
     });
 
+    it('고가 제품을 "오버스펙·과한 사양"으로 깎아내리면 경고', () => {
+      expect(warns({ description: '여름 캠핑에는 오버스펙입니다.\n' + '가'.repeat(250) })).toContain('오버스펙');
+      expect(warns({ recommendReason: '대부분에게 과한 사양입니다.' })).toContain('오버스펙');
+    });
+
     it('본문의 "공식 페이지는 ~라고 설명합니다" 반복은 경고', () => {
       expect(warns({ description: '공식 페이지는 적설 하중을 잘 견딘다고 설명합니다.\n' + '가'.repeat(250) })).toContain('공식 페이지는');
     });
