@@ -7,7 +7,8 @@ import { extractWikiLinks } from '@/lib/markdown';
 /** 본문(description) 최소 글자 수. 이보다 짧으면 토막 문서. */
 export const STUB_MIN_BODY = 300;
 
-export type StubReason = '본문 짧음' | '출처 절 없음' | '가격 없음' | '이미지 없음';
+/** 이미지 없음은 넣지 않는다: imageUrl 방침이 정해지지 않아 거의 모든 문서가 토막이 된다(2026-12-10). */
+export type StubReason = '본문 짧음' | '출처 절 없음' | '가격 없음';
 
 const SOURCE_SECTION = /^#{2,3}\s*출처\s*$/m;
 
@@ -20,7 +21,6 @@ export function stubReasons(item: {
   if (item.description.length < STUB_MIN_BODY) out.push('본문 짧음');
   if (!SOURCE_SECTION.test(item.description)) out.push('출처 절 없음');
   if (item.priceKrw == null) out.push('가격 없음');
-  if (!item.imageUrl) out.push('이미지 없음');
   return out;
 }
 

@@ -404,8 +404,13 @@ export default async function ThemePage({ params, searchParams }: Params) {
                 <Link href={`/themes?category=${encodeURIComponent(theme.category)}`}>#{theme.category}</Link> ·{' '}
               </>
             ) : null}
-            제안: {personLabel(theme.proposer).text}
-            {theme.kind === 'CATEGORY' && children.length === 0 ? ` · 문서 ${theme._count.items.toLocaleString('ko-KR')}개` : null}
+            {/* 제안자가 없는 공식 분류에 "제안: 기록 없음"을 띄우지 않는다(2026-12-10) */}
+            {[
+              theme.proposer ? `제안: ${personLabel(theme.proposer).text}` : null,
+              theme.kind === 'CATEGORY' && children.length === 0 ? `문서 ${theme._count.items.toLocaleString('ko-KR')}개` : null,
+            ]
+              .filter(Boolean)
+              .join(' · ')}
           </p>
         </div>
 

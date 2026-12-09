@@ -14,6 +14,11 @@ describe('slugify', () => {
     expect(slugify('고3 인생템!! (수능)')).toBe('고3-인생템-수능');
   });
 
+  it('범위 물결표(~)는 하이픈으로 바꿔 숫자가 붙지 않게 한다', () => {
+    expect(slugify('1~2인 경량 백패킹 텐트')).toBe('1-2인-경량-백패킹-텐트');
+    expect(slugify('프리스탠딩 8~12인용 식기세척기')).toBe('프리스탠딩-8-12인용-식기세척기');
+  });
+
   it('영문은 소문자로 바꾼다', () => {
     expect(slugify('Camping Gear')).toBe('camping-gear');
   });

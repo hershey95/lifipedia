@@ -39,7 +39,7 @@ export default async function ContributePage({ searchParams }: { searchParams: P
         ) : null}
       </header>
 
-      <List title="토막 문서" hint={`본문 ${STUB_MIN_BODY}자 미만 · 출처 절 없음 · 가격 없음 · 이미지 없음 중 하나라도 해당`} empty="토막 문서가 없습니다.">
+      <List title="토막 문서" hint={`본문 ${STUB_MIN_BODY}자 미만 · 출처 절 없음 · 가격 없음 중 하나라도 해당`} empty="토막 문서가 없습니다.">
         {stubs.map((d) => (
           <li key={d.href} className="flex min-w-0 flex-wrap items-baseline gap-x-3 break-words">
             <Link href={d.href} className="font-semibold">{d.name}</Link>

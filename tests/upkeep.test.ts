@@ -19,16 +19,18 @@ describe('stubReasons', () => {
     expect(stubReasons(under)).toEqual(['본문 짧음']);
   });
 
-  it('출처 절·가격·이미지 누락을 각각 알린다', () => {
+  it('출처 절·가격 누락을 각각 알린다', () => {
     expect(stubReasons({ ...full, description: 'a'.repeat(400) })).toEqual(['출처 절 없음']);
     expect(stubReasons({ ...full, priceKrw: null })).toEqual(['가격 없음']);
-    expect(stubReasons({ ...full, imageUrl: null })).toEqual(['이미지 없음']);
     expect(stubReasons({ description: '', priceKrw: null, imageUrl: '' })).toEqual([
       '본문 짧음',
       '출처 절 없음',
       '가격 없음',
-      '이미지 없음',
     ]);
+  });
+
+  it('이미지 없음은 토막 사유가 아니다(이미지 방침 미정, 2026-12-10)', () => {
+    expect(stubReasons({ ...full, imageUrl: null })).toEqual([]);
   });
 
   it('출처 절은 줄 머리의 `## 출처` 만 인정한다(코드 블록·문장 중간은 아님)', () => {

@@ -7,7 +7,7 @@ export function slugify(input: string): string {
   return input
     .trim()
     .toLowerCase()
-    .replace(/[\s_]+/g, '-')
+    .replace(/[\s_~]+/g, '-') // ~ 를 지우면 "1~2인" 이 "12인" 이 된다
     // 한글 / 영숫자 / 하이픈만 남긴다
     .replace(/[^0-9a-z가-힣ㄱ-ㅎㅏ-ㅣ-]/g, '')
     .replace(/-+/g, '-')
