@@ -83,7 +83,7 @@ export default async function ThemesPage({ searchParams }: { searchParams: Promi
                         <p className="mt-1 line-clamp-2 text-sm text-fg-muted">{theme.description}</p>
                       ) : null}
                       <p className="mt-2 text-xs text-fg-subtle">
-                        팔로워 {theme.followerCount.toLocaleString('ko-KR')} · 항목 {theme._count.items.toLocaleString('ko-KR')}
+                        팔로워 {theme.followerCount.toLocaleString('ko-KR')} · 문서 {theme._count.items.toLocaleString('ko-KR')}
                       </p>
                       {theme.status === 'PROPOSED' ? (
                         <div className="mt-2">

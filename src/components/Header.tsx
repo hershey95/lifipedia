@@ -22,7 +22,7 @@ export function Header({ unreadCount = 0 }: { unreadCount?: number }) {
           Lifipedia
         </Link>
 
-        {/* 메인 레딧 스타일 글로벌 검색 바 */}
+        {/* 전체 검색 */}
         <form onSubmit={handleSearch} className="flex-1 max-w-md hidden sm:block">
           <div className="relative">
             <input

@@ -262,7 +262,7 @@ export function ItemForm(props: Props) {
         onChange={(val) => set('recommendReason', val || null)}
         rows={4}
         maxLength={5000}
-        placeholder="왜 이 제품이 저/중/고가 1위로 추천될 만한지 이유를 설명해 주세요."
+        placeholder="이 가격대에서 이 제품을 고를 이유와 한계를 적어 주세요."
       />
 
       <MarkdownEditor

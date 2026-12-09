@@ -68,9 +68,10 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <footer className="mt-16 border-t border-border py-8 text-xs text-fg-subtle">
             <div className="wrap flex flex-col gap-2 sm:flex-row sm:justify-between">
               <p>Lifipedia — 비교하고 찾는 수고는 저희가 줄여드릴게요.</p>
-              <nav className="flex gap-4">
+              <nav className="flex flex-wrap gap-4">
                 <Link href="/how-ranking-works">순위 산정 방식</Link>
-                <Link href="/themes/new">상황 갤러리 제안</Link>
+                <Link href="/themes/new">상황 갤러리 만들기</Link>
+                <Link href="/moderation-log">공개 기록</Link>
               </nav>
             </div>
           </footer>

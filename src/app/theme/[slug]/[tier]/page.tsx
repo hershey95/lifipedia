@@ -80,8 +80,8 @@ export default async function TierRankingPage({ params }: Params) {
 
       {ranked.length === 0 ? (
         <p className="card text-sm text-fg-muted">
-          아직 이 가격대에 등록된 항목이 없습니다.{' '}
-          <Link href={`/theme/${theme.slug}/item/new`}>첫 항목을 작성해 보세요.</Link>
+          아직 이 가격대에 등록된 문서가 없습니다.{' '}
+          <Link href={`/theme/${theme.slug}/item/new`}>첫 문서를 작성해 보세요.</Link>
         </p>
       ) : (
         <ol className="flex flex-col gap-3">
