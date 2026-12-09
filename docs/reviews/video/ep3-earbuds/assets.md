@@ -33,7 +33,7 @@
 ## 2. 자체 제작 4K 그래픽 (`graphics/`) & `edge-tts` 오디오 (`tts/`)
 
 * **4K 그래픽 (`3840×2160` PNG 7종, Chrome headless 렌더링, 하단 흰 띠 없음·오버플로 없음 시각 검수 완료)**:
-  * `opening_lineup.png` (`1,681,251B`), `spec_p30i.png` (`1,555,512B`), `spec_buds3fe.png` (`2,764,133B`), `spec_airpodspro3.png` (`1,426,809B`), `alternatives_card.png` (`1,047,990B`), `safety_earbuds.png` (`1,762,502B`), `summary_table.png` (`1,808,305B`)
+  * `opening_lineup.png` (`1,681,251B`), `spec_p30i.png` (`1,555,512B`), `spec_buds3fe.png` (`2,764,133B`), `spec_airpodspro3.png` (`1,426,809B`), `alternatives_card.png` (`1,430,982B`, 고가 대안 문구 `'다른 생태계·브랜드의 고가 선택지'` 수정·중앙 컴팩트 레이아웃 반영), `safety_earbuds.png` (`1,762,502B`), `summary_table.png` (`1,808,305B`)
 * **`edge-tts` 한국어 내레이션 (`ko-KR-SunHiNeural`, `48kHz stereo WAV`, `-14 LUFS`, 10트랙)**:
   * **인트로 분리 트랙 (B안 확정: `"비교하고 찾는 수고, 저희가 대신합니다."`)**: `00_intro.wav` (3.82s), `short_00_intro.wav` (3.82s)
   * **롱폼 본편 (7트랙)**: `01_hook.wav` (22.39s), `02_low_p30i.wav` (48.48s), `03_mid_buds3fe.wav` (39.89s), `04_high_airpodspro3.wav` (37.10s), `05_alternatives.wav` (21.29s), `06_safety.wav` (22.03s), `07_outro.wav` (32.47s)
