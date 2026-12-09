@@ -1,0 +1,488 @@
+{
+  "gallery": "노이즈캔슬링 헤드폰 갤러리",
+  "generatedAt": "2026-12-10",
+  "items": [
+    {
+      "name": "앤커 사운드코어 P30i (Anker soundcore P30i)",
+      "tier": "BUDGET",
+      "priceKrw": 32900,
+      "specSummary": "Bluetooth 5.4(멀티포인트), 10mm 다이내믹 드라이버, ANC 켜짐 기준 총 45 hours(케이스 포함), IP54 방진·방수",
+      "description": "## 이 제품을 고르는 이유\n- **입문 가격대의 멀티포인트와 전용 앱 EQ**: 스마트폰과 노트북 2대를 동시에 연결하는 멀티포인트와 사운드코어 앱 이퀄라이저를 기본 지원해, 저가형에서도 기기 전환이 잦은 출퇴근·업무용으로 쓰기 편합니다 [1][3].\n- **일상 생활 방수와 긴 재생 시간**: 이어버드 IP54 방진·방수 등급과 ANC 켜짐 기준 케이스 포함 최대 45 hours 재생으로 땀이나 가벼운 비, 잦은 충전 부담을 줄였습니다 [2][3].\n\n## 사기 전 꼭 걸리는 점\n- **기본 저음 강조 성향**: 기본 사운드가 저음에 치우쳐 보컬이 다소 묻힌다는 리뷰 지적이 있어, 앱에서 EQ를 조절해 듣는 편이 좋습니다 [2].\n- **방수 범위**: IP54 등급은 이어버드 본체 기준이므로 충전 케이스는 물기에 닿지 않게 주의해야 합니다 [2].\n\n## 대안\n- 더 저렴한 입문 ANC를 원하면 같은 저가 구간의 **QCY T13 ANC**가 있고, LDAC 고음질 코덱이 필요하다면 **QCY HT08 멜로버즈 프로 플러스**로 올라가는 편이 맞습니다. 오버이어 헤드폰 형태가 필요하면 [[노이즈캔슬링 헤드폰 갤러리]]도 함께 참고하세요.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 드라이버 | 10 mm 다이내믹 드라이버 | [3] |\n| 무선 규격 / 코덱 | Bluetooth 5.4(멀티포인트) / AAC, SBC | [3] |\n| 노이즈 캔슬링 | 최대 42dB ANC | [3] |\n| 배터리 | 케이스 포함 ANC 켜짐 최대 45 hours | [3] |\n| 방진·방수 | IP54 (이어버드 기준) | [2][3] |\n\n## 안전·관리\n- 도로 보행이나 자전거 주행 중에는 주변 소리 듣기 모드를 켜거나 볼륨을 낮춰 주변 소리를 확인하며 사용합니다.\n- 장기간 보관 시 배터리가 완전히 방전되지 않도록 주기적으로 충전합니다.\n\n## 출처\n- [1] 앤커코리아 공식몰 - P30i (R50i NC) A3959\n- [2] Audio Review - Soundcore P30i Review\n- [3] Gadgetbyte - Soundcore R50i NC Review\n\n가격 기준: 앤커코리아 공식몰 할인가 (정가 49,990원, 할인가 32,900원), 2026-12-10 확인",
+      "recommendReason": "부담 적은 예산으로 멀티포인트, 전용 앱 EQ, 생활 방수까지 챙기고 싶은 입문용 출퇴근 사용자께 맞습니다. 기본 저음 위주 성향이 싫거나 LDAC 고음질 코덱이 필수라면 중가형 모델이 낫습니다.",
+      "sources": [
+        {
+          "title": "앤커코리아 공식몰 - P30i (R50i NC) 노이즈캔슬링 블루투스 이어폰 A3959",
+          "url": "https://ankerkorea.co.kr/product/%EC%95%A4%EC%BB%A4-%EC%82%AC%EC%9A%B4%EB%93%9C%EC%BD%94%EC%96%B4-p30ir50i-nc-%EB%85%B8%EC%9D%B4%EC%A6%88%EC%BA%94%EC%8A%AC%EB%A7%81-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EC%9D%B4%EC%96%B4%ED%8F%B0-a3959/42/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "Audio Review - Soundcore P30i Review",
+          "url": "https://www.audio-review.com/reviews/soundcore-p30i-review/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "Gadgetbyte - Soundcore R50i NC Review: Good ANC, Great Comfort",
+          "url": "https://www.gadgetbytenepal.com/soundcore-r50i-nc-review/",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "앤커코리아 공식몰 판매가 49,990원, 할인가 32,900원 명시",
+          "source": 1,
+          "quote": "판매가 49,990원 할인가 32,900원"
+        },
+        {
+          "claim": "이어버드 IP54 등급 및 저음 강조 기본 튜닝 트레이드오프 명시",
+          "source": 2,
+          "quote": "The IP54 rating belongs to the earbuds"
+        },
+        {
+          "claim": "기본 저음 강조로 정제감이 부족하다는 평가 명시",
+          "source": 2,
+          "quote": "Bass-heavy default sound lacks refinement"
+        },
+        {
+          "claim": "Bluetooth 5.4 멀티포인트 및 10 mm 드라이버 명시",
+          "source": 3,
+          "quote": "Connectivity: Bluetooth 5.4 (multi-point support) Sound driver: 10 mm"
+        },
+        {
+          "claim": "AAC/SBC 코덱, 최대 42dB ANC, ANC 켜짐 총 45 hours 재생 명시",
+          "source": 3,
+          "quote": "AAC, SBC Noise cancellation: Yes (up to 42dB) Battery: Up to 45 hours of music playback with ANC on"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "앤커코리아 공식몰",
+          "url": "https://ankerkorea.co.kr/product/%EC%95%A4%EC%BB%A4-%EC%82%AC%EC%9A%B4%EB%93%9C%EC%BD%94%EC%96%B4-p30ir50i-nc-%EB%85%B8%EC%9D%B4%EC%A6%88%EC%BA%94%EC%8A%AC%EB%A7%81-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EC%9D%B4%EC%96%B4%ED%8F%B0-a3959/42/"
+        }
+      ]
+    },
+    {
+      "name": "QCY T13 ANC",
+      "tier": "BUDGET",
+      "priceKrw": 28200,
+      "specSummary": "Bluetooth 5.3, 10mm 바이오 진동판 드라이버, 케이스 포함 총 30 hours(ANC 꺼짐), IPX5 방수",
+      "description": "## 이 제품을 고르는 이유\n- **가장 낮은 진입 비용으로 갖추는 기본 ANC**: 분실이나 파손 부담이 적은 입문 가격대에서 Bluetooth 5.3과 IPX5 생활 방수, 10mm 드라이버, 전용 앱을 빠짐없이 갖췄습니다 [1][2].\n- **케이스 포함 넉넉한 사용 시간**: 이어버드 단독 7 hours, 케이스 포함 총 30 hours(ANC 꺼짐 기준) 재생을 지원해 며칠간 충전 없이 들고 다니기 좋습니다 [2].\n\n## 사기 전 꼭 걸리는 점\n- **착용 밀폐도 의존성**: 기본 이어팁의 차음성이나 귀 밀착 상태에 따라 ANC 체감 차이가 크며, 뽐뿌 등 실사용기에서도 이어팁 교체 팁이 자주 언급됩니다 [3].\n- **상위 코덱·고급 기능 부재**: LDAC 같은 고음질 코덱이나 강력한 소음 차단을 기대하기보다는 기본 생활 소음 억제용으로 보는 편이 맞습니다 [2].\n\n## 대안\n- 멀티포인트와 앱 완성도, 거치형 케이스를 원하면 **앤커 사운드코어 P30i**가 낫고, 같은 QCY 안에서 LDAC과 더 강한 적응형 ANC를 원하면 **QCY HT08 멜로버즈 프로 플러스**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 드라이버 | 10mm 바이오 진동판 드라이버 | [2] |\n| 무선 규격 | Bluetooth 5.3 | [2] |\n| 배터리 | 단독 7 hours / 케이스 포함 30 hours (ANC 꺼짐) | [2] |\n| 방수 | IPX5 | [2] |\n\n## 안전·관리\n- 야외 보행 시에는 주변 소리 확인을 위해 한쪽만 착용하거나 ANC를 끄고 사용합니다.\n- 땀이나 비에 젖은 뒤에는 물기를 닦아 건조한 상태로 케이스에 넣습니다.\n\n## 출처\n- [1] QCY스토어 공식 총판 - QCY T13 ANC APP\n- [2] HiFiReport - QCY T13 ANC Review\n- [3] 뽐뿌 사용기 게시판 - QCY T13 ANC 관련 글\n\n가격 기준: QCY스토어 공식 총판 할인가 (정가 32,000원, 할인가 28,200원), 2026-12-10 확인",
+      "recommendReason": "분실·파손 부담 없이 막 쓸 수 있는 전투용·입문용 ANC 이어폰을 찾는 분께 맞습니다. 지하철 저주파를 강하게 지우거나 LDAC 고음질을 원한다면 한 단계 위 제품이 낫습니다.",
+      "sources": [
+        {
+          "title": "QCY스토어 공식 총판 - QCY T13 ANC APP 액티브노이즈캔슬링 블루투스 이어폰",
+          "url": "https://qcystore.co.kr/product/qcy-t13-anc-app-%EC%95%A1%ED%8B%B0%EB%B8%8C%EB%85%B8%EC%9D%B4%EC%A6%88%EC%BA%94%EC%8A%AC%EB%A7%81-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EC%9D%B4%EC%96%B4%ED%8F%B0-%EB%B8%94%EB%9E%99/955/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "HiFiReport - QCY T13 ANC Review",
+          "url": "https://www.hifireport.com/qcy-t13-anc-review/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "뽐뿌 - QCY T13 ANC 사용기",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=review2&no=68396",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "QCY스토어 공식 총판 정가 32,000원, 할인가 28,200원 명시",
+          "source": 1,
+          "quote": "32,000원 28,200원"
+        },
+        {
+          "claim": "Bluetooth 5.3 및 10mm bio-diaphragm driver 명시",
+          "source": 2,
+          "quote": "Bluetooth 5.3, a 10mm bio-diaphragm driver"
+        },
+        {
+          "claim": "단독 7 hours, 케이스 포함 총 30 hours(ANC 꺼짐) 배터리 명시",
+          "source": 2,
+          "quote": "7 hours per full charge on the buds, 30 hours total with the case (ANC off)"
+        },
+        {
+          "claim": "IPX5 방수 등급 명시",
+          "source": 2,
+          "quote": "IPX5 water resistance"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "QCY스토어 공식 총판",
+          "url": "https://qcystore.co.kr/product/qcy-t13-anc-app-%EC%95%A1%ED%8B%B0%EB%B8%8C%EB%85%B8%EC%9D%B4%EC%A6%88%EC%BA%94%EC%8A%AC%EB%A7%81-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EC%9D%B4%EC%96%B4%ED%8F%B0-%EB%B8%94%EB%9E%99/955/"
+        }
+      ]
+    },
+    {
+      "name": "QCY HT08 멜로버즈 프로 플러스 (QCY HT08 MeloBuds Pro Plus)",
+      "tier": "BUDGET",
+      "priceKrw": 43900,
+      "specSummary": "QCY스토어 공식 총판 정발 커널형 ANC 블루투스 이어폰 (세부 스펙 텍스트 미확인)",
+      "description": "## 이 제품을 고르는 이유\n- **국내 총판 정식 발매와 저가대 ANC 선택지**: QCY 공식 총판(QCY스토어)에서 국내 정식 유통 중인 커널형 노이즈캔슬링 무선 이어폰으로, 저가 구간에서 QCY T13 ANC보다 상위 라인업을 찾는 사용자에게 대안이 됩니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **공식몰 세부 스펙 텍스트 미확인**: QCY스토어 상품 페이지의 상세 스펙이 이미지 위주로 제공되어, 전작·해외판(MeloBuds Pro)과의 세부 사양 일치 여부는 구매 전 공식몰 상세 이미지를 직접 확인해야 합니다 [1].\n- **국내 총판 A/S 범위**: 저가형 소모품 특성상 정품 보증 기간과 교환 절차를 구매 전 확인해 두는 편이 안전합니다 [1].\n\n## 대안\n- 멀티포인트·생활 방수·앱 EQ 등 세부 사양이 확인된 입문기를 원하면 **앤커 사운드코어 P30i**가 낫고, 더 낮은 가격대의 입문 ANC가 필요하면 **QCY T13 ANC**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델명 | QCY HT08 멜로버즈 프로 플러스 | [1] |\n| 세부 사양 | 미확인 (공식몰 텍스트 미기재) | [1] |\n\n## 안전·관리\n- 야외 보행 시에는 주변 소리를 들을 수 있도록 ANC를 끄거나 볼륨을 낮춰 사용합니다.\n\n## 출처\n- [1] QCY스토어 공식 총판 - QCY HT08 멜로버즈 프로 플러스\n- [2] 뽐뿌 - QCY 멜로버즈 실사용 게시글\n\n가격 기준: QCY스토어 공식 총판 판매가, 2026-12-10 확인",
+      "recommendReason": "QCY 공식 총판 정발 제품 중에서 T13 ANC보다 상위 라인업의 저가형 ANC 이어폰을 찾는 분께 맞습니다. 세부 스펙이 명확히 검증된 저가형이나 멀티포인트가 필요하다면 앤커 사운드코어 P30i가 낫습니다.",
+      "sources": [
+        {
+          "title": "QCY스토어 공식 총판 - QCY HT08 멜로버즈 프로 플러스",
+          "url": "https://qcystore.co.kr/product/qcy-ht08-%EB%A9%9C%EB%A1%9C%EB%B2%84%EC%A6%88-%ED%94%84%EB%A1%9C-%ED%94%8C%EB%9F%AC%EC%8A%A4-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EC%9D%B4%EC%96%B4%ED%8F%B0-%EB%85%B8%EC%9D%B4%EC%A6%88%EC%BA%94%EC%8A%AC%EB%A7%81-%EB%B8%94%EB%9E%99/977/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "뽐뿌 - QCY 멜로버즈 관련 글",
+          "url": "https://www.ppomppu.co.kr/zboard/view.php?id=ohouse&no=772",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "QCY스토어 공식 총판 정식 명칭 및 판매가 43,900원 명시",
+          "source": 1,
+          "quote": "블루투스 이어폰 노이즈캔슬링 / 블랙 43,900원"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "QCY스토어 공식 총판",
+          "url": "https://qcystore.co.kr/product/qcy-ht08-%EB%A9%9C%EB%A1%9C%EB%B2%84%EC%A6%88-%ED%94%84%EB%A1%9C-%ED%94%8C%EB%9F%AC%EC%8A%A4-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EC%9D%B4%EC%96%B4%ED%8F%B0-%EB%85%B8%EC%9D%B4%EC%A6%88%EC%BA%94%EC%8A%AC%EB%A7%81-%EB%B8%94%EB%9E%99/977/"
+        }
+      ]
+    },
+    {
+      "name": "삼성 갤럭시 버즈3 FE (Samsung Galaxy Buds3 FE)",
+      "tier": "MID",
+      "priceKrw": 139000,
+      "specSummary": "커널형 실리콘 팁 ANC, ANC 켜짐 단독 6 hours / 케이스 포함 24 hours(꺼짐 최대 30 hours), IP54 방진·방수",
+      "description": "## 이 제품을 고르는 이유\n- **갤럭시 생태계 연동과 커널형 차음성**: 오픈형인 일반 버즈3와 달리 실리콘 이어팁을 쓰는 커널형 구조여서 물리적 차음성과 착용 안정성이 좋습니다 [1][2].\n- **실사용에 충분한 배터리와 생활 방수**: ANC 켜짐 기준 단독 6 hours(케이스 포함 24 hours), ANC 꺼짐 기준 총 30 hours 재생과 IP54 방진·방수를 지원합니다 [2][3].\n\n## 사기 전 꼭 걸리는 점\n- **플래그십 대비 빠진 편의 기능**: 상위 프로 모델과 달리 무선 충전이 빠졌고, 방진·방수 등급도 IP54로 IP57 대비 한 단계 낮습니다 [2].\n- **삼성 기기 중심 최적화**: 아이폰 등 타사 OS에서는 갤럭시 전용 오디오 기능과 연동 편의가 제한됩니다.\n\n## 대안\n- 타사 스마트폰이나 PC를 함께 쓰는 멀티포인트·LDAC·긴 배터리가 중요하다면 **앤커 사운드코어 리버티 5**가 낫고, IP57 방수와 2-Way 스피커가 필요하면 **삼성 갤럭시 버즈4 프로**로 올라가는 편이 맞습니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델명 | SM-R420NZKAKOO | [1] |\n| 배터리 (ANC 켜짐) | 단독 6 hours / 케이스 포함 24 hours | [2][3] |\n| 배터리 (ANC 꺼짐) | 케이스 포함 최대 30 hours | [3] |\n| 방진·방수 | IP54 | [2][3] |\n\n## 안전·관리\n- 이어팁 크기가 귀에 맞지 않으면 차음과 저음이 함께 떨어지므로 기본 제공 팁 중 밀폐가 되는 크기를 선택합니다.\n\n## 출처\n- [1] 삼성닷컴 공식 - 갤럭시 버즈3 FE (SM-R420NZKAKOO)\n- [2] SoundGuys - Samsung Galaxy Buds 3 FE Review\n- [3] TechRadar - Samsung Galaxy Buds 3 FE Review\n- [4] 삼성 멤버스 커뮤니티 - 버즈3 FE 실사용 후기\n\n가격 기준: 삼성닷컴 공식 최대 혜택가(139,000원), 2026-12-10 확인 (브라우저 직접 확인)",
+      "recommendReason": "갤럭시 스마트폰을 쓰면서 정품 서비스망과 커널형 ANC를 무난한 중가 예산으로 챙기고 싶은 분께 맞습니다. 무선 충전과 상위 코덱, 최상급 차음성까지 원한다면 버즈4 프로가 낫습니다.",
+      "sources": [
+        {
+          "title": "삼성닷컴 공식 - 갤럭시 버즈3 FE (SM-R420NZKAKOO)",
+          "url": "https://www.samsung.com/sec/buds/galaxy-buds3-r420/SM-R420NZKAKOO/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "SoundGuys - Samsung Galaxy Buds 3 FE Review",
+          "url": "https://www.soundguys.com/samsung-galaxy-buds-3-fe-review-144120/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "TechRadar - Samsung Galaxy Buds 3 FE Review",
+          "url": "https://www.techradar.com/audio/earbuds-airpods/samsung-galaxy-buds-3-fe-arrive-with-real-time-translation-buds-3-pro-looks-and-the-longest-battery-life-in-any-galaxy-buds",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "삼성 멤버스 커뮤니티 - (후기) 원가절감? 갓성비? 버즈3 FE 실사용 후기",
+          "url": "https://community.samsung.com/kr/conversations/5f84bc/%ED%9B%84%EA%B8%B0-%EC%9B%90%EA%B0%80%EC%A0%88%EA%B0%90-%EA%B0%93%EC%84%B1%EB%B9%84-%EB%B2%84%EC%A6%883-fe-%EC%8B%A4%EC%82%AC%EC%9A%A9-%ED%9B%84%EA%B8%B0/r1_35112989",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "삼성닷컴 공식 페이지(브라우저 확인) 최대 혜택가 139,000원 명시",
+          "source": 1,
+          "quote": "최대 혜택가 139,000 원"
+        },
+        {
+          "claim": "SoundGuys 리뷰에서 IP54 등급(프로 IP57 대비 한 단계 아래) 명시",
+          "source": 2,
+          "quote": "The IP54 rating is a step down from the IP57 rating"
+        },
+        {
+          "claim": "SoundGuys 리뷰에서 단독 배터리 6 hours 및 ANC 점수 명시",
+          "source": 2,
+          "quote": "Battery lasts 6 hours"
+        },
+        {
+          "claim": "TechRadar 리뷰에서 IP54 방진·방수 명시",
+          "source": 3,
+          "quote": "the Buds 3 FE are IP54-rated for dust, sweat and water resistance"
+        },
+        {
+          "claim": "TechRadar 리뷰에서 케이스 포함 30 hours(ANC 켜짐 24 hours) 배터리 명시",
+          "source": 3,
+          "quote": "30 hours including case recharging (24 hours with ANC"
+        },
+        {
+          "claim": "삼성 멤버스 실사용 후기에서 전작 프로 대비 충전(물기감지) 이슈 미발생 확인",
+          "source": 4,
+          "quote": "이번 Buds3 FE에서는 물기감지 이슈 (충전 이슈)가 발생하지"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "삼성닷컴 공식",
+          "url": "https://www.samsung.com/sec/buds/galaxy-buds3-r420/SM-R420NZKAKOO/"
+        }
+      ]
+    },
+    {
+      "name": "앤커 사운드코어 리버티 5 (Anker soundcore Liberty 5)",
+      "tier": "MID",
+      "priceKrw": 99900,
+      "specSummary": "Bluetooth 5.4, LDAC 고음질 코덱, 단일 충전 최대 12 hours, IP55 방진·방수",
+      "description": "## 이 제품을 고르는 이유\n- **긴 단독 배터리와 LDAC·블루투스 5.4**: 단일 충전 기준 최대 12 hours에 달하는 긴 재생 시간과 Bluetooth 5.4, LDAC 코덱, 멀티포인트를 모두 지원합니다 [1][2].\n- **운동·야외 활동에 유리한 IP55 방진·방수**: 먼지와 땀·물줄기에 견디는 IP55 등급을 갖춰 일상과 가벼운 운동 겸용으로 쓰기 편합니다 [2].\n\n## 사기 전 꼭 걸리는 점\n- **아이폰에서의 코덱 제한**: 고해상도 LDAC 코덱은 안드로이드 기기에서만 작동하며, 아이폰에서는 AAC로 연결됩니다 [2].\n- **ANC 절대 성능의 한계**: 가격대 대비 무난한 ANC를 제공하지만 고가 플래그십 수준의 극단적 저주파 차단은 기대하기 어렵습니다 [2].\n\n## 대안\n- 갤럭시 스마트폰과의 즉각적인 연동과 국내 대기업 AS망을 더 중시하면 **삼성 갤럭시 버즈3 FE**가 낫고, 예산을 아끼고 싶다면 **앤커 사운드코어 P30i**로 내려가는 편이 맞습니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델명 | A3957 | [1] |\n| 무선 규격 / 코덱 | Bluetooth 5.4 / LDAC | [2] |\n| 배터리 | 단일 충전 최대 12 hours | [2] |\n| 방진·방수 | IP55 | [2] |\n\n## 안전·관리\n- 땀에 젖은 상태로 바로 충전 케이스에 넣으면 접점 부식이 생길 수 있으므로 마른 천으로 닦고 수납합니다.\n\n## 출처\n- [1] 앤커코리아 공식몰 - 리버티5 A3957\n- [2] SoundGuys - Anker Soundcore Liberty 5 Review\n- [3] AndroidGuys - Anker Soundcore Liberty 5 Review\n\n가격 기준: 앤커코리아 공식몰 할인가 (정가 139,990원, 할인가 99,900원), 2026-12-10 확인",
+      "recommendReason": "단독 배터리 시간과 멀티포인트, LDAC 지원을 중시하는 안드로이드·노트북 겸용 사용자께 맞습니다. 삼성 순정 연동성이 중요하다면 갤럭시 버즈3 FE가 낫습니다.",
+      "sources": [
+        {
+          "title": "앤커코리아 공식몰 - 리버티5 노이즈캔슬링 블루투스 이어폰 A3957",
+          "url": "https://ankerkorea.co.kr/product/%EC%95%A4%EC%BB%A4-%EC%82%AC%EC%9A%B4%EB%93%9C%EC%BD%94%EC%96%B4-%EB%A6%AC%EB%B2%84%ED%8B%B05-%EB%85%B8%EC%9D%B4%EC%A6%88%EC%BA%94%EC%8A%AC%EB%A7%81-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EC%9D%B4%EC%96%B4%ED%8F%B0-a3957/40/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "SoundGuys - Anker Soundcore Liberty 5 Review",
+          "url": "https://www.soundguys.com/anker-soundcore-liberty-5-review-137445/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "AndroidGuys - Soundcore Liberty 5 Earbuds Review",
+          "url": "https://androidguys.com/reviews/soundcore-liberty-5-earbuds-review/",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "앤커코리아 공식몰 판매가 139,990원, 할인가 99,900원 명시",
+          "source": 1,
+          "quote": "판매가 139,990원 할인가 99,900원"
+        },
+        {
+          "claim": "Bluetooth 5.4 및 LDAC 지원 명시",
+          "source": 2,
+          "quote": "Bluetooth 5.4 with LDAC"
+        },
+        {
+          "claim": "단일 충전 배터리 12 hours 명시",
+          "source": 2,
+          "quote": "Battery lasts 12 hours"
+        },
+        {
+          "claim": "IP55 방진·방수 등급 명시",
+          "source": 2,
+          "quote": "An IP55 rating also means the Liberty 5 are sweat"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "앤커코리아 공식몰",
+          "url": "https://ankerkorea.co.kr/product/%EC%95%A4%EC%BB%A4-%EC%82%AC%EC%9A%B4%EB%93%9C%EC%BD%94%EC%96%B4-%EB%A6%AC%EB%B2%84%ED%8B%B05-%EB%85%B8%EC%9D%B4%EC%A6%88%EC%BA%94%EC%8A%AC%EB%A7%81-%EB%B8%94%EB%A3%A8%ED%88%AC%EC%8A%A4-%EC%9D%B4%EC%96%B4%ED%8F%B0-a3957/40/"
+        }
+      ]
+    },
+    {
+      "name": "애플 에어팟 프로 3 (Apple AirPods Pro 3)",
+      "tier": "PREMIUM",
+      "priceKrw": 369000,
+      "specSummary": "ANC 켜짐 실측 8 hours 이상, IP57 방진·방수, 심박수 측정·실시간 번역 지원, 애플 생태계 자동 전환",
+      "description": "## 이 제품을 고르는 이유\n- **아이폰·맥 생태계 연동과 자연스러운 주변음 허용**: 애플 기기 간 자동 전환과 통화 품질, 주변음 허용 모드의 이질감 없는 자연스러움이 강점입니다 [1][2].\n- **향상된 배터리와 IP57 방진·방수, 건강 기능**: 실측 기준 ANC 켜짐 상태로 8 hours 이상 재생되며, IP57 등급 방진·방수와 내장 심박수 측정·실시간 번역(베타 포함) 기능을 지원합니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **안드로이드 환경의 기능 제한**: 애플 기기가 아닌 환경에서는 핵심 연동 기능과 전용 설정이 제한되며, 연결 안정성 이슈가 일부 리뷰에서 언급됩니다 [2].\n- **폼 인퓨즈드 이어팁 착용감 편차**: 개선된 밀폐 팁을 제공하지만 귀 구조에 따라 착용감 호불호가 갈릴 수 있습니다 [2].\n\n## 대안\n- 안드로이드·LDAC 고음질과 멀티포인트가 중요하다면 **소니 WF-1000XM6**가 낫고, 갤럭시 스마트폰을 쓴다면 **삼성 갤럭시 버즈4 프로**가 생태계 활용 면에서 유리합니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 칩셋 | Apple H2 헤드폰 칩 | [3] |\n| 배터리 (ANC 켜짐) | 최대 8시간 (실측 8 hours 42 minutes) | [2][3] |\n| 방진·방수 | IP57 | [2][3] |\n| 추가 기능 | 심박수 측정, 실시간 번역 | [2] |\n\n## 안전·관리\n- 심박수 측정이나 청력 보조 기능은 의료 기기 대체 용도가 아니므로 참고용으로만 활용합니다.\n- 땀이나 물에 노출된 후에는 케이스에 넣기 전 완전히 건조합니다.\n\n## 출처\n- [1] Apple (KR) 공식 - AirPods Pro 3 구입하기\n- [2] SoundGuys - Apple AirPods Pro 3 비교 리뷰\n- [3] Apple (KR) 공식 - AirPods Pro 제품 사양\n\n가격 기준: Apple (KR) 공식 스토어 (369,000원), 2026-12-10 확인",
+      "recommendReason": "아이폰·아이패드·맥을 함께 쓰며 통화, 주변음 허용, ANC, 기기 전환을 모두 매끄럽게 쓰고 싶은 분께 맞습니다. 안드로이드가 주력 기기라면 소니 WF-1000XM6나 갤럭시 버즈4 프로가 낫습니다.",
+      "sources": [
+        {
+          "title": "Apple (KR) 공식 - AirPods Pro 3 구입하기",
+          "url": "https://www.apple.com/kr/shop/buy-airpods/airpods-pro-3",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "SoundGuys - Apple AirPods Pro 3 vs Apple AirPods Pro 1",
+          "url": "https://www.soundguys.com/apple-airpods-pro-3-vs-apple-airpods-pro-1-145885/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "Apple (KR) 공식 - AirPods Pro 제품 사양",
+          "url": "https://www.apple.com/kr/airpods-pro/specs/",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "Apple (KR) 공식 스토어 판매가 369,000원 명시",
+          "source": 1,
+          "quote": "각주 ¹² ₩369,000 자주 묻는 질문"
+        },
+        {
+          "claim": "Apple (KR) 공식 사양 페이지에서 IP57 방진 및 생활 방수 명시",
+          "source": 3,
+          "quote": "방진 및 생활 방수 디자인(IP57)"
+        },
+        {
+          "claim": "Apple (KR) 공식 사양 페이지에서 ANC 켜짐 최대 8시간 명시",
+          "source": 3,
+          "quote": "액티브 노이즈 캔슬링 상태로 최대 8시간 청취 가능"
+        },
+        {
+          "claim": "Apple (KR) 공식 사양 페이지에서 Apple H2 헤드폰 칩 명시",
+          "source": 3,
+          "quote": "Apple H2 헤드폰 칩"
+        },
+        {
+          "claim": "SoundGuys 테스트에서 ANC 켜짐 기준 8 hours 42 minutes 재생 명시",
+          "source": 2,
+          "quote": "lasted 8 hours and 42 minutes on a single charge with ANC"
+        },
+        {
+          "claim": "심박수 측정 및 실시간 번역 기능 명시",
+          "source": 2,
+          "quote": "heart rate tracking, Live Translation"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "Apple (KR) 공식",
+          "url": "https://www.apple.com/kr/shop/buy-airpods/airpods-pro-3"
+        }
+      ]
+    },
+    {
+      "name": "삼성 갤럭시 버즈4 프로 (Samsung Galaxy Buds4 Pro)",
+      "tier": "PREMIUM",
+      "priceKrw": 359000,
+      "specSummary": "SSC 고음질 오디오, IP57 방진·방수, 갤럭시 생태계 연동",
+      "description": "## 이 제품을 고르는 이유\n- **갤럭시 생태계 최적화와 착용·ANC 안정화**: 전작에서 아쉽다는 평을 받았던 착용감과 ANC 안정성을 손보고, 삼성 자체 SSC 블루투스 코덱 기반의 고음질 오디오를 지원합니다 [2][3].\n- **IP57 방진·방수와 AI 연동**: 먼지와 땀·침수에 강한 IP57 등급과 갤럭시 기기 간 자동 전환·실시간 통역 등 생태계 연동 기능이 강점입니다 [1][3].\n\n## 사기 전 꼭 걸리는 점\n- **갤럭시 기기 의존성**: 삼성 고음질 SSC 코덱과 핵심 AI·설정 기능은 갤럭시 스마트폰과 함께 쓸 때 온전히 활용할 수 있습니다 [3].\n- **타사 OS 사용 시 메리트 감소**: 아이폰이나 일반 PC 위주로 쓴다면 범용 코덱(LDAC 등) 지원 모델보다 활용도가 떨어집니다.\n\n## 대안\n- 갤럭시 이외 안드로이드·노트북 범용성과 LDAC 음질을 원하면 **소니 WF-1000XM6**가 낫고, 중가 예산으로 갤럭시 커널형 ANC만 챙기려면 **삼성 갤럭시 버즈3 FE**로 충분합니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델명 | SM-R640NZWAKOO | [1] |\n| 코덱 | Samsung SSC (갤럭시 기기 지원) | [3] |\n| 방진·방수 | IP57 | [3] |\n\n## 안전·관리\n- 방진·방수 등급이 있더라도 충전 단자 부식을 막기 위해 물기가 남아 있을 때는 케이스에 넣지 않습니다.\n\n## 출처\n- [1] 삼성닷컴 공식 - 갤럭시 버즈4 프로 (SM-R640NZWAKOO)\n- [2] SoundGuys - Galaxy Buds 4 Pro 6개월 사용기\n- [3] TechRadar - Samsung Galaxy Buds 4 Pro Review\n\n가격 기준: 삼성닷컴 공식 기준가 359,000원, 2026-12-10 확인 (브라우저 직접 확인)",
+      "recommendReason": "갤럭시 스마트폰을 주력으로 쓰면서 정품 AS, IP57 방수, 고음질 무선 코덱과 갤럭시 생태계 연동을 모두 누리고 싶은 분께 맞습니다. 아이폰 사용자라면 에어팟 프로 3가 낫습니다.",
+      "sources": [
+        {
+          "title": "삼성닷컴 공식 - 갤럭시 버즈4 프로 (SM-R640NZWAKOO)",
+          "url": "https://www.samsung.com/sec/buds/galaxy-buds4/buy/?modelCode=SM-R640NZWAKOO",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "SoundGuys - 6 months later, the Galaxy Buds 4 Pro are my favorite earbuds",
+          "url": "https://www.soundguys.com/6-months-later-the-galaxy-buds-4-pro-are-my-favorite-earbuds-162150/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "TechRadar - Samsung Galaxy Buds 4 Pro Review",
+          "url": "https://www.techradar.com/audio/wireless-headphones/samsung-galaxy-buds-4-pro-review",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "삼성닷컴 공식 페이지(브라우저 확인) 기준가 359,000원 명시",
+          "source": 1,
+          "quote": "기준가 359,000 원"
+        },
+        {
+          "claim": "TechRadar 리뷰에서 IP57 방진·방수 명시",
+          "source": 3,
+          "quote": "Waterproofing IP57"
+        },
+        {
+          "claim": "TechRadar 리뷰에서 갤럭시 기기 전용 SSC 블루투스 오디오 지원 명시",
+          "source": 3,
+          "quote": "Samsung’s own SSC Bluetooth standard, but only if you’re using a Galaxy"
+        },
+        {
+          "claim": "SoundGuys 6개월 장기 사용기에서 주력 이어폰으로 지속 사용 및 기기 전환·고음질 코덱·개인 청력 프로필 지원 평가",
+          "source": 2,
+          "quote": "seamless device switching, the higher-bitrate codec, personal hearing profiles, all of it."
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "삼성닷컴 공식",
+          "url": "https://www.samsung.com/sec/buds/galaxy-buds4/buy/?modelCode=SM-R640NZWAKOO"
+        }
+      ]
+    },
+    {
+      "name": "보스 QC 울트라 이어버드 2세대 (Bose QuietComfort Ultra Earbuds 2nd Gen)",
+      "tier": "PREMIUM",
+      "priceKrw": 310000,
+      "specSummary": "Bluetooth 5.3, 단독 6 hours / 케이스 포함 24 hours, 무선 충전 지원, 이어버드 7.7g, IPX4 방수",
+      "description": "## 이 제품을 고르는 이유\n- **비행기·지하철 저주파에 강한 노이즈 캔슬링**: 대중교통이나 항공기에서 들리는 낮은 소음을 덮어주는 정숙성과, 귀 안쪽에 고정 밴드로 받쳐 주는 안정적인 착용감이 강점입니다 [2][3].\n- **2세대 무선 충전·멀티포인트 추가**: 1세대에서 아쉬웠던 케이스 무선 충전과 멀티포인트 연결이 기본으로 들어가 실사용 편의가 개선됐습니다 [3].\n\n## 사기 전 꼭 걸리는 점\n- **다소 큰 부피와 무게**: 이어버드 한쪽 7.7g과 큼직한 케이스 크기 때문에 주머니 휴대성은 슬림한 경쟁 모델보다 떨어집니다 [3].\n- **고음질 코덱 제한**: LDAC 같은 고비트레이트 코덱보다는 ANC와 편안한 착용감에 무게를 둔 성향입니다.\n\n## 대안\n- 휴대성·LDAC 고음질·긴 배터리를 더 중시하면 **소니 WF-1000XM6**가 낫고, 아이폰 생태계 연동이 우선이라면 **애플 에어팟 프로 3**가 적합합니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 무선 규격 | Bluetooth 5.3 (멀티포인트) | [3] |\n| 배터리 | 단독 6 hours / 케이스 포함 24 hours (무선 충전) | [3] |\n| 중량 | 이어버드 한쪽 7.7g | [3] |\n| 방수 | IPX4 | [3] |\n\n## 안전·관리\n- 고정용 스태빌리티 밴드가 귀 바퀴에 정확히 걸리지 않으면 착용 중 빠질 수 있으므로 3가지 크기 중 맞는 밴드를 맞춰 씁니다.\n\n## 출처\n- [1] 보스 공식 온라인 스토어 - 보스 QC 울트라 이어버드 (2세대)\n- [2] Headphones.com - Bose QC Ultra Earbuds Gen 2 Review\n- [3] TechRadar - Bose QuietComfort Ultra Earbuds (2nd Gen) Review\n\n가격 기준: 보스 공식 온라인 스토어 정가 359,000원 (프로모션 할인가 310,000원), 2026-12-10 확인",
+      "recommendReason": "비행기·지하철 등 시끄러운 환경에서 소음을 조용히 덮어주는 ANC와 흔들리지 않는 고정감을 최우선으로 보는 분께 맞습니다. 주머니에 쏙 들어가는 작은 케이스와 LDAC 음질을 원한다면 소니 WF-1000XM6가 낫습니다.",
+      "sources": [
+        {
+          "title": "보스 공식 온라인 스토어 - 보스 QC 울트라 이어버드 (2세대)",
+          "url": "https://www.bose.co.kr/shop_view/?idx=253",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "Headphones.com - Bose QC Ultra Earbuds Gen 2 Review",
+          "url": "https://headphones.com/blogs/reviews/bose-qc-ultra-earbuds-gen-2-review",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "TechRadar - Bose QuietComfort Ultra Earbuds (2nd Gen) Review",
+          "url": "https://www.techradar.com/audio/earbuds-airpods/bose-quietcomfort-ultra-earbuds-2nd-gen-review",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "보스 공식 온라인 스토어 정가 359,000원, 할인가 310,000원 명시",
+          "source": 1,
+          "quote": "보스 QC 울트라 이어버드 (2세대) 359,000원 14% 310,000원"
+        },
+        {
+          "claim": "배터리 단독 6 hours, 케이스 포함 24 hours, 무게 7.7g, Bluetooth 5.3, IPX4 명시",
+          "source": 3,
+          "quote": "Battery life 6 hours (earbuds), 24 hours (total) Weight 7.7g per bud Connectivity Bluetooth 5.3 Waterproofing IPX4"
+        },
+        {
+          "claim": "2세대 무선 충전 및 멀티포인트 지원 명시",
+          "source": 3,
+          "quote": "wireless charging from the box and multi-point connectivity"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "보스 공식 온라인 스토어",
+          "url": "https://www.bose.co.kr/shop_view/?idx=253"
+        }
+      ]
+    },
+    {
+      "name": "소니 WF-1000XM6 (Sony WF-1000XM6)",
+      "tier": "PREMIUM",
+      "priceKrw": 499000,
+      "specSummary": "Bluetooth 5.3(SBC/AAC/LDAC), ANC 켜짐 단독 8 hours / 케이스 포함 24 hours, 유닛 6.2g, IPX4 방수",
+      "description": "## 이 제품을 고르는 이유\n- **LDAC 고음질과 OS를 가리지 않는 범용성**: 안드로이드·PC 등 기기 제조사와 관계없이 LDAC 고음질 코덱과 멀티포인트를 안정적으로 활용할 수 있습니다 [1][2][3].\n- **ANC 켜짐 8 hours 재생과 균형 잡힌 사운드**: ANC 켜짐 기준 단독 8 hours, 케이스 포함 24 hours 재생을 지원하며 앱 내 10밴드 EQ로 세밀한 음색 조절이 가능합니다 [1][3].\n\n## 사기 전 꼭 걸리는 점\n- **커진 케이스 부피와 이어팁 선택 폭**: 전작 대비 케이스가 다소 큼직하고 기본 이어팁 구성에 아쉬움이 있다는 리뷰 지적이 있습니다 [3].\n- **아이폰 LDAC 미지원**: 아이폰에서는 AAC 코덱으로만 작동해 LDAC 고음질 장점을 쓰기 어렵습니다 [2].\n\n## 대안\n- 아이폰이 주력 기기라면 **애플 에어팟 프로 3**가 생태계 연동에서 유리하고, 귓바퀴 고정감과 저주파 ANC에 더 무게를 둔다면 **보스 QC 울트라 이어버드 2세대**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 무선 규격 / 코덱 | Bluetooth 5.3 / SBC, AAC, LDAC | [3] |\n| 배터리 | 단독 8 hours (BT+ANC) / 케이스 포함 24 hours | [2][3] |\n| 중량 | 유닛 한쪽 6.2g | [3] |\n| 방수 | IPX4 | [2] |\n\n## 안전·관리\n- IPX4 생활 방수 등급이므로 빗물이나 땀 정도는 견디지만 물에 담그거나 샤워 중 착용은 피합니다 [2].\n\n## 출처\n- [1] 소니스토어 공식 - WF-1000XM6\n- [2] SoundGuys - Sony WF-1000XM6 Review\n- [3] What Hi-Fi? - Sony WF-1000XM6 Review\n\n가격 기준: 소니스토어 공식 출고가 499,000원, 2026-12-10 확인 (브라우저 직접 확인)",
+      "recommendReason": "안드로이드와 노트북을 오가며 LDAC 고음질과 정숙한 ANC를 모두 챙기고 싶은 분께 맞습니다. 아이폰 단일 생태계 사용자라면 에어팟 프로 3가 훨씬 편합니다.",
+      "sources": [
+        {
+          "title": "소니스토어 공식 - WF-1000XM6",
+          "url": "https://store.sony.co.kr/product-view/132550588",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "SoundGuys - Sony WF-1000XM6 Review",
+          "url": "https://www.soundguys.com/sony-wf-1000xm6-review-152013/",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "What Hi-Fi? - Sony WF-1000XM6 Review",
+          "url": "https://www.whathifi.com/headphones/wireless-earbuds/sony-wf-1000xm6",
+          "accessedAt": "2026-12-10"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "소니스토어 공식 페이지(브라우저 확인) 출고가 499,000원 명시",
+          "source": 1,
+          "quote": "WF-1000XM6 499,000원"
+        },
+        {
+          "claim": "SoundGuys 리뷰에서 IPX4 방수 등급 명시",
+          "source": 2,
+          "quote": "carries an IPX4 water resistance rating"
+        },
+        {
+          "claim": "What Hi-Fi 리뷰에서 Bluetooth 5.3, SBC/AAC/LDAC, 배터리 8 hours / 24 hours, 무게 6.2g 명시",
+          "source": 3,
+          "quote": "Bluetooth version 5.3 Codec support SBC, AAC, LDAC Noise-cancelling? Yes Battery life 8 hours (BT + ANC), 24 hours (including charging case) Weight 6.2g each"
+        },
+        {
+          "claim": "What Hi-Fi 리뷰에서 케이스 부피 및 이어팁 선택 폭 지적 명시",
+          "source": 3,
+          "quote": "Limited eartip options - Bulky case"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "소니스토어 공식",
+          "url": "https://store.sony.co.kr/product-view/132550588"
+        }
+      ]
+    }
+  ]
+}
