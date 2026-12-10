@@ -46,6 +46,17 @@ describe('checkContent', () => {
 
     it('본문의 "공식 페이지는 ~라고 설명합니다" 반복은 경고', () => {
       expect(warns({ description: '공식 페이지는 적설 하중을 잘 견딘다고 설명합니다.\n' + '가'.repeat(250) })).toContain('공식 페이지는');
+      expect(warns({ description: '공식 페이지가 무게를 안내합니다.\n' + '가'.repeat(250) })).toContain('공식 페이지는');
+      expect(warns({ description: '공식몰은 방수 등급을 표기합니다.\n' + '가'.repeat(250) })).toContain('공식 페이지는');
+    });
+
+    it('본문 문단에 가격 숫자가 있으면 경고, 가격 기준 줄과 출처란은 제외(2026-12-10 안티 프로브)', () => {
+      const pad = '가'.repeat(250);
+      expect(warns({ description: '## 이 제품을 고르는 이유\n- 판매가는 10,000원입니다.\n' + pad })).toContain('본문에 가격');
+      expect(warns({ description: '## 대안\n- 3만 원대 제품도 있습니다.\n' + pad })).toContain('본문에 가격');
+      expect(
+        warns({ description: `## 이 제품을 고르는 이유\n${pad}\n\n## 출처\n- [1] 공식몰 69,000원 페이지\n\n가격 기준: 공식몰 62,000원, 2026-12-10 확인` }),
+      ).not.toContain('본문에 가격');
     });
   });
 
