@@ -28,7 +28,7 @@ export function isBlockedUrl(url: string): boolean {
   return BLOCKED_DOMAINS.some((d) => host === d || host.endsWith(`.${d}`));
 }
 
-type Snap = Partial<Record<'priceKrw' | 'description' | 'specSummary' | 'recommendReason' | 'purchaseLinks', unknown>>;
+type Snap = Partial<Record<'priceKrw' | 'description' | 'specSummary' | 'recommendReason' | 'purchaseLinks' | 'sources', unknown>>;
 
 const text = (v: unknown) => (typeof v === 'string' ? v : '');
 const linkUrls = (v: unknown): string[] =>
@@ -66,12 +66,20 @@ function massDelete(before: Snap, after: Snap): boolean {
   return from >= MASS_DELETE_MIN_BODY && from - text(after.description).length > from * MASS_DELETE_RATIO;
 }
 
-export function checkEdit(before: Snap, after: Snap): { block: string[]; confirm: string[]; hint: string[] } {
-  const old = new Set(linkUrls(before.purchaseLinks));
-  const block = linkUrls(after.purchaseLinks)
+/** before 에 없던 차단 URL 의 안내 문장. */
+const newBlocked = (before: unknown, after: unknown, what: string) => {
+  const old = new Set(linkUrls(before));
+  return linkUrls(after)
     .filter((u) => !old.has(u) && isBlockedUrl(u))
-    .map((u) => `단축 URL 은 구매 링크로 쓸 수 없습니다: ${new URL(u).hostname}`)
-    .concat(blockedBodyUrls(bodies(after), bodies(before)));
+    .map((u) => `단축 URL 은 ${what}로 쓸 수 없습니다: ${new URL(u).hostname}`);
+};
+
+export function checkEdit(before: Snap, after: Snap): { block: string[]; confirm: string[]; hint: string[] } {
+  const block = [
+    ...newBlocked(before.purchaseLinks, after.purchaseLinks, '구매 링크'),
+    ...newBlocked(before.sources, after.sources, '출처'),
+    ...blockedBodyUrls(bodies(after), bodies(before)),
+  ];
 
   const confirm: string[] = [];
   if (priceSwing(before, after)) confirm.push(`가격이 ${PRICE_SWING_RATIO * 100}% 넘게 바뀌거나 지워집니다.`);

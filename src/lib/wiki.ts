@@ -14,6 +14,7 @@ export const EDITABLE_FIELDS = [
   'recommendReason',
   'imageUrl',
   'purchaseLinks',
+  'sources', // 맨 끝. 비어 있으면 해시·diff·변경 필드에서 없는 것으로 본다(W47 5.3, W51 9.3)
 ] as const;
 
 export type EditableField = (typeof EDITABLE_FIELDS)[number];
@@ -22,7 +23,26 @@ export type ItemSnapshot = Record<EditableField, unknown>;
 export function toSnapshot(item: Record<string, unknown>): ItemSnapshot {
   const out = {} as ItemSnapshot;
   for (const field of EDITABLE_FIELDS) out[field] = item[field] ?? null;
+  out.sources = item.sources ?? [];
   return out;
+}
+
+/**
+ * 비교·해시·diff 에 쓰는 값. `sources` 의 null·[]·없음은 모두 "없음"(undefined)으로 본다.
+ * 그래야 출처가 생기기 전 리비전의 해시가 그대로이고, 옛 스냅샷과 비교해도 "출처 변경"으로 잡히지 않는다.
+ * ponytail: 필드 추가 때마다 같은 예외. 세 번째가 오면 "빈 값 생략" 규칙으로 일반화
+ */
+function fieldValue(snapshot: Partial<ItemSnapshot>, f: EditableField): unknown {
+  const v = snapshot[f] ?? null;
+  return f === 'sources' && (v === null || (Array.isArray(v) && v.length === 0)) ? undefined : v;
+}
+
+/** 스냅샷 속 외부 URL(imageUrl + 구매 링크 + 출처). 되돌리기·판정이 현재 규칙으로 다시 검증할 때 쓴다. */
+export function snapshotUrls(snapshot: Partial<ItemSnapshot>): string[] {
+  const urls = (v: unknown) => (Array.isArray(v) ? v.map((l: { url?: unknown } | null) => l?.url) : []);
+  return [snapshot.imageUrl, ...urls(snapshot.purchaseLinks), ...urls(snapshot.sources)].filter(
+    (u): u is string => typeof u === 'string' && u !== '',
+  );
 }
 
 const TIERS = ['BUDGET', 'MID', 'PREMIUM'];
@@ -49,7 +69,7 @@ export function pastItemView(
 }
 
 function render(snapshot: ItemSnapshot): string {
-  return EDITABLE_FIELDS.map((field) => {
+  return EDITABLE_FIELDS.filter((f) => fieldValue(snapshot, f) !== undefined).map((field) => {
     const value = snapshot[field];
     const text = value === null || value === undefined ? '' : typeof value === 'string' ? value : JSON.stringify(value, null, 2);
     return `## ${field}\n${text}\n`;
@@ -70,7 +90,7 @@ export function buildDiff(before: ItemSnapshot, after: ItemSnapshot, fromRevisio
 }
 
 export function changedFields(before: ItemSnapshot, after: ItemSnapshot): EditableField[] {
-  return EDITABLE_FIELDS.filter((f) => JSON.stringify(before[f] ?? null) !== JSON.stringify(after[f] ?? null));
+  return EDITABLE_FIELDS.filter((f) => JSON.stringify(fieldValue(before, f)) !== JSON.stringify(fieldValue(after, f)));
 }
 
 export type ConflictResult =
@@ -97,7 +117,7 @@ export function resolveEdit(params: {
 
   const overlapping = mine.filter((f) => theirs.includes(f));
   const trulyConflicting = overlapping.filter(
-    (f) => JSON.stringify(params.incoming[f] ?? null) !== JSON.stringify(params.current[f] ?? null),
+    (f) => JSON.stringify(fieldValue(params.incoming, f)) !== JSON.stringify(fieldValue(params.current, f)),
   );
 
   if (trulyConflicting.length > 0) {
@@ -113,7 +133,9 @@ export function resolveEdit(params: {
 
 /** 키 순서에 의존하지 않는 정규화 JSON. 같은 내용이면 항상 같은 문자열. */
 export function canonicalJson(snapshot: ItemSnapshot): string {
-  return JSON.stringify(EDITABLE_FIELDS.map((f) => [f, sortKeys(snapshot[f] ?? null)]));
+  return JSON.stringify(
+    EDITABLE_FIELDS.filter((f) => fieldValue(snapshot, f) !== undefined).map((f) => [f, sortKeys(snapshot[f] ?? null)]),
+  );
 }
 
 function sortKeys(v: unknown): unknown {

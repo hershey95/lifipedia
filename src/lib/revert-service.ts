@@ -3,7 +3,7 @@ import { httpUrl } from './api';
 import { recordEdit, voidRevertedContributions } from './contribution';
 import { checkEdit } from './edit-filter';
 import { notificationsFor } from './notify';
-import { buildDiff, changedFields, diffDelta, snapshotHash, toSnapshot, type ItemSnapshot } from './wiki';
+import { buildDiff, changedFields, diffDelta, snapshotHash, snapshotUrls, toSnapshot, type ItemSnapshot } from './wiki';
 
 type Rejection = { ok: false; status: 400 | 422; error: string; block?: string[] };
 export type RevertResult = { ok: true; revision: number } | Rejection;
@@ -14,9 +14,7 @@ export function checkRestore(item: Record<string, unknown>, targetSnapshot: unkn
   const restored = toSnapshot(targetSnapshot as ItemSnapshot);
   const no = (status: 400 | 422, error: string, block?: string[]): Rejection => ({ ok: false, status, error, block });
   // 구 리비전이 느슨한 스키마 시절의 값(javascript: 등)을 담고 있을 수 있어 현재 규칙으로 다시 검증한다.
-  const r = restored as unknown as { imageUrl?: string | null; purchaseLinks?: { url: string }[] | null };
-  const urls = [r.imageUrl, ...(r.purchaseLinks ?? []).map((l) => l.url)].filter((u): u is string => !!u);
-  if (!urls.every((u) => httpUrl.safeParse(u).success)) {
+  if (!snapshotUrls(restored).every((u) => httpUrl.safeParse(u).success)) {
     return no(400, '복원할 스냅샷에 허용되지 않는 링크가 있어 되돌릴 수 없습니다. 직접 편집해 주세요.');
   }
   // 되살아나는 차단 URL 만 막는다. confirm 은 보지 않는다(반달 복구가 막히면 안 된다).

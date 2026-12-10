@@ -22,6 +22,12 @@ describe('isBlockedUrl', () => {
 });
 
 describe('checkEdit', () => {
+  it('새로 넣은 출처의 단축 URL 은 block, 원래 있던 출처는 통과', () => {
+    const short = [{ title: 't', url: 'https://bit.ly/x', kind: 'OTHER', accessedAt: null }];
+    expect(checkEdit({ sources: [] }, { sources: short }).block).toEqual(['단축 URL 은 출처로 쓸 수 없습니다: bit.ly']);
+    expect(checkEdit({ sources: short }, { sources: short }).block).toEqual([]);
+  });
+
   it.each([
     [10_000, 15_000, 0],
     [10_000, 15_001, 1],

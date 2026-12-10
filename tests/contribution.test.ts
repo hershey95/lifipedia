@@ -9,6 +9,8 @@ describe('judgeEdit', () => {
   it('되돌리기는 미적립', () => expect(judgeEdit({ ...base, revertOfRevision: 3 })).toEqual({ credited: false, reason: 'REVERT' }));
   it('20자 미만의 서술 변경은 미적립', () => expect(judgeEdit({ ...base, deltaChars: 19 }).reason).toBe('TOO_SMALL'));
   it('20자 경계는 적립', () => expect(judgeEdit({ ...base, deltaChars: 20 }).credited).toBe(true));
+  it('출처만 조금 바꾸면 미적립(SUBSTANTIVE 아님)', () =>
+    expect(judgeEdit({ ...base, changedFields: ['sources'], deltaChars: 5 }).reason).toBe('TOO_SMALL'));
   it('가격·티어 변경은 크기와 무관하게 적립', () => expect(judgeEdit({ ...base, changedFields: ['priceKrw'], deltaChars: 3 }).credited).toBe(true));
   it('같은 문서 하루 3번째는 미적립', () => {
     expect(judgeEdit({ ...base, creditedTodayOnItem: 1 }).credited).toBe(true);

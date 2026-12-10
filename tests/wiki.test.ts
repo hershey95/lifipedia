@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { buildDiff, changedFields, resolveEdit, toSnapshot, type ItemSnapshot } from '@/lib/wiki';
+import { createHash } from 'node:crypto';
+import { buildDiff, changedFields, resolveEdit, snapshotHash, snapshotUrls, toSnapshot, type ItemSnapshot } from '@/lib/wiki';
 
 const base: ItemSnapshot = toSnapshot({
   name: '텐트 A',
@@ -26,6 +27,45 @@ describe('changedFields', () => {
     const after = { ...base, purchaseLinks: [{ label: '쿠팡', url: 'https://example.com' }] };
     expect(changedFields(base, after)).toEqual(['purchaseLinks']);
     expect(changedFields(after, { ...after, purchaseLinks: [{ label: '쿠팡', url: 'https://example.com' }] })).toEqual([]);
+  });
+});
+
+describe('sources (S-1 해시 호환)', () => {
+  // 변경 전 8개 필드 식을 그대로 옮겨 둔다.
+  const OLD_FIELDS = ['name', 'tier', 'priceKrw', 'description', 'specSummary', 'recommendReason', 'imageUrl', 'purchaseLinks'];
+  const oldHash = (s: Record<string, unknown>) =>
+    createHash('sha256').update(JSON.stringify(OLD_FIELDS.map((f) => [f, s[f] ?? null]))).digest('hex');
+  const old = { ...base } as Record<string, unknown>;
+  delete old.sources;
+  const one = [{ title: 't', url: 'https://example.com/a', kind: 'OFFICIAL', accessedAt: null }];
+
+  it('출처가 없거나 [] 이면 옛 식 해시와 같다', () => {
+    expect(snapshotHash(old as ItemSnapshot)).toBe(oldHash(old));
+    expect(snapshotHash({ ...base, sources: [] })).toBe(oldHash(old));
+    expect(snapshotHash({ ...base, sources: null })).toBe(oldHash(old));
+  });
+  it('출처가 있으면 해시가 달라진다', () => {
+    expect(snapshotHash({ ...base, sources: one })).not.toBe(oldHash(old));
+  });
+  it('toSnapshot 은 sources 를 [] 로 채운다', () => {
+    expect(toSnapshot({}).sources).toEqual([]);
+  });
+  it('옛 스냅샷(sources 없음)과 sources: [] 는 변경이 아니다', () => {
+    expect(changedFields(old as ItemSnapshot, toSnapshot({ ...old, sources: [] }))).toEqual([]);
+    expect(changedFields(base, { ...base, sources: one })).toEqual(['sources']);
+  });
+  it('빈 출처는 diff 에 나오지 않는다', () => {
+    expect(buildDiff(base, { ...base, description: 'x' }, 1, 2)).not.toContain('## sources');
+  });
+  it('snapshotUrls: imageUrl + 구매 링크 + 출처, 빈 값은 뺀다', () => {
+    const s = {
+      ...base,
+      imageUrl: 'https://img/1',
+      purchaseLinks: [{ label: 'a', url: 'https://a' }, { label: 'b', url: 'https://b' }, { label: 'c', url: '' }],
+      sources: one,
+    };
+    expect(snapshotUrls(s)).toEqual(['https://img/1', 'https://a', 'https://b', 'https://example.com/a']);
+    expect(snapshotUrls({ ...base, purchaseLinks: null, sources: null })).toEqual([]);
   });
 });
 
