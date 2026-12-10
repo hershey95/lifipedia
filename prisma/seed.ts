@@ -223,13 +223,10 @@ async function main() {
         description: spec.description,
         category: spec.category,
         proposerId: users[0].id,
-        followerCount: spec.followers,
+        // H5: 팔로워 수·팔로우 행을 지어내지 않는다(follow 라우트가 ThemeFollow 행 수로 다시 세므로 행도 만들지 않는다).
         status: spec.active ? 'ACTIVE' : 'PROPOSED',
         promotedAt: spec.active ? new Date() : null,
         parentId: parentId,
-        followers: {
-          create: users.slice(0, Math.min(spec.followers, users.length)).map((u) => ({ userId: u.id })),
-        },
       },
     });
 

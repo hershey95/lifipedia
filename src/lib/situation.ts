@@ -180,9 +180,34 @@ export type TaxonomySeed = {
   situations: { slug: string; name: string; categories: string[] }[];
 };
 
+type RawNode = Record<string, unknown> & { parent?: string | null; children?: RawNode[] };
+
+/**
+ * content/taxonomy.json 의 모양(중첩 `children`, `situationSlug`, `placements`)을 TaxonomySeed 모양
+ * (평평한 목록 + `parent`, `slug`, `categories`)으로 바꾼다. 평평한 모양은 그대로 둔다. 형식이 틀리면 입력을 그대로 돌려준다.
+ */
+export function normalizeTaxonomySeed(raw: unknown): unknown {
+  const r = raw as { categories?: unknown; situations?: unknown } | null;
+  if (!r || !Array.isArray(r.categories) || !Array.isArray(r.situations)) return raw;
+  const categories: unknown[] = [];
+  const walk = (n: RawNode, parent: string | null) => {
+    if (!n || typeof n !== 'object') return void categories.push(n);
+    const { children, ...rest } = n;
+    categories.push({ ...rest, parent: rest.parent ?? parent });
+    if (Array.isArray(children)) for (const c of children) walk(c, (rest.slug as string) ?? null);
+  };
+  for (const c of r.categories) walk(c as RawNode, null);
+  const situations = r.situations.map((s: Record<string, unknown> | null) => {
+    if (!s || typeof s !== 'object') return s;
+    const { situationSlug, placements, ...rest } = s;
+    return { ...rest, slug: rest.slug ?? situationSlug, categories: rest.categories ?? placements };
+  });
+  return { ...r, categories, situations };
+}
+
 /** content/taxonomy.json 검증. 던지지 않고 오류 문장 목록을 돌려준다(content:check 확장 때 그대로 붙인다). */
 export function parseTaxonomySeed(raw: unknown): { seed: TaxonomySeed | null; errors: string[] } {
-  const r = raw as Partial<TaxonomySeed> | null;
+  const r = normalizeTaxonomySeed(raw) as Partial<TaxonomySeed> | null;
   if (!r || !Array.isArray(r.categories) || !Array.isArray(r.situations)) {
     return { seed: null, errors: ['categories·situations 배열이 필요합니다'] };
   }

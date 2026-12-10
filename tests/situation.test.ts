@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildBestItems, buildSituationCards, parseTaxonomySeed, summarizeChildren } from '@/lib/situation';
+import { buildBestItems, buildSituationCards, normalizeTaxonomySeed, parseTaxonomySeed, summarizeChildren } from '@/lib/situation';
 
 const NOW = new Date('2026-11-12T00:00:00Z');
 const day = (n: number) => new Date(NOW.getTime() - n * 86_400_000);
@@ -128,6 +128,39 @@ describe('parseTaxonomySeed', () => {
 
   it('형식이 틀리면 오류를 돌려주고 던지지 않는다', () => {
     expect(parseTaxonomySeed(null).errors.length).toBeGreaterThan(0);
+  });
+
+  describe('content/taxonomy.json 모양(중첩 children·situationSlug·placements)', () => {
+    const nested = (placements: string[], extraDepth = false) => ({
+      categories: [{
+        slug: 'camp', name: '캠핑',
+        children: [{
+          slug: 'tent', name: '텐트',
+          children: [{ slug: 'bp', name: '백패킹 텐트', ...(extraDepth ? { children: [{ slug: 'x', name: 'X' }] } : {}) }],
+        }],
+      }],
+      situations: [{ situationSlug: 'trip', name: '캠핑·차박', placements }],
+    });
+
+    it('중첩 3단 시드는 오류 0 이고 평평한 모양으로 돌려준다', () => {
+      const { seed, errors } = parseTaxonomySeed(nested(['tent']));
+      expect(errors).toEqual([]);
+      expect(seed?.categories).toContainEqual({ slug: 'bp', name: '백패킹 텐트', parent: 'tent' });
+      expect(seed?.situations).toEqual([{ slug: 'trip', name: '캠핑·차박', categories: ['tent'] }]);
+    });
+    it('손자 분류를 가리키는 배치도 통과한다', () => {
+      expect(parseTaxonomySeed(nested(['bp'])).errors).toEqual([]);
+    });
+    it('없는 분류를 가리키는 배치는 오류다', () => {
+      expect(parseTaxonomySeed(nested(['nope'])).errors.some((e) => e.includes('nope'))).toBe(true);
+    });
+    it('깊이 4 는 오류다', () => {
+      expect(parseTaxonomySeed(nested(['bp'], true)).errors.some((e) => e.includes('x:'))).toBe(true);
+    });
+    it('normalizeTaxonomySeed 는 평평한 모양을 그대로 둔다', () => {
+      expect(normalizeTaxonomySeed(ok)).toEqual(ok);
+      expect(normalizeTaxonomySeed(null)).toBeNull();
+    });
   });
 });
 

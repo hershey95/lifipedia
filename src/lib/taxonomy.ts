@@ -26,6 +26,11 @@ export function isLeaf(id: string, cats: CategoryNode[]): boolean {
   return !cats.some((c) => c.parentId === id);
 }
 
+/** 소분류: 하위 분류가 없고 깊이가 MAX_CATEGORY_DEPTH. 자식 없는 빈 중분류는 소분류가 아니다. */
+export function isLeafCategory(id: string, cats: CategoryNode[]): boolean {
+  return isLeaf(id, cats) && categoryPath(id, cats)?.length === MAX_CATEGORY_DEPTH;
+}
+
 /** 자기 + 모든 하위 분류 id. */
 export function descendantIds(rootId: string, cats: CategoryNode[]): string[] {
   const ids = new Set([rootId]);

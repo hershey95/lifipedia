@@ -9,6 +9,7 @@ import { canContribute } from '@/lib/theme-lifecycle';
 import { toSnapshot, buildDiff, snapshotHash } from '@/lib/wiki';
 import { recordCreate } from '@/lib/contribution';
 import { checkEdit } from '@/lib/edit-filter';
+import { isLeafCategory } from '@/lib/taxonomy';
 
 export const dynamic = 'force-dynamic';
 
@@ -46,11 +47,16 @@ export async function POST(request: Request) {
 
     const theme = await prisma.theme.findUnique({
       where: { slug: body.themeSlug },
-      select: { id: true, status: true },
+      select: { id: true, status: true, kind: true },
     });
     if (!theme) return fail(404, '분류 갤러리를 찾을 수 없습니다.');
+    // ADR 0006: 문서는 소분류에만. 상황 갤러리·중·대분류는 버튼만 숨기면 API 로 우회되므로 여기서 막는다.
+    const cats = theme.kind === 'CATEGORY'
+      ? await prisma.theme.findMany({ where: { kind: 'CATEGORY' }, select: { id: true, parentId: true } })
+      : [];
+    if (!isLeafCategory(theme.id, cats)) return fail(422, '문서는 소분류에서만 만들 수 있습니다.');
     if (!canContribute(theme.status)) {
-      return fail(403, '정식 승격된 분류 갤러리에서만 위키를 작성할 수 있습니다.', { status: theme.status });
+      return fail(403, '정식 승격된 분류 갤러리에서만 문서를 작성할 수 있습니다.', { status: theme.status });
     }
 
     const siblings = await prisma.item.findMany({
