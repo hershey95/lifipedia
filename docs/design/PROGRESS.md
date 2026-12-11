@@ -126,7 +126,7 @@
 - [x] (f4208c3, tsc·vitest 473·build 통과, 육안 미확인. 섞인 목록은 최신순만, 상황 갤러리에 "문서 전체"·"토론" 탭 추가) H2 사이드바를 DOM 에서 본문 뒤로 + `lg:order-first` + H8 목록·토론·최근 변경 범위를 하위 분류·배치 분류까지(`descendantIds`) (2.6) — 수. 끝나면 UX 검토
 - [x] (df874f5, tsc·vitest 489·build 통과, `content:check` taxonomy 오류 0) G1 `api/items` 소분류(자식 없음 + 깊이 3)만 통과, 나머지 422 · `normalizeTaxonomySeed`(중첩 `children`·`situationSlug`·`placements` → `content:check` taxonomy 0) · H5 `seed.ts` 시드 팔로워 제거 (2.7) — 목. `scripts/import-taxonomy.ts` 의 자체 변환을 이 함수로 바꾸는 것은 대화형 몫
 - [x] (02deebe, tsc·vitest 508·build 통과) S-1 `sources.ts`·`wiki.ts` 해시 호환·`snapshotUrls`·`checkEdit` 출처 URL (2.8, API·폼은 S-2) — 목
-- [ ] 회고 `reviews/retro/2026-W51-retro.md` — 금 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 남는 칸부터)
+- [x] 회고 `reviews/retro/2026-W51-retro.md` (12-11) — 금 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 남는 칸부터)
 - [ ] 남는 칸 ① S-2 출처 API(편집 필수)·폼·각주·출처 섹션 + GLOSSARY 출처 (2.9)
 - [ ] 남는 칸 ② W3 목록 3종 + `contribute/page.tsx:76` 문구 삭제 (2.10). **못 하면 W52 첫 칸 고정**
 - [ ] 남는 칸 ③ W5-6 보호 중 문서 목록(일괄 쿼리 설계 먼저) (2.10)
