@@ -8,6 +8,8 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { checkContent } from '../src/lib/content-check';
 
 const galleries = [...readFileSync('prisma/seed.ts', 'utf8').matchAll(/name: '([^']*갤러리)'/g)].map((m) => m[1]);
+// 교차링크는 분류(taxonomy.json 의 모든 name)로도 걸 수 있다
+const linkTargets = [...galleries, ...[...readFileSync('content/taxonomy.json', 'utf8').matchAll(/"name":\s*"([^"]*)"/g)].map((m) => m[1])];
 const files = process.argv.slice(2).length
   ? process.argv.slice(2)
   : readdirSync('content').filter((f) => f.endsWith('.json')).map((f) => `content/${f}`);
@@ -16,7 +18,7 @@ let errors = 0;
 for (const file of files) {
   let issues;
   try {
-    issues = checkContent(JSON.parse(readFileSync(file, 'utf8')), galleries);
+    issues = checkContent(JSON.parse(readFileSync(file, 'utf8')), galleries, linkTargets);
   } catch (e) {
     issues = [{ level: 'error' as const, msg: `JSON 을 읽을 수 없음: ${(e as Error).message}` }];
   }

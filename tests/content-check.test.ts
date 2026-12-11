@@ -24,6 +24,15 @@ describe('checkContent', () => {
     expect(errors([item()])).toEqual([]);
   });
 
+  it('교차링크는 분류 이름도 허용하지만, 파일의 gallery 는 상황 갤러리만 허용(안티 12-11 G1)', () => {
+    const doc = (gallery: string) => ({ gallery, items: [item({ description: '[[초소형 충전식 LED 랜턴]] ' + '가'.repeat(250) })] });
+    const errs = (gallery: string, links?: string[]) =>
+      checkContent(doc(gallery), GAL, links).filter((i) => i.level === 'error').map((i) => i.msg).join();
+    expect(errs('캠핑·차박 갤러리')).toContain('교차링크');
+    expect(errs('캠핑·차박 갤러리', [...GAL, '초소형 충전식 LED 랜턴'])).toBe('');
+    expect(errs('초소형 충전식 LED 랜턴', [...GAL, '초소형 충전식 LED 랜턴'])).toContain('알 수 없는 갤러리');
+  });
+
   describe('구매 판단형 문서 문체(2026-12-10)', () => {
     const warns = (over: Record<string, unknown>) =>
       run([item(over)]).filter((i) => i.level === 'warn').map((i) => i.msg).join('\n');

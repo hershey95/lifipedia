@@ -48,7 +48,8 @@ function unsupported(text: string, quoteText: string): string[] {
   return [...new Set(miss.map((f) => f.key))];
 }
 
-export function checkContent(data: unknown, galleries: string[]): Issue[] {
+/** linkTargets: [[교차링크]] 로 쓸 수 있는 이름(상황 갤러리 + 분류). 생략하면 galleries. */
+export function checkContent(data: unknown, galleries: string[], linkTargets: string[] = galleries): Issue[] {
   const issues: Issue[] = [];
   const add = (level: Issue['level'], msg: string, item?: string) => issues.push({ level, msg, item });
   const d = data as Json;
@@ -94,7 +95,7 @@ export function checkContent(data: unknown, galleries: string[]): Issue[] {
     if (/공식\s*(페이지|사이트|몰)(은|는|이|가)[^\n.]*(설명|소개|안내|표기)합니다/.test(desc)) add('warn', '본문에 "공식 페이지는 ~설명합니다"가 있습니다. 출처는 출처란에 두고 내용만 씁니다', tag);
 
     const links = [...String(it.description ?? '').matchAll(/\[\[(.+?)\]\]/g)].map((m) => m[1]);
-    for (const l of links) if (!galleries.includes(l)) add('error', `존재하지 않는 교차링크 [[${l}]]`, tag);
+    for (const l of links) if (!linkTargets.includes(l)) add('error', `존재하지 않는 교차링크 [[${l}]]`, tag);
     if (links.length > 2) add('warn', `교차링크가 ${links.length}개입니다 (0~2개 권장)`, tag);
 
     const sources: Json[] = Array.isArray(it.sources) ? it.sources : [];
