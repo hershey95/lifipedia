@@ -14,9 +14,20 @@ export async function buildWikiResolver(sources: (string | null | undefined)[]):
   const byName = new Map<string, { slug: string; theme: { slug: string } }[]>();
   for (const it of found) byName.set(it.name, [...(byName.get(it.name) ?? []), it]);
 
+  // 문서가 없는 제목은 같은 이름의 분류·상황 갤러리 페이지로 (문서가 우선)
+  const rest = titles.filter((t) => !byName.has(t));
+  const themes = rest.length
+    ? await prisma.theme.findMany({ where: { name: { in: rest }, status: 'ACTIVE' }, select: { name: true, slug: true }, take: 500 })
+    : [];
+  const themeHref = new Map<string, string>();
+  for (const t of themes) if (!themeHref.has(t.name)) themeHref.set(t.name, `/theme/${t.slug}`);
+
   return (title) => {
     const hits = byName.get(title) ?? [];
-    if (hits.length === 0) return { kind: 'none' };
+    if (hits.length === 0) {
+      const href = themeHref.get(title);
+      return href ? { kind: 'one', href } : { kind: 'none' };
+    }
     if (hits.length === 1) return { kind: 'one', href: `/theme/${hits[0].theme.slug}/item/${hits[0].slug}` };
     return { kind: 'many', href: `/search?q=${encodeURIComponent(title)}&same=1` };
   };

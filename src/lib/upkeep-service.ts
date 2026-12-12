@@ -50,5 +50,7 @@ export async function loadUpkeep(category: string | null): Promise<Upkeep> {
     if (rows.length < BATCH) break;
   }
 
+  // [[분류 이름]] 도 분류 페이지로 해석되므로(wikilinks.ts) 빨간 링크가 아니다
+  for (const t of await prisma.theme.findMany({ where: { status: 'ACTIVE' }, select: { name: true } })) existing.add(t.name);
   return { stubs, wanted: countWanted(texts, existing, LIST), singleRevision, scanned };
 }

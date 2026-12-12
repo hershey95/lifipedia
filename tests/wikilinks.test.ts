@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 const { db } = vi.hoisted(() => ({
-  db: { item: { findMany: vi.fn(), findFirst: vi.fn() } },
+  db: { item: { findMany: vi.fn(), findFirst: vi.fn() }, theme: { findMany: vi.fn() } },
 }));
 vi.mock('@/lib/db', () => ({ prisma: db }));
 
@@ -12,6 +12,7 @@ import { pastItemView } from '@/lib/wiki';
 beforeEach(() => {
   db.item.findMany.mockReset().mockResolvedValue([]);
   db.item.findFirst.mockReset().mockResolvedValue(null);
+  db.theme.findMany.mockReset().mockResolvedValue([]);
 });
 
 describe('buildWikiResolver', () => {
@@ -19,6 +20,16 @@ describe('buildWikiResolver', () => {
     await buildWikiResolver(['[[A]]']);
     const where = db.item.findMany.mock.calls[0][0].where;
     expect(where).toMatchObject({ isRemoved: false, theme: { status: 'ACTIVE' } });
+  });
+
+  it('문서가 없으면 같은 이름의 ACTIVE 분류·상황 갤러리로 링크한다(12-12, 콘텐츠의 [[분류]] 가 빨간 링크가 되던 문제)', async () => {
+    db.item.findMany.mockResolvedValue([{ name: '문서', slug: 'd', theme: { slug: 't' } }]);
+    db.theme.findMany.mockResolvedValue([{ name: '고광량 메인 캠핑 랜턴', slug: 'high-lumen' }, { name: '문서', slug: 'x' }]);
+    const r = await buildWikiResolver(['[[문서]] [[고광량 메인 캠핑 랜턴]] [[없음]]']);
+    expect(db.theme.findMany.mock.calls[0][0].where).toMatchObject({ status: 'ACTIVE' });
+    expect(r('문서')).toEqual({ kind: 'one', href: '/theme/t/item/d' });
+    expect(r('고광량 메인 캠핑 랜턴')).toEqual({ kind: 'one', href: '/theme/high-lumen' });
+    expect(r('없음')).toEqual({ kind: 'none' });
   });
 });
 
