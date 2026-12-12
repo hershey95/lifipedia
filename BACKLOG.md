@@ -1,7 +1,41 @@
 # BACKLOG (Claude 관리, 토요일 격차 분석으로 갱신)
 > 4주 통합 로드맵: `docs/design/ROADMAP.md` (W43~W46), 진행: `docs/design/PROGRESS.md`. 아래는 로드맵 밖 항목과 격차 분석 결과.
 > 우선순위 P0 즉시 / P1 2주 / P2 분기. 규모 S<½일, M 1~2일, L 3일+.
-> 최종 갱신: 2026-12-05 (격차 분석, 코드 미수정. 근거는 파일:줄). **12-05 절이 최신이다.** 11-28 이전 절은 이력이며, 낡은 항목은 최신 절 "이전 항목 상태"에서 정정한다.
+> 최종 갱신: 2026-12-12 (격차 분석, 코드 미수정. 근거는 파일:줄). **12-12 절이 최신이다.** 12-05 이전 절은 이력이며, 낡은 항목은 최신 절 "이전 항목 상태"에서 정정한다.
+
+## 격차 분석 2026-12-12 (W51 토요일)
+Read/Grep/Glob 으로 대조했다. `tsc`·`vitest`·`build` 는 이 세션에서 돌리지 않았다(12-11 회고 기록: HEAD `30e91fe`, 509건 통과). 화면·`dev.db` 는 보지 못했다. `ref-*.md` 는 11-28 대조를 이어받고 다시 읽지 않았다. W52 조정안(`retro/2026-W51-retro.md` 4절)에 있는 것은 다시 적지 않고 근거만 더한다.
+
+### 이전 항목 상태 (12-05 대비 정정)
+- **해결(W51):** 신고 처리 수단. `isRemoved: true` 를 쓰는 코드가 생겼다(`moderation-service.ts:75,86`), `/admin/cases`(`src/app/admin/cases/page.tsx`), `operator.ts`(`ADMIN_USER_IDS`, fail closed), `reports-route`·`admin-cases-route` 테스트. 12-05 의 P0 는 **코드로는 닫혔고 운영 입력(`ADMIN_USER_IDS`)만 남았다**(아래 P0). `ink`: `src` 에서 0건(K ③④ 끝). 남은 것은 `tailwind.config.ts:10~11` 브리지와 가드 1번(육안 확인 뒤). `Item.sources` 컬럼은 생겼다(`schema.prisma:221`, 쓰는 경로는 S-2). 렌더러 통일은 아직이다(아래 P1).
+- **그대로:** 처리방침·약관 라우트 0(`src/app/{privacy,terms,policy,legal}*` Glob 0건), 모바일 검색 진입점 없음(`Header.tsx:26` `hidden sm:block`, `/recent`·`/contribute` `:44,59` `hidden md:`), CSP `'unsafe-inline'`(`next.config.mjs:19~20`), `loading.tsx` 0개, 쓰기 라우트 Origin 검사 0건(`src` grep `origin` 은 `operator.ts` 주석뿐), OAuth 토큰 컬럼(`schema.prisma:68~69`), `docker-compose.yml:17` `prisma db push`, "테마" 문구 16건·10파일(전부 API·lib 문자열), 라우트 테스트에 follow·search·cron·themes 없음(`tests/*route*.test.ts` 13개), 투표 한도 합산 3중 복사(`talk/[commentId]/vote/route.ts:24~26`, `posts/[id]/vote/route.ts:26~28`, `post-comments/[id]/vote/route.ts:23~25`), 스냅샷 upsert(`snapshot.ts:80`), `WikiLink.tsx` 사용처 둘(`page.tsx:5,140`, `MarkdownEditor.tsx:4,202`).
+
+### P0
+- **[P0·S·사용자] `ADMIN_USER_IDS` 미설정이면 신고 처리가 전혀 안 된다.** `operator.ts:3` 가 비면 아무도 운영자가 아니다. 사건은 쌓이고 `/admin/cases` 는 403 이다. 설정 뒤 실제 DB 로 사건 1건(신고→판정→공개 기록) 확인이 E1 1b 착수 조건이다(W52 조정안 5).
+- **[P0·S·사용자] 처리방침·약관 없음.** 운영자 사실 4가지 대기(6주째). 공개 운영 전 필수. OAuth 로 개인정보 수집(`auth.ts`).
+
+### P1
+- **[P1·S] 비리프에서도 `/item/new` 폼이 열린다.** `theme/[slug]/item/new/page.tsx` 는 `notFound` 를 slug 디코딩과 갤러리 없음에만 쓴다(`:13,18`). API 는 G1 으로 422 지만 화면은 막지 않는다(W52 조정안 4). 문서가 없는 분류에 폼이 열리는 UX 구멍.
+- **[P1·S] `takedown` 감사 로그가 이중으로 남을 수 있다.** 라우트가 `auditLog` 를 직접 쓴다(`api/admin/takedown/route.ts:35`). 회고 4.6 이 중복을 지적했다. 서비스 쪽 기록과 하나로. 근거 확인은 대화형 세션 몫.
+- **[P1·S] 렌더러가 둘이다**(12-05 이월). `WikiTextRenderer`(`WikiLink.tsx:17`)를 홈(`page.tsx:140`)과 편집 미리보기(`MarkdownEditor.tsx:202`)가 쓴다. S-2 에서 각주를 넣기 전에 `wikiLinksToMarkdown` 경로로 통일하지 않으면 미리보기와 저장 뒤 화면이 또 갈라진다. S-2 와 같은 칸이 낫다.
+- **[P1·S] 쓰기 라우트 Origin 검사**(`ref-security.md:358`). E1 이 `/api/admin/*` 쓰기 라우트를 더했다. 운영자 쿠키 세션이 CSRF 에 기댈 수 있어 12-05 보다 중요해졌다. `src/lib/api.ts` 한 함수.
+- **[P1·S] `items/[id]/vote` 는 한도 합산에 다른 투표 모델을 안 센다**(`items/[id]/vote/route.ts:36` 은 `prisma.vote` 만, 나머지 셋은 3모델 합산). 한 시간 한도를 모델별로 우회할 수 있는지 확인하고, 공용 함수로 모을 때 같이 정한다. 의도라면 주석으로 남긴다. 코드 읽기, 재현 안 함.
+- **[P1·M] E1 의 `db:push` 가 NAS 경로에서 `Item.sources` 빈 문자열 문제를 다시 만든다**(`docker-compose.yml:17`, 12-10 사고 기록 `PROGRESS.md:119`). 운영 DB 반영 절차에 `update Item set sources='[]' where sources=''` 확인과 백업을 넣는다. 절차 문서에 아직 없다.
+- **[P1·M·사용자] 육안 확인 5주째.** K③④·E1·H2/H8 화면. 가드 1번·K-삭제·`tailwind.config.ts:10` 브리지 삭제가 막혀 있다.
+- **[P1·S] `/contribute` 문구**(`contribute/page.tsx:76` "다음 주에 추가합니다"): W3 목록이 W52 첫 칸이므로 그 칸에서 삭제(이미 계획됨, 세 번째 이월이라 한 번 더 밀리면 날짜 없는 문구로 바꾼다).
+- **[P1·S] 남은 라우트 테스트**: follow·search·`cron/snapshot`·themes. cron 은 인증 거부부터.
+
+### P2
+- 12-05 P2 유지: API·lib "테마" 16건, `collect-facts.py` 부채(`scripts/`, 대화형), 접근성(본문 바로가기·`focus-visible`·`aria-live`), 대비 테스트, 성능 예산, 충돌 해결 화면, 분류 태그·말머리, 검색 요청 제한, 스냅샷 과거 덮어쓰기, 계정 삭제·내보내기, `vid` 서명, `FollowButton` `useOptimistic`, 보호 중 문서 목록(W5-6).
+- **[P2·S] `scripts/import-taxonomy.ts` 가 자체 변환을 쓴다.** `normalizeTaxonomySeed`(G1)로 바꾸는 것은 대화형 몫(`PROGRESS.md:127`). 둘이 어긋나면 `content:check` 와 import 결과가 다르다.
+- **[P2·S] 콘텐츠 가격 정책 한 줄 없음.** camping-2 다나와 4종·행사가가 매주 재지적된다(회고 3.4). 정책이 정해지면 `content:check` 의 가격 검사(다나와 1% 이내, 기존 P1 항목)로 기계화한다.
+
+### 권고 (12/13 일요일 W52 설계)
+1. W52 조정안 10개를 그대로 쓰되, "작은 것 한 칸"에 위 `item/new` 비리프 차단과 `takedown` 감사 중복을 같이 넣는다(둘 다 S).
+2. S-2 칸에 렌더러 통일을 묶는다(각주가 `WikiTextRenderer` 에 없다).
+3. Origin 검사를 E1 1b 앞에 둔다(운영자 쓰기 라우트가 생겼다).
+4. 운영 DB 반영 절차 문서에 `sources` 빈 문자열 확인을 넣는다(NAS 배포 전).
+5. 사용자 몫 3가지는 일일 보고 맨 위에 한 번만 올린다: `ADMIN_USER_IDS`, 육안 확인, 처리방침 사실 4가지.
 
 ## 격차 분석 2026-12-05 (W50 토요일)
 Read/Grep/Glob 으로 대조했다. `tsc`·`vitest`·`build` 는 이 세션에서 돌리지 않았다(12-04 회고의 통과 기록: HEAD `85600f9`, 415건). 화면은 보지 않았다. `ref-*.md` 는 11-28 대조 결과를 이어받고 다시 읽지 않았다. W51 큐(E1·S·K③④·W3 목록·W5-6, `PROGRESS.md:89~91,101~103`)는 다시 적지 않는다.
