@@ -144,7 +144,7 @@
 - [x] (12-13 대화형 선행. draft 의 sources 는 optional: 옛 저장본 복원 때 현재 출처 유지) S-2b 출처 쓰기 쪽(한 커밋): `edit` 의 `sources` 필수 + `items` 기본 `[]` + `ItemForm` 출처 행 + `edit/page` 초기값 + `draft.ts` 확인 + GLOSSARY 출처 (2.4) — 화 칸 2
 - [x] (12-13 대화형 선행. 보안 관점: Origin 없는 요청 통과는 설계대로, 크로스 사이트 브라우저 요청은 Origin 을 위조할 수 없음. 배포 뒤 확인은 아래 사람만 줄) O 쓰기 라우트 Origin 검사: `origin.ts` 순수 함수 + `middleware.ts`(`/api/auth`·`/api/cron` 제외, `x-forwarded-host` 우선) (2.5) — 수 칸 1. 끝나면 보안 검토
 - [x] (12-13 대화형 선행. 라우트 테스트 2개는 abuse 를 mock 해 count 를 세 번 부르게 함, 경계 테스트 그대로) Q 투표 한도 공용 함수 `commentVotesLastHour` (3곳) + 문서 투표 별도 예산 주석 (2.7) — 수 칸 2
-- [ ] T 남은 라우트 테스트: `cron/snapshot`(인증 거부 먼저)·follow·search·themes (2.8) — 목 칸 1. 목 칸 2 는 넘침 칸
+- [x] (12-13 대화형 선행, tests/remaining-routes.test.ts 8건. 결함 없음. search 는 글을 찾지 않아 블라인드 글 검사 대신 문서의 isRemoved·ACTIVE 조건을 고정) T 남은 라우트 테스트: `cron/snapshot`(인증 거부 먼저)·follow·search·themes (2.8) — 목 칸 1. 목 칸 2 는 넘침 칸
 - [ ] 남는 칸 W5-6 보호 중 문서 목록 `/protected`: 신호 일괄 쿼리(`groupBy` 2개 + (갤러리, 가격대) 쌍마다 `rankTier` 1회) + `mergeSignals` (2.6)
 - [ ] 회고 `reviews/retro/2026-W52-retro.md` — 금 12-18 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 남는 칸부터)
 - [~] **대화형만**: `WikiLink.tsx` 삭제(S-2a 뒤 사용처 0, 설계서 6절 3) · `scripts/import-taxonomy.ts` 를 `normalizeTaxonomySeed` 로 · `scripts/check-content.ts` 교차링크 범위(12-12·13 점검 판단 필요) · RELAY 상태 동기화 문구(회고 4.7) · `takedown` 중복이 Z 로 풀렸는지 확인
