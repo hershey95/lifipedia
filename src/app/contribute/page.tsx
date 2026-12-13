@@ -1,13 +1,14 @@
 import Link from 'next/link';
 import type { Metadata } from 'next';
 import { unstable_cache } from 'next/cache';
-import { loadUpkeep } from '@/lib/upkeep-service';
-import { STUB_MIN_BODY } from '@/lib/upkeep';
+import { prisma } from '@/lib/db';
+import { MAX_SCAN, findUnanswered, loadUpkeep } from '@/lib/upkeep-service';
+import { STALE_DAYS, STUB_MIN_BODY } from '@/lib/upkeep';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: '기여할 거리',
-  description: '토막 문서, 만들어 주세요, 리비전이 1개뿐인 문서 — 규칙으로 계산한 기여 안내',
+  description: '토막 문서, 만들어 주세요, 리비전이 1개뿐인 문서, 오래 편집이 없는 문서, 나가는 링크가 없는 문서, 답변 없는 추천 요청 — 규칙으로 계산한 기여 안내',
 };
 
 const SLUG = /^[a-z0-9가-힣-]{1,80}$/i;
@@ -18,7 +19,12 @@ const cached = (category: string | null) =>
 export default async function ContributePage({ searchParams }: { searchParams: Promise<{ category?: string }> }) {
   const { category: raw } = await searchParams;
   const category = raw && SLUG.test(raw) ? raw : null;
-  const { stubs, wanted, singleRevision } = await cached(category);
+  const { stubs, wanted, singleRevision, stale, noLinks, scanned } = await cached(category);
+  // 캐시 밖: 블라인드된 제목이 5분 캐시에 남으면 안 된다
+  const themeIds = category
+    ? (await prisma.theme.findMany({ where: { slug: category }, select: { id: true } })).map((t) => t.id)
+    : undefined;
+  const unanswered = await findUnanswered({ themeIds, take: 20 });
 
   return (
     <div className="flex flex-col gap-6">
@@ -72,9 +78,41 @@ export default async function ContributePage({ searchParams }: { searchParams: P
         ))}
       </List>
 
-      <p className="text-xs text-fg-muted">
-        90일 넘게 편집이 없는 문서·답변 없는 추천 요청·나가는 링크 없는 문서 목록은 다음 주에 추가합니다.
-      </p>
+      <List
+        title={`${STALE_DAYS}일 넘게 편집이 없는 문서`}
+        hint={`마지막 편집이 ${STALE_DAYS}일 넘은 문서, 오래된 순`}
+        empty="해당 문서가 없습니다."
+      >
+        {stale.map((d) => (
+          <li key={d.href} className="flex min-w-0 flex-wrap items-baseline gap-x-3 break-words">
+            <Link href={d.href} className="font-semibold">{d.name}</Link>
+            <span className="text-xs text-fg-muted">{d.gallery}</span>
+            <span className="text-xs text-fg-muted">{d.days}일 전</span>
+          </li>
+        ))}
+      </List>
+
+      <List title="나가는 링크가 없는 문서" hint="본문에 [[문서 이름]] 링크가 하나도 없는 문서" empty="해당 문서가 없습니다.">
+        {noLinks.map((d) => (
+          <li key={d.href} className="flex min-w-0 flex-wrap items-baseline gap-x-3 break-words">
+            <Link href={d.href} className="font-semibold">{d.name}</Link>
+            <span className="text-xs text-fg-muted">{d.gallery}</span>
+          </li>
+        ))}
+      </List>
+
+      <List title="답변 없는 추천 요청" hint="삭제되지 않은 답변이 없는 추천 요청, 최신순" empty="답변을 기다리는 추천 요청이 없습니다.">
+        {unanswered.map((q) => (
+          <li key={q.id} className="flex min-w-0 flex-wrap items-baseline gap-x-3 break-words">
+            <Link href={`/theme/${q.theme.slug}/post/${q.id}`} className="font-semibold">{q.title}</Link>
+            <span className="text-xs text-fg-muted">{q.theme.name}</span>
+          </li>
+        ))}
+      </List>
+
+      {scanned >= MAX_SCAN ? (
+        <p className="text-xs text-fg-muted">문서가 많아 앞 {MAX_SCAN}개만 계산했습니다.</p>
+      ) : null}
     </div>
   );
 }

@@ -30,6 +30,7 @@ import { Board } from '@/components/Board';
 import { BLINDED_PLACEHOLDER, visibleBody } from '@/lib/comments';
 import { viewerOf } from '@/lib/operator';
 import { personLabel } from '@/lib/people';
+import { findUnanswered } from '@/lib/upkeep-service';
 
 type Params = {
   params: Promise<{ slug: string }>;
@@ -274,17 +275,8 @@ export default async function ThemePage({ params, searchParams }: Params) {
     crumbs = [...(theme.parent?.kind === 'SITUATION' ? [theme.parent] : []), { slug: theme.slug, name: theme.name }];
     if (links.length > 0) {
       ({ cards, best } = await loadSituationCards(theme.id));
-      // 답변 없는 질문: 삭제 안 된 최상위 댓글이 없는 추천 요청 최신 5개 (ponytail: 작성자 본인 댓글도 답변으로 친다)
       // 캐시 밖에서 읽는다: 블라인드된 제목이 60초 캐시에 남으면 안 된다
-      unanswered = await prisma.post.findMany({
-        where: {
-          themeId: theme.id, kind: 'QUESTION', isRemoved: false, blindedAt: null,
-          comments: { none: { parentId: null, isRemoved: false } },
-        },
-        orderBy: [{ createdAt: 'desc' }, { id: 'desc' }],
-        take: 5,
-        select: { id: true, title: true },
-      });
+      unanswered = await findUnanswered({ themeIds: [theme.id], take: 5 });
     } else cards = [];
   }
 

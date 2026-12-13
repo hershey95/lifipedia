@@ -7,6 +7,14 @@ import { extractWikiLinks } from '@/lib/markdown';
 /** 본문(description) 최소 글자 수. 이보다 짧으면 토막 문서. */
 export const STUB_MIN_BODY = 300;
 
+/** 마지막 편집 뒤 이 일수가 지나면 "오래 편집이 없는 문서". */
+export const STALE_DAYS = 90;
+const DAY_MS = 86_400_000;
+
+export const daysSince = (at: Date, now: Date) => Math.floor((now.getTime() - at.getTime()) / DAY_MS);
+export const isStale = (lastEditAt: Date, now: Date) => daysSince(lastEditAt, now) >= STALE_DAYS;
+export const hasOutgoingLink = (text: string) => extractWikiLinks(text).length > 0;
+
 /** 이미지 없음은 넣지 않는다: imageUrl 방침이 정해지지 않아 거의 모든 문서가 토막이 된다(2026-12-10). */
 export type StubReason = '본문 짧음' | '출처 절 없음' | '가격 없음';
 

@@ -1,5 +1,30 @@
 import { describe, expect, it } from 'vitest';
-import { STUB_MIN_BODY, countWanted, stubReasons } from '@/lib/upkeep';
+import { STALE_DAYS, STUB_MIN_BODY, countWanted, hasOutgoingLink, isStale, stubReasons } from '@/lib/upkeep';
+import { extractWikiLinks } from '@/lib/markdown';
+
+describe('isStale', () => {
+  const now = new Date('2026-12-13T00:00:00Z');
+  const daysAgo = (d: number) => new Date(now.getTime() - d * 86_400_000);
+  it(`${STALE_DAYS}일 경계: 89일은 아니고 90일은 미편집`, () => {
+    expect(STALE_DAYS).toBe(90);
+    expect(isStale(daysAgo(89), now)).toBe(false);
+    expect(isStale(daysAgo(90), now)).toBe(true);
+  });
+  it('미래 시각은 미편집이 아니다', () => {
+    expect(isStale(daysAgo(-1), now)).toBe(false);
+  });
+});
+
+describe('hasOutgoingLink', () => {
+  it('[[A]] 가 있으면 참, 없으면 거짓', () => {
+    expect(hasOutgoingLink('본문 [[A]] 끝')).toBe(true);
+    expect(hasOutgoingLink('링크 없음')).toBe(false);
+  });
+  it('인라인 코드 안의 [[A]] 는 extractWikiLinks 와 같은 판정', () => {
+    const t = '`[[A]]` 만 있음';
+    expect(hasOutgoingLink(t)).toBe(extractWikiLinks(t).length > 0);
+  });
+});
 
 const body = (n: number, extra = '') => 'a'.repeat(n) + '\n\n## 출처\n- x' + extra;
 const full = { description: body(STUB_MIN_BODY), priceKrw: 1000, imageUrl: 'https://x.test/a.png' };
