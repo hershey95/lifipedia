@@ -17,7 +17,7 @@ export async function buildWikiResolver(sources: (string | null | undefined)[]):
   // 문서가 없는 제목은 같은 이름의 분류·상황 갤러리 페이지로 (문서가 우선)
   const rest = titles.filter((t) => !byName.has(t));
   const themes = rest.length
-    ? await prisma.theme.findMany({ where: { name: { in: rest }, status: 'ACTIVE' }, select: { name: true, slug: true }, take: 500 })
+    ? await prisma.theme.findMany({ where: { name: { in: rest }, status: 'ACTIVE' }, select: { name: true, slug: true }, orderBy: { createdAt: 'asc' }, take: 500 }) // 같은 이름이면 먼저 만든 쪽(시드 184개는 중복 없음)
     : [];
   const themeHref = new Map<string, string>();
   for (const t of themes) if (!themeHref.has(t.name)) themeHref.set(t.name, `/theme/${t.slug}`);
