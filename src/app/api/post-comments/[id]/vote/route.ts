@@ -1,8 +1,8 @@
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { currentUser, isSuspended } from '@/lib/auth';
-import { ok, fail, handleError, countSince } from '@/lib/api';
-import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
+import { ok, fail, handleError } from '@/lib/api';
+import { ABUSE_LIMITS, checkRate, commentVotesLastHour } from '@/lib/abuse';
 import { voteWeightFor } from '@/lib/trust';
 import { canContribute } from '@/lib/theme-lifecycle';
 import { BLINDED_ERROR, commentTally } from '@/lib/comments';
@@ -19,10 +19,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     if (!user) return fail(401, '로그인이 필요합니다.');
     if (isSuspended(user)) return fail(403, '제재 중인 계정입니다.');
 
-    const used =
-      (await countSince(prisma.postVote, { userId: user.id }, 3_600)) +
-      (await countSince(prisma.postCommentVote, { userId: user.id }, 3_600)) +
-      (await countSince(prisma.commentVote, { userId: user.id }, 3_600));
+    const used = await commentVotesLastHour(prisma, user.id);
     const rate = checkRate(used, ABUSE_LIMITS.COMMENT_VOTES_PER_HOUR, 3_600);
     if (!rate.allowed) return fail(429, rate.reason!, { retryAfterSeconds: rate.retryAfterSeconds });
 

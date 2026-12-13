@@ -45,3 +45,18 @@ export function looksLikeVoteBurst(voteTimestamps: Date[], now: Date = new Date(
   const inWindow = voteTimestamps.filter((t) => t.getTime() >= windowStart).length;
   return inWindow >= ABUSE_LIMITS.BURST_VOTE_THRESHOLD;
 }
+
+type Countable = { count: (args: { where: Record<string, unknown> }) => Promise<number> };
+
+/**
+ * 댓글·글·글 댓글 투표는 한 예산(COMMENT_VOTES_PER_HOUR)을 같이 쓴다. 문서 투표(Vote)는 순위에 들어가므로 따로 센다.
+ * prisma 를 import 하지 않게 db 를 받는다.
+ */
+export async function commentVotesLastHour(
+  db: { commentVote: Countable; postVote: Countable; postCommentVote: Countable },
+  userId: string,
+): Promise<number> {
+  const where = { userId, createdAt: { gte: new Date(Date.now() - 3_600_000) } };
+  const counts = await Promise.all([db.commentVote.count({ where }), db.postVote.count({ where }), db.postCommentVote.count({ where })]);
+  return counts.reduce((a, b) => a + b, 0);
+}

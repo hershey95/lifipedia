@@ -33,6 +33,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     if (!item || item.isRemoved) return fail(404, '문서를 찾을 수 없습니다.');
     if (!canContribute(item.theme.status)) return fail(403, '정식 분류 갤러리에서만 투표할 수 있습니다.');
 
+    // 문서 투표는 순위에 들어가므로 댓글·글 투표와 예산을 나눈다(VOTES_PER_HOUR). 합치지 않는다(W52 Q).
     const recentVotes = await countSince(prisma.vote, { userId: user.id }, 3_600);
     const rate = checkRate(recentVotes, ABUSE_LIMITS.VOTES_PER_HOUR, 3_600);
     if (!rate.allowed) return fail(429, rate.reason!, { retryAfterSeconds: rate.retryAfterSeconds });

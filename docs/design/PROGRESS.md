@@ -143,7 +143,7 @@
 - [x] (12-13 대화형 선행. SOURCE_SECTION 은 sources.ts 로 옮겨 upkeep 이 import. 편집 미리보기가 WikiMarkdown 을 클라이언트에서 써도 build 통과) S-2a 출처 읽기 쪽: 홈·편집 미리보기를 `WikiMarkdown` 경로로(렌더러 통일) + 각주 `<sup>` + 출처 섹션 + 0개 안내(본문 `## 출처` 절이 없을 때만, `SOURCE_SECTION` 공유) (2.3) — 화 칸 1
 - [x] (12-13 대화형 선행. draft 의 sources 는 optional: 옛 저장본 복원 때 현재 출처 유지) S-2b 출처 쓰기 쪽(한 커밋): `edit` 의 `sources` 필수 + `items` 기본 `[]` + `ItemForm` 출처 행 + `edit/page` 초기값 + `draft.ts` 확인 + GLOSSARY 출처 (2.4) — 화 칸 2
 - [x] (12-13 대화형 선행. 보안 관점: Origin 없는 요청 통과는 설계대로, 크로스 사이트 브라우저 요청은 Origin 을 위조할 수 없음. 배포 뒤 확인은 아래 사람만 줄) O 쓰기 라우트 Origin 검사: `origin.ts` 순수 함수 + `middleware.ts`(`/api/auth`·`/api/cron` 제외, `x-forwarded-host` 우선) (2.5) — 수 칸 1. 끝나면 보안 검토
-- [ ] Q 투표 한도 공용 함수 `commentVotesLastHour` (3곳) + 문서 투표 별도 예산 주석 (2.7) — 수 칸 2
+- [x] (12-13 대화형 선행. 라우트 테스트 2개는 abuse 를 mock 해 count 를 세 번 부르게 함, 경계 테스트 그대로) Q 투표 한도 공용 함수 `commentVotesLastHour` (3곳) + 문서 투표 별도 예산 주석 (2.7) — 수 칸 2
 - [ ] T 남은 라우트 테스트: `cron/snapshot`(인증 거부 먼저)·follow·search·themes (2.8) — 목 칸 1. 목 칸 2 는 넘침 칸
 - [ ] 남는 칸 W5-6 보호 중 문서 목록 `/protected`: 신호 일괄 쿼리(`groupBy` 2개 + (갤러리, 가격대) 쌍마다 `rankTier` 1회) + `mergeSignals` (2.6)
 - [ ] 회고 `reviews/retro/2026-W52-retro.md` — 금 12-18 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 남는 칸부터)

@@ -19,6 +19,11 @@ const { tx, db, count, auth, recompute } = vi.hoisted(() => ({
 vi.mock('@/lib/db', () => ({ prisma: db }));
 vi.mock('@/lib/auth', () => ({ currentUser: async () => auth.user, isSuspended: () => auth.suspended }));
 vi.mock('@/lib/api', async (orig) => ({ ...(await orig<typeof import('@/lib/api')>()), countSince: (...a: unknown[]) => count(...a) }));
+// 세 투표 모델 합(W52 Q): 예전처럼 count 를 세 번 부른다 — 119/120 경계 테스트가 그대로 성립
+vi.mock('@/lib/abuse', async (orig) => ({
+  ...(await orig<typeof import('@/lib/abuse')>()),
+  commentVotesLastHour: async () => Number(await count()) + Number(await count()) + Number(await count()),
+}));
 vi.mock('@/lib/scoring-service', () => ({ recomputeItemScore: (...a: unknown[]) => recompute(...a) }));
 
 import { POST } from '@/app/api/talk/[commentId]/vote/route';
