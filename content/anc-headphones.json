@@ -1,0 +1,457 @@
+{
+  "gallery": "노이즈캔슬링 헤드폰 갤러리",
+  "generatedAt": "2026-12-13",
+  "items": [
+    {
+      "name": "앤커 사운드코어 스페이스 원 (Anker soundcore Space One)",
+      "tier": "BUDGET",
+      "priceKrw": null,
+      "specSummary": "40mm 다이내믹 드라이버, ANC 켜짐 최대 40시간 / 꺼짐 최대 55시간, 블루투스 5.3, SBC/AAC/LDAC 지원, 무게 265g",
+      "description": "## 이 제품을 고르는 이유\n- **가벼운 265 g 무게와 LDAC 지원**: 무게 265 g (9.35 oz) 으로 **스페이스 Q45**보다 가볍고, Bluetooth 5.3과 SBC·AAC·LDAC 코덱을 모두 지원합니다 [1][2].\n- **40mm 드라이버와 최대 40시간(ANC 켜짐) 배터리**: ANC를 켠 상태로 최대 40시간, 끄면 최대 55시간 까지 재생할 수 있습니다 [1].\n\n## 사기 전 꼭 걸리는 점\n- **국내 공식 가격 미확인**: 국내 공식 판매처의 단품 판매가는 확인되지 않아 시세 확인이 별도로 필요합니다.\n\n## 대안\n- 국내 공식몰 정가·할인가 확인과 더 긴 배터리(ANC 켜짐 50시간)를 원하면 **앤커 사운드코어 스페이스 Q45**가 낫고, 무선 이어폰 형태를 찾는다면 [[무선 노이즈캔슬링 이어폰]] 문서를 참고하세요.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 드라이버 | 40mm 다이내믹 드라이버 | [1] |\n| 무선 규격 / 코덱 | Bluetooth 5.3 / SBC, AAC, LDAC | [1] |\n| 배터리 | ANC 켜짐 최대 40시간 / 꺼짐 최대 55시간 | [1] |\n| 무게 | 265 g (9.35 oz) | [1] |\n\n## 안전·관리\n- 장기간 사용하지 않을 때는 과방전을 피하고 건조한 곳에 보관합니다.\n- 도로나 자전거 주행 중에는 주변 소리를 들을 수 있는 모드나 낮은 볼륨으로 사용합니다.\n\n## 출처\n- [1] soundcore US 공식 - Space One\n- [2] 클리앙 - Anker Soundcore Space One 구매&사용기\n\n가격 기준: 국내 공식 판매가 미확인, 2026-11-26 확인",
+      "recommendReason": "보급형 라인업에서 LDAC 코덱과 265 g 의 가벼운 착용 무게를 중시하는 분께 맞습니다. 국내 공식몰 판매가와 A/S 기준이 명확한 제품을 원한다면 스페이스 Q45가 낫습니다.",
+      "sources": [
+        {
+          "title": "soundcore US 공식 - Space One Active Noise Cancelling Wireless Headphones",
+          "url": "https://www.soundcore.com/products/space-one-a3035011",
+          "accessedAt": "2026-11-26"
+        },
+        {
+          "title": "클리앙 - Anker Soundcore Space One 구매&사용기",
+          "url": "https://www.clien.net/service/board/use/18367863",
+          "accessedAt": "2026-11-26"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "40mm 다이내믹 드라이버 및 40H(ANC 켜짐) / 55H(ANC 꺼짐) 배터리 명시",
+          "source": 1,
+          "quote": "Crisp, Hi-Res sound via 40mm dynamic drivers Worry-free battery (40H ANC on, 55H ANC off)"
+        },
+        {
+          "claim": "블루투스 5.3 지원 명시",
+          "source": 1,
+          "quote": "Bluetooth 5.3"
+        },
+        {
+          "claim": "무게 265 g(9.35 oz) 명시",
+          "source": 1,
+          "quote": "265 g (9.35 oz)"
+        },
+        {
+          "claim": "SBC, AAC, LDAC 코덱 지원 명시",
+          "source": 1,
+          "quote": "SBC, AAC, LDAC"
+        },
+        {
+          "claim": "클리앙 실사용자 후기에서 Q45(295그람) 대비 One(265그람) 무게 비교",
+          "source": 2,
+          "quote": "다만 Q45가 295그람 One가 265그람으로 신제품이 더 가볍네요."
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "soundcore US 공식",
+          "url": "https://www.soundcore.com/products/space-one-a3035011"
+        }
+      ]
+    },
+    {
+      "name": "앤커 사운드코어 스페이스 Q45 (Anker soundcore Space Q45)",
+      "tier": "BUDGET",
+      "priceKrw": 99900,
+      "specSummary": "최대 50시간(ANC 켜짐) / 65시간(표준 모드), 5분 충전 4시간, 앤커코리아 공식몰 할인가 99,900원 (정가 179,900원)",
+      "description": "## 이 제품을 고르는 이유\n- **보급형 중 긴 배터리와 빠른 충전**: ANC를 켠 상태로 최대 50시간, 표준 모드 최대 65시간 재생되며 5분 충전으로 4시간 를 쓸 수 있습니다 [1].\n- **동급 비교에서 돋보인 노캔과 음질**: QCY H3·H4·원모어 소노플로우와의 커뮤니티 비교 후기에서 가장 강력한 노캔과 좋은 음질로 꼽혔습니다 [2].\n\n## 사기 전 꼭 걸리는 점\n- **착용감과 고음 성향 호불호**: 위 비교 후기에서 착용감이 아쉽고 고음이 다소 쏘는 경향이 있다는 지적이 있습니다 [2].\n\n## 대안\n- 조금 더 가벼운 무게를 원하면 **앤커 사운드코어 스페이스 원**이 낫고, 브랜드 정식 유통에서 중가 이상 체급을 찾는다면 **보스 QC 헤드폰 2세대**를 검토할 만합니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 배터리 | ANC 켜짐 최대 50시간 / 표준 모드 65시간 | [1] |\n| 고속 충전 | 5분 충전 4시간 | [1] |\n| 국내 판매처 | 앤커코리아 공식몰 정식 유통 | [3] |\n\n## 안전·관리\n- 사용 후 직사광선을 피해 보관합니다.\n- 도로·자전거·운전 중에는 주변 소리를 들을 수 있는 모드나 볼륨으로 씁니다.\n\n## 출처\n- [1] soundcore US 공식 - Space Q45\n- [2] 디시인사이드 QCY 마이너 갤러리 - 4종 비교 후기\n- [3] 앤커코리아 공식몰 - 스페이스 Q45 A3040\n\n가격 기준: 앤커코리아 공식몰(정가 179,900원, 할인가 99,900원), 2026-12-04 확인 (할인가 변동 큼)",
+      "recommendReason": "보급형 예산에서 긴 배터리(ANC 켜짐 50시간)와 5분 급속 충전, 국내 공식몰 정식 유통을 함께 챙기고 싶은 분께 맞습니다. 부드러운 고음과 가벼운 착용감이 우선이라면 다른 모델이 낫습니다.",
+      "sources": [
+        {
+          "title": "soundcore US 공식 - Space Q45 Long-Lasting Noise Cancelling Headphones",
+          "url": "https://us.soundcore.com/products/space-q45-a3040011",
+          "accessedAt": "2026-11-26"
+        },
+        {
+          "title": "디시인사이드 QCY 마이너 갤러리 - H3, H4, 소노플로우, Q45 비교 후기",
+          "url": "https://gall.dcinside.com/mgallery/board/view/?id=qcy&no=18119",
+          "accessedAt": "2026-11-26"
+        },
+        {
+          "title": "앤커코리아 공식몰 - 스페이스 Q45 노이즈캔슬링 무선헤드폰 A3040",
+          "url": "https://ankerkorea.co.kr/product/detail.html?product_no=73",
+          "accessedAt": "2026-12-04"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "ANC 켜짐 50H, 표준 모드 65 hours 및 5분 충전 4 hours 명시",
+          "source": 1,
+          "quote": "Up to 50 hours with ANC on and 65 hours in standard mode. A 5-minute charge gives 4 hours."
+        },
+        {
+          "claim": "디시인사이드 비교 후기에서 4종 중 가장 강력한 노캔과 좋은 음질 언급",
+          "source": 2,
+          "quote": "Q45: 넷중 가장 강력한 노캔, 아쉬운 착용감, 고음이 조금 쏘는 경향, 좋은 음질."
+        },
+        {
+          "claim": "앤커코리아 공식몰 정가 179,900원 및 할인가 99,900원 명시",
+          "source": 3,
+          "quote": "판매가 179,900원 할인가 99,900원"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "앤커코리아 공식몰",
+          "url": "https://ankerkorea.co.kr/product/detail.html?product_no=73"
+        },
+        {
+          "label": "soundcore US 공식",
+          "url": "https://us.soundcore.com/products/space-q45-a3040011"
+        }
+      ]
+    },
+    {
+      "name": "소니 WH-CH720N (Sony WH-CH720N)",
+      "tier": "BUDGET",
+      "priceKrw": null,
+      "specSummary": "최대 35시간 배터리 (소니코리아 공식 페이지 표기)",
+      "description": "## 이 제품을 고르는 이유\n- **소니 입문 라인업의 최대 35시간 배터리**: 한 번 충전으로 최대 35시간 재생을 지원해 장시간 출퇴근·학습용으로 쓰기 무난합니다 [1].\n\n## 사기 전 꼭 걸리는 점\n- **상위기 대비 ANC·드라이버 체급 한계**: 실사용 댓글에서 EQ 조절만으로는 드라이버의 기본 해상력과 ANC 성능 격차를 완전히 채우기 어렵다는 지적이 있습니다 [2].\n- **국내 단품 공식가 미확인**: 소니코리아 공식 스토어 기준 단품 판매가는 확인되지 않았습니다 [1].\n\n## 대안\n- 같은 보급형에서 ANC 강도와 배터리를 더 챙기려면 **앤커 사운드코어 스페이스 Q45**가 낫고, 소니 플래그십 체급의 ANC와 착용감을 원한다면 **소니 WH-1000XM5**로 올라가는 편이 맞습니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 배터리 | 최대 35시간 재생 | [1] |\n\n## 안전·관리\n- 가방 수납 시 눌림을 피하고 건조한 곳에 보관합니다.\n- 도로·자전거·운전 중에는 주변 소리를 들을 수 있는 모드나 볼륨으로 씁니다.\n\n## 출처\n- [1] 소니코리아 공식 - WH-CH720N 제품 소개\n- [2] 레딧 r/headphones - Sony WH-CH720N 실사용 후기\n\n가격 기준: 국내 공식몰 단품 판매가 미확인, 2026-11-26 확인",
+      "recommendReason": "소니 브랜드의 가벼운 입문형 ANC 헤드폰으로 최대 35시간 배터리를 무난하게 쓰고 싶은 분께 맞습니다. 강한 노이즈 캔슬링이나 고해상도 사운드가 목적이라면 상위 모델이 낫습니다.",
+      "sources": [
+        {
+          "title": "소니코리아 공식 - WH-CH720N 제품 소개",
+          "url": "https://www.sony.co.kr/headphones/products/wh-ch720n",
+          "accessedAt": "2026-11-26"
+        },
+        {
+          "title": "레딧 r/headphones - Sony WH-CH720N 실사용 후기 및 평가",
+          "url": "https://www.reddit.com/r/headphones/comments/1rh1u53/i_just_got_my_sony_whch720n_and_here_are_my/",
+          "accessedAt": "2026-11-26"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "소니코리아 공식 페이지 최대 35 hours 배터리 명시",
+          "source": 1,
+          "quote": "with up to 35 hours 0 battery life, you can wear them for longer without needing a break."
+        },
+        {
+          "claim": "레딧 댓글에서 EQ로 드라이버 한계와 ANC 성능 격차를 완전히 덮을 수 없음을 지적",
+          "source": 2,
+          "quote": "Equalizer is important but it doesnt cover the weakness in driver technicalities or even ANC quality"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "소니코리아 공식",
+          "url": "https://www.sony.co.kr/headphones/products/wh-ch720n"
+        }
+      ]
+    },
+    {
+      "name": "소니 WH-1000XM5 (Sony WH-1000XM5)",
+      "tier": "PREMIUM",
+      "priceKrw": 519000,
+      "specSummary": "30mm 드라이버 유닛, 무게 약 250g, 이어패드 내경 63mm / 내부 80mm(실측), 소니코리아 스토어 519,000원",
+      "description": "## 이 제품을 고르는 이유\n- **장시간 착용에 유리한 약 250 g 무게와 넉넉한 이어패드**: 실측 무게가 약 250 g 으로 가볍고, 이어패드 공간(내경 63mm, 내부속부분 80mm)이 보스 QC 울트라보다 여유가 있습니다 [2][3].\n- **무선 입문용으로 검증된 사운드 성향**: 전작 40 mm 에서 30mm 드라이버로 바뀌었지만 소니 특유의 음색을 이어가며 커뮤니티에서도 무선 입문 선택지로 자주 추천됩니다 [2][4].\n\n## 사기 전 꼭 걸리는 점\n- **단점 관련 실사용 정보 부족**: 참고한 측정 리포트와 커뮤니티 비교 글에는 구체적인 단점 지적이 적혀 있지 않아 구매 전 착용 테스트를 해 보는 편이 좋습니다.\n\n## 대안\n- 최신 12개 마이크 노캔과 LC3 코덱이 필요하면 **소니 WH-1000XM6**로 올라갈 수 있고, 휴대성과 보스 특유의 착용감이 우선이라면 **보스 QC 울트라 헤드폰 2세대**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 드라이버 | 30mm 드라이버 (전작 40 mm 대비 축소) | [2] |\n| 무게 | 약 250 g (측정 리포트 기준) | [2] |\n| 이어패드 실측 공간 | 내경 63mm, 내부속부분 80mm | [3] |\n\n## 안전·관리\n- 사용 후 마른 극세사 천으로 표면을 닦고 전용 케이스에 보관합니다.\n- 도로·자전거·운전 중에는 주변 소리를 들을 수 있는 모드나 볼륨으로 씁니다.\n\n## 출처\n- [1] 소니스토어 공식 - WH-1000XM5\n- [2] 퀘이사존 - SONY WH-1000XM5 측정 리포트\n- [3] 퀘이사존 - 보스 QC ULTRA vs 소니 WH-1000XM5 비교\n- [4] 디시인사이드 이어폰, 헤드폰 갤러리 - 무선 헤드폰 의견\n\n가격 기준: 소니스토어 공식 온라인몰(판매가 519,000원), 2026-12-10 확인 (브라우저 직접 확인)",
+      "recommendReason": "처음 고가 무선 ANC 헤드폰을 고르는 분, 오래 써도 부담이 적은 무게(약 250g)를 중시하는 분께 맞습니다.",
+      "sources": [
+        {
+          "title": "소니스토어 공식 - WH-1000XM5 상품페이지",
+          "url": "https://store.sony.co.kr/product-view/104580435",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "퀘이사존 - SONY WH-1000XM5 측정 리포트 (QM깜냥)",
+          "url": "https://quasarzone.com/bbs/qn_report/views/314869",
+          "accessedAt": "2026-11-26"
+        },
+        {
+          "title": "퀘이사존 - 보스 QC ULTRA vs 소니 WH-1000XM5 비교 후기",
+          "url": "https://quasarzone.com/bbs/qf_HiFi/views/9795",
+          "accessedAt": "2026-11-26"
+        },
+        {
+          "title": "디시인사이드 이어폰, 헤드폰 갤러리 - 무선 헤드폰 비교 의견",
+          "url": "https://gall.dcinside.com/board/view/?id=earphone&no=3338281",
+          "accessedAt": "2026-11-26"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "소니스토어 판매가 519,000원 명시 (브라우저 확인)",
+          "source": 1,
+          "quote": "WH-1000XM5 정품등록 특별 혜택! 신세계 상품권 3만원 증정♥ 519,000원"
+        },
+        {
+          "claim": "퀘이사존 측정 리포트에서 무게 약 250 g 명시",
+          "source": 2,
+          "quote": "무게는 약 250 g이라서 오랜 시간 착용하더라도 부담스럽지 않았습니다."
+        },
+        {
+          "claim": "퀘이사존 측정 리포트에서 40 mm에서 30 mm 드라이버 축소 명시",
+          "source": 2,
+          "quote": "드라이버 크기가 40 mm에서 30 mm로 작아졌지만, 소리가 가진 특성은 그대로 이어가는 모습입니다."
+        },
+        {
+          "claim": "퀘이사존 비교 후기에서 소니 XM5(내경 63mm, 내부 80mm) 실측 명시",
+          "source": 3,
+          "quote": "보스QC울트라: 내경 60mm, 내부속부분 75mm 소닉XM5 : 내경 63mm, 내부속부분 80mm"
+        },
+        {
+          "claim": "디시인사이드 이어폰·헤드폰 갤러리에서 무선 입문 시 마크5(WH-1000XM5) 언급",
+          "source": 4,
+          "quote": "처음 입문이면 바로 마크5 사셈"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "소니스토어 공식",
+          "url": "https://store.sony.co.kr/product-view/104580435"
+        }
+      ]
+    },
+    {
+      "name": "젠하이저 모멘텀 4 와이어리스 (Sennheiser MOMENTUM 4 Wireless)",
+      "tier": "MID",
+      "priceKrw": null,
+      "specSummary": "최대 60시간 배터리(공식 제품 페이지), 국내 새 제품 공식 가격 미확인",
+      "description": "## 이 제품을 고르는 이유\n- **최대 60시간 배터리와 무전원 유선 청취**: 한 번 충전으로 최대 60시간 재생되며, 배터리가 닳아도 유선 연결로 음악을 들을 수 있습니다 [1][2].\n- **중립적인 사운드 성향**: 번역 리뷰에서 깨끗하고 중립적인 음악적 사운드와 유효한 ANC 성능을 장점으로 평가받았습니다 [2].\n\n## 사기 전 꼭 걸리는 점\n- **이어컵이 안쪽으로 접히지 않음**: 이어컵 폴딩이 되지 않아 가방 수납 시 부피를 차지하며, 전작 대비 외관 변화에 대한 아쉬움이 언급됩니다 [2].\n- **국내 새 제품 공식 가격 미확인**: 젠하이저 한국 공식몰에서 확인된 페이지는 리퍼비쉬 제품 기준이었습니다.\n\n## 대안\n- 국내 공식몰 정식 판매가와 단독 3년 A/S 보증을 중시한다면 **보스 QC 헤드폰 2세대**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 배터리 사용 시간 | 완전 충전 시 최대 60시간 | [1][2] |\n| 유선 청취 | 배터리 없이 유선 사용 가능 | [2] |\n\n## 안전·관리\n- 이어패드와 헤드밴드 표면의 유분은 사용 후 부드러운 마른 천으로 닦아 보관합니다.\n- 도로·자전거·운전 중에는 주변 소리를 들을 수 있는 모드나 볼륨으로 씁니다.\n\n## 출처\n- [1] 젠하이저 글로벌 공식 한국어 - MOMENTUM 4 무선\n- [2] 클리앙 - 젠하이저 모멘텀4 리뷰 번역 요약\n\n가격 기준: 국내 새 제품 공식 가격은 확인하지 못했습니다. (2026-12-08 확인)",
+      "recommendReason": "최대 60시간의 긴 배터리와 중립적인 사운드, 무전원 유선 청취까지 챙기고 싶은 분께 맞습니다. 작게 접히는 휴대성과 국내 정식 판매가 기준이 중요하다면 보스 QC 시리즈가 낫습니다.",
+      "sources": [
+        {
+          "title": "젠하이저 글로벌 공식 한국어 - MOMENTUM 4 무선",
+          "url": "https://global.sennheiser-hearing.com/ko/products/momentum-4-wireless",
+          "accessedAt": "2026-12-09"
+        },
+        {
+          "title": "클리앙 - 젠하이저 모멘텀4 헤드폰 첫 리뷰 및 VS 소니 WH-1000XM5 (번역 요약)",
+          "url": "https://www.clien.net/service/board/park/17473168",
+          "accessedAt": "2026-12-03"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "젠하이저 글로벌 공식 한국어 페이지 최대 60시간 배터리 명시",
+          "source": 1,
+          "quote": "*완전 충전 시 최대 60시간의 배터리 사용 시간을 제공합니다."
+        },
+        {
+          "claim": "클리앙 번역 리뷰 게시글에서 중립적인 음악적 사운드·60시간 배터리·유효 ANC·무전원 유선 청취 장점 언급",
+          "source": 2,
+          "quote": "+깨끗하고 중립적인 음악적 사운드 +60시간의 배터리 수명 +유효 ANC +유선 청취에는 배터리가 필요하지 않습니다."
+        },
+        {
+          "claim": "클리앙 번역 리뷰 게시글에서 이어컵이 안쪽으로 접히지 않는 단점 언급",
+          "source": 2,
+          "quote": "-전임자의 품격 있는 미학을 버리고 -이어컵이 안쪽으로 접히지 않음"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "젠하이저 글로벌 공식",
+          "url": "https://global.sennheiser-hearing.com/ko/products/momentum-4-wireless"
+        }
+      ]
+    },
+    {
+      "name": "보스 QC 헤드폰 2세대 (Bose QuietComfort Headphones 2nd Gen)",
+      "tier": "MID",
+      "priceKrw": 359000,
+      "specSummary": "보스 QC 라인업 중가형 2세대, 보스 코리아 공식몰 단독 3년 A/S 보증, 공식가 359,000원",
+      "description": "## 이 제품을 고르는 이유\n- **보스 코리아 공식몰 단독 3년 A/S 보증**: 국내 공식몰에서 정식 유통되며 3년 장기 A/S 보증을 받을 수 있습니다 [1].\n- **교체용 이어 쿠션 키트 공급**: 공식몰 라인업에서 별도 이어 쿠션 키트를 판매해 패드 소모 후에도 교체 관리가 가능합니다 [2].\n\n## 사기 전 꼭 걸리는 점\n- **공식몰 세부 스펙 텍스트 미노출**: 보스 코리아 페이지의 상세 사양표가 이미지 위주여서 무게나 연속 재생 시간 수치는 텍스트로 확인되지 않으며, 별도 판매되는 이어 쿠션 키트의 2세대 호환 여부도 구매 전 판매처 확인이 필요합니다 [1][2].\n\n## 대안\n- 울트라 라인업의 최신 플래그십 사양을 원한다면 **보스 QC 울트라 헤드폰 2세대**로 올라갈 수 있습니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 정품 보증 | 공식몰 단독 3년 A/S 보증 | [1] |\n| 소모품 | 이어 쿠션 키트 별도 판매 (호환 확인 필요) | [2] |\n\n## 안전·관리\n- 이어 쿠션 교체 시 2세대 모델 호환 여부를 판매처에 확인합니다 [2].\n- 도로·자전거·운전 중에는 주변 소리를 들을 수 있는 모드나 볼륨으로 씁니다.\n\n## 출처\n- [1] 보스 코리아 공식 온라인 스토어 - QC 헤드폰 2세대\n- [2] 보스 코리아 공식 온라인 스토어 - 헤드폰 라인업\n\n가격 기준: 보스 코리아 공식 온라인 스토어(판매가 359,000원, 변동 가능), 2026-11-26 확인",
+      "recommendReason": "보스 코리아 공식몰 정식 구매와 단독 3년 A/S 보증을 중시하는 중가형 헤드폰 사용자께 맞습니다. 최신 울트라 라인업의 기능이나 구체적인 스펙 수치를 비교하고 싶다면 QC 울트라 2세대가 낫습니다.",
+      "sources": [
+        {
+          "title": "보스 코리아 공식 온라인 스토어 - QC 헤드폰 2세대",
+          "url": "https://www.bose.co.kr/224/?idx=419",
+          "accessedAt": "2026-11-26"
+        },
+        {
+          "title": "보스 코리아 공식 온라인 스토어 - 헤드폰 라인업(QC 1·2세대 및 쿠션 키트)",
+          "url": "https://www.bose.co.kr/HEADPHONES",
+          "accessedAt": "2026-11-26"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "보스 코리아 공식몰 QC 헤드폰 2세대 359,000원 명시",
+          "source": 2,
+          "quote": "보스 QC 헤드폰 2세대 359,000원"
+        },
+        {
+          "claim": "공식몰 단독 3년 A/S 보증 명시",
+          "source": 1,
+          "quote": "공식몰 단독 3년 A/S 보증"
+        },
+        {
+          "claim": "보스 코리아 헤드폰 라인업에서 QC 헤드폰 이어 쿠션 키트 39,000원 명시",
+          "source": 2,
+          "quote": "보스 QC 헤드폰 이어 쿠션 키트 (QC 35, QC45, QC 헤드폰 전용) 39,000원"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "보스 코리아 공식몰",
+          "url": "https://www.bose.co.kr/224/?idx=419"
+        }
+      ]
+    },
+    {
+      "name": "보스 QC 울트라 헤드폰 2세대 (Bose QuietComfort Ultra Headphones 2nd Gen)",
+      "tier": "PREMIUM",
+      "priceKrw": 505000,
+      "specSummary": "최대 30시간 재생, 공식몰 505,000원(정가 519,000원)",
+      "description": "## 이 제품을 고르는 이유\n- **최대 30시간 재생과 착용감·휴대성**: 한 번 충전으로 최대 30시간까지 재생하며, 클리앙 사용기에서도 타사 대비 착용감과 휴대성이 강점으로 꼽혔습니다 [2][3].\n\n## 사기 전 꼭 걸리는 점\n- **전용 앱 UX와 ANC 조절 방식**: 클리앙 후기에서는 보스 뮤직 앱 구동이 다소 굼뜨고, ANC 강도(11단계)를 바꾸려면 새 프로필을 만들어 설정해야 하는 점을 단점으로 지적했습니다 [3].\n\n## 대안\n- 더 넓은 이어패드 내부 공간과 가벼운 실측 무게를 원하면 **소니 WH-1000XM5**가 낫고, 최신 소니 코덱(LC3)까지 원하면 **소니 WH-1000XM6**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 배터리 | 한 번 충전으로 최대 30시간 재생 | [2] |\n| ANC 조절 | 전용 앱 내 11단계 조절 (프로필 설정 필요) | [3] |\n\n## 안전·관리\n- 이어패드는 땀 노출 후 마른 천으로 닦아 보관합니다.\n- 도로·자전거·운전 중에는 주변 소리를 들을 수 있는 모드나 볼륨으로 씁니다.\n\n## 출처\n- [1] 보스 코리아 공식 온라인 스토어 - QC 울트라 헤드폰 2세대\n- [2] 보스 코리아 공식 새소식 - QC 울트라 헤드폰 2세대 출시\n- [3] 클리앙 - 보스 QC 울트라 헤드폰 간단사용기\n\n가격 기준: 보스 코리아 공식 온라인 스토어(정가 519,000원, 행사가 505,000원), 2026-12-10 확인 (행사가 변동 큼)",
+      "recommendReason": "최대 30시간 재생 시간과 보스 특유의 편안한 착용감·휴대성을 중시하는 프리미엄 헤드폰 사용자께 맞습니다. 전용 앱의 세밀한 조작감이나 소니 코덱(LDAC·LC3)이 중요하다면 소니 라인업이 낫습니다.",
+      "sources": [
+        {
+          "title": "보스 코리아 공식 온라인 스토어 - QC 울트라 헤드폰 2세대",
+          "url": "https://www.bose.co.kr/shop_view/?idx=282",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "보스 코리아 공식 새소식 - QC 울트라 헤드폰 2세대 출시",
+          "url": "https://www.bose.co.kr/NEWS/?bmode=view&idx=168262683",
+          "accessedAt": "2026-11-26"
+        },
+        {
+          "title": "클리앙 - 보스 QC 울트라 헤드폰 간단사용기",
+          "url": "https://www.clien.net/service/board/use/18380968",
+          "accessedAt": "2026-11-26"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "보스 코리아 공식몰 정가 519,000원, 행사가 505,000원 명시",
+          "source": 1,
+          "quote": "보스 QC 울트라 헤드폰 2세대 519,000원 3% 505,000원"
+        },
+        {
+          "claim": "보스 코리아 공식 출시 안내에서 최대 30시간 재생 명시",
+          "source": 2,
+          "quote": "한 번 충전으로 최대 30시간까지"
+        },
+        {
+          "claim": "클리앙 사용자 후기에서 타사 대비 착용감과 휴대성을 강점으로 언급",
+          "source": 3,
+          "quote": "타사대비 압도적인건 착용감 휴대성 아닐까하네요"
+        },
+        {
+          "claim": "클리앙 사용자 후기에서 보스 뮤직 앱의 굼뜬 구동감과 프로필 기반 ANC 조절 불편 지적",
+          "source": 3,
+          "quote": "보스뮤직 앱은 여전히 좀 굼뜬 느낌입니다 노캔조절도 11단계까지 가능은 한데 새로 프로필을 만들어서 그 안에서 설정해야합니다"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "보스 코리아 공식몰",
+          "url": "https://www.bose.co.kr/shop_view/?idx=282"
+        }
+      ]
+    },
+    {
+      "name": "소니 WH-1000XM6 (Sony WH-1000XM6)",
+      "tier": "PREMIUM",
+      "priceKrw": 619000,
+      "specSummary": "12개 마이크, SBC/AAC/LDAC/LC3 코덱, 최대 30시간(NC 켜짐), 공식몰 619,000원",
+      "description": "## 이 제품을 고르는 이유\n- **12개 마이크 노캔과 LC3·LDAC 코덱**: 전작 대비 4개 늘어난 총 12개의 마이크로 소음을 제어하며 SBC·AAC·LDAC·LC3 코덱을 지원합니다 [1].\n- **최대 30시간(NC 켜짐) / 40시간(NC 꺼짐) 배터리**: 노이즈 캔슬링을 켠 상태에서도 최대 30시간 연속 재생됩니다 [1].\n\n## 사기 전 꼭 걸리는 점\n- **이어패드 밀착감**: 레딧 실사용 리뷰에서는 이어패드가 귀에 바짝 닿아 아프지는 않지만 다소 답답하게(cramped) 느껴진다는 의견이 있습니다 [2].\n\n## 대안\n- 이어패드 내부 공간 여유와 가벼운 착용감을 원하면 **소니 WH-1000XM5**가 낫고, 보스 특유의 착용감·휴대성을 선호하면 **보스 QC 울트라 헤드폰 2세대**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 노이즈 캔슬링 | 총 12개 마이크 | [1] |\n| 코덱 | SBC, AAC, LDAC, LC3 | [1] |\n| 배터리 | 최대 30시간(NC 켜짐) / 최대 40시간(NC 꺼짐) | [1] |\n\n## 안전·관리\n- 전용 케이스에 수납해 보관합니다.\n- 도로·자전거·운전 중에는 주변 소리를 들을 수 있는 모드나 볼륨으로 씁니다.\n\n## 출처\n- [1] 소니스토어 공식 - WH-1000XM6\n- [2] 레딧 r/headphones - Sony WH-1000XM6 실사용 리뷰\n\n가격 기준: 소니스토어 공식 온라인몰(판매가 619,000원), 2026-12-10 확인 (브라우저 직접 확인)",
+      "recommendReason": "12개 마이크 기반의 최신 노이즈 캔슬링과 LDAC·LC3 코덱, 최대 30시간(NC 켜짐) 배터리를 모두 원하는 분께 맞습니다. 귀에 바짝 닿는 이어패드 밀착감이 부담스럽다면 XM5나 보스 제품이 낫습니다.",
+      "sources": [
+        {
+          "title": "소니스토어 공식 - WH-1000XM6 상품페이지 및 상세 사양",
+          "url": "https://store.sony.co.kr/product-view/132550578",
+          "accessedAt": "2026-12-10"
+        },
+        {
+          "title": "레딧 r/headphones - Sony WH-1000XM6 실사용 리뷰",
+          "url": "https://www.reddit.com/r/headphones/comments/1lk3acs/my_thoughts_on_the_sony_wh1000xm6/",
+          "accessedAt": "2026-11-26"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "소니스토어 판매가 619,000원 명시 (브라우저 확인)",
+          "source": 1,
+          "quote": "WH-1000XM6 샌드 핑크 619,000원"
+        },
+        {
+          "claim": "12개의 마이크 기반 노이즈 캔슬링 명시",
+          "source": 1,
+          "quote": "새롭게 선보이는 WH-1000XM6는 전작 대비 4개 늘어난 총 12개의 마이크로"
+        },
+        {
+          "claim": "배터리 최대 30시간(NC 켜짐) / 최대 40시간(NC 꺼짐) 명시",
+          "source": 1,
+          "quote": "최대 30시간(NC 켜짐) / 최대 40시간(NC 꺼짐)"
+        },
+        {
+          "claim": "SBC, AAC, LDAC, LC3 코덱 명시",
+          "source": 1,
+          "quote": "SBC, AAC, LDAC, LC3"
+        },
+        {
+          "claim": "레딧 리뷰에서 이어패드 밀착감 언급",
+          "source": 2,
+          "quote": "But the earpads sit really close to your ears. Not painful, just... cramped."
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "소니스토어 공식",
+          "url": "https://store.sony.co.kr/product-view/132550578"
+        }
+      ]
+    },
+    {
+      "name": "애플 에어팟 맥스 2 (Apple AirPods Max 2)",
+      "tier": "PREMIUM",
+      "priceKrw": 849000,
+      "specSummary": "무손실 오디오 및 초저지연 오디오, 무게 386.2g, ANC 최대 20시간, Bluetooth 5.3, 애플 공식가 849,000원",
+      "description": "## 이 제품을 고르는 이유\n- **무손실 오디오와 초저지연 오디오 지원**: 애플 공식 사양에 무손실 오디오 및 초저지연 오디오, Bluetooth 5.3 무선 기술이 명시되어 있습니다 [1].\n- **20시간 ANC 청취와 5분 급속 충전**: 한 번 충전으로 ANC 최대 20시간 청취가 가능하고 5분 충전 시 약 1.5시간 청취할 수 있습니다 [1].\n\n## 사기 전 꼭 걸리는 점\n- **무거운 386.2g 본체 무게**: 본체만 386.2g 이며 Smart Case(134.5g)를 더하면 더 무거워, **소니 WH-1000XM5**나 **스페이스 원**보다 휴대·착용 무게 부담이 큽니다 [1].\n\n## 대안\n- 더 가벼운 무게와 더 긴 배터리 사용 시간을 원하면 **소니 WH-1000XM5** 또는 **보스 QC 울트라 헤드폰 2세대**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 오디오 | 무손실 오디오 및 초저지연 오디오 | [1] |\n| 배터리 / 충전 | ANC 최대 20시간 / 5분 충전 약 1.5시간 | [1] |\n| 무게 / 무선 | 386.2g (Smart Case 134.5g) / Bluetooth 5.3 | [1] |\n\n## 안전·관리\n- 이어컵끼리 부딪혀 흠집이 나지 않도록 보관에 주의합니다.\n- 도로·자전거·운전 중에는 주변 소리를 들을 수 있는 모드나 볼륨으로 씁니다.\n\n## 출처\n- [1] Apple (KR) 공식 - AirPods Max 2 제품 사양\n- [2] Apple (KR) 공식 스토어 - AirPods Max 2 구입하기\n\n가격 기준: Apple 한국 공식 스토어(판매가 849,000원), 2026-12-01 확인",
+      "recommendReason": "애플 공식 스토어에서 무손실·초저지연 오디오 사양을 갖춘 애플 생태계 오버이어 헤드폰을 찾는 분께 맞습니다. 가벼운 무게와 30시간 이상 배터리가 중요하다면 소니나 보스 플래그십이 낫습니다.",
+      "sources": [
+        {
+          "title": "Apple (KR) 공식 - AirPods Max 2 제품 사양",
+          "url": "https://www.apple.com/kr/airpods-max/specs/",
+          "accessedAt": "2026-11-26"
+        },
+        {
+          "title": "Apple (KR) 공식 스토어 - AirPods Max 2 구입하기",
+          "url": "https://www.apple.com/kr/shop/buy-airpods/airpods-max",
+          "accessedAt": "2026-12-01"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "무게 386.2g, Smart Case 134.5g 명시",
+          "source": 1,
+          "quote": "무게: 386.2g Smart Case 무게: 134.5g"
+        },
+        {
+          "claim": "ANC 상태로 최대 20시간 청취, 5분 충전 약 1.5시간 청취 명시",
+          "source": 1,
+          "quote": "한 번 충전 시 액티브 노이즈 캔슬링 상태로 최대 20시간 청취 가능 12 5분 충전 시 약 1.5시간 청취"
+        },
+        {
+          "claim": "Bluetooth 5.3 명시",
+          "source": 1,
+          "quote": "Bluetooth 5.3 무선 기술"
+        },
+        {
+          "claim": "무손실 오디오 및 초저지연 오디오 명시",
+          "source": 1,
+          "quote": "무손실 오디오 및 초저지연 오디오"
+        },
+        {
+          "claim": "Apple 한국 공식 스토어 가격 ₩849,000 명시",
+          "source": 2,
+          "quote": "AirPods Max 2 구입하기 퍼플 ₩849,000"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "Apple (KR) 공식 스토어",
+          "url": "https://www.apple.com/kr/shop/buy-airpods/airpods-max"
+        }
+      ]
+    }
+  ]
+}

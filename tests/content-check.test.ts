@@ -130,6 +130,15 @@ describe('checkContent', () => {
     expect(run([item()], '없는 갤러리').some((i) => i.level === 'error')).toBe(true);
   });
 
+  it('본문 "40시간" 은 영문 인용 "40H"·"40 hours" 로 뒷받침된다(단위 정규화, 2026-12-13 안티 제안)', () => {
+    const w = (quote: string) =>
+      run([item({ description: '- 최대 40시간 재생\n' + '가'.repeat(250), evidence: [{ claim: '배터리 사양 표기', source: 1, quote }] })])
+        .filter((i) => i.level === 'warn').map((i) => i.msg).join();
+    expect(w('Playtime: up to 40H with ANC off')).not.toContain('인용문에 없');
+    expect(w('Playtime: up to 40 hours with ANC off')).not.toContain('인용문에 없');
+    expect(w('Playtime: up to 30 hours with ANC off')).toContain('인용문에 없');
+  });
+
   it('evidence 는 선택이지만 있으면 형식과 출처 번호를 검사한다', () => {
     expect(errors([item({ evidence: [{ claim: '무게 0.89kg', source: 1, quote: '결합 무게 0.89kg' }] })])).toEqual([]);
     const bad = errors([item({ evidence: [{ claim: '', source: 3, quote: '' }] })]).join('|');
@@ -167,7 +176,7 @@ describe('checkContent', () => {
     const d = { description: '가'.repeat(250) + ' 최대 밝기 800루멘, IP54 방진방수를 지원합니다.', sources: item().sources };
     const msg = run([item({ ...d, evidence: [{ claim: '제품명', source: 1, quote: 'Claymore 3Face mini lantern page' }] })])
       .filter((i) => i.level === 'warn').map((i) => i.msg).join();
-    expect(msg).toContain('800루멘');
+    expect(msg).toContain('800lm'); // 루멘·lm 은 같은 단위로 정규화해 보고
     expect(msg).toContain('ip54');
     const ok = run([item({ ...d, evidence: [{ claim: '밝기', source: 1, quote: '최대 밝기 800루멘 / IP54 방진방수 지원' }] })]);
     expect(ok.filter((i) => i.level === 'warn' && i.msg.includes('수치'))).toEqual([]);
