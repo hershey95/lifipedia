@@ -16,5 +16,5 @@
 - 롱폼 10트랙 (`00_intro.wav` ~ `09_closing.wav`) + 숏폼 2트랙 (`short_00_intro.wav`, `short_01_body.wav`)
 
 ## 4. 타임라인 & 최종 렌더링 산출물
-- `popup-tents-3way-longform.fcpxml` → `popup-tents-3way-longform.mp4` (`3840×2160` 30fps, `350.83s`, `326.1MB`)
+- `popup-tents-3way-longform.fcpxml` → `popup-tents-3way-longform.mp4` (`3840×2160` 30fps, `345.50s`, `319.4MB`)
 - `popup-tents-3way-shortform.fcpxml` → `popup-tents-3way-shortform.mp4` (`1080×1920` 30fps, `48.20s`, `12.2MB`)

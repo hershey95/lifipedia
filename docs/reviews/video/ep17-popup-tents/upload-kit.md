@@ -1,6 +1,6 @@
 # Ep17 · 원터치 팝업·피크닉 텐트 5종 비교 — 유튜브 업로드 키트
 
-> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/popup-tents/popup-tents-3way-longform.mp4` (4K `3840×2160`, 5분 50초) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/popup-tents/popup-tents-3way-shortform.mp4` (`1080×1920`, 48.2초)
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/popup-tents/popup-tents-3way-longform.mp4` (4K `3840×2160`, 5분 45초) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/popup-tents/popup-tents-3way-shortform.mp4` (`1080×1920`, 48.2초)
 
 ---
 
@@ -23,11 +23,11 @@ Lifipedia 문서(2026-12-14 조회)에 정리된 원터치 팝업·피크닉 텐
 0:00 인트로 · 그늘막 vs 팝업 텐트 유형 구분
 0:56 비교 기준 3가지
 1:20 저가 대표 — 아이두젠 패스트캠프 오페라반타 플러스 [그늘막·쉐이드]
-2:03 중가 대표 — 코베아 팝허브 원터치 팝업 텐트 [원터치 팝업 텐트]
-2:51 고가 대표 — 코베아 와우 패밀리 골드 원터치 텐트 [원터치 팝업 텐트]
-3:34 같은 유형 대안 2종 (스노우라인 오토 쉐이드 · 원터치 피크닉 텐트)
-4:21 사용 전 안전 안내 (난연 FR·사용 계절·내수압 확인)
-5:05 5종 최종 비교표 & 마무리
+1:59 중가 대표 — 코베아 팝허브 원터치 팝업 텐트 [원터치 팝업 텐트]
+2:47 고가 대표 — 코베아 와우 패밀리 골드 원터치 텐트 [원터치 팝업 텐트]
+3:30 같은 유형 대안 2종 (스노우라인 오토 쉐이드 · 원터치 피크닉 텐트)
+4:17 사용 전 안전 안내 (난연 FR·사용 계절·내수압 확인)
+5:01 5종 최종 비교표 & 마무리
 
 📌 본 영상 확인 가격 (2026-12-14 조회 기준, 판매처별 변동 가능)
 [그늘막·쉐이드 유형]

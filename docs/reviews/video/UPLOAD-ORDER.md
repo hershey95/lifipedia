@@ -1,6 +1,6 @@
-# Lifipedia 15편 유튜브 업로드 순서·일정 추천표 (`UPLOAD-ORDER.md`)
+# Lifipedia 18편 유튜브 업로드 순서·일정 추천표 (`UPLOAD-ORDER.md`)
 
-> **작성 기준일**: 2026-12-14 (동계 시즌 진입 · 12월 중순 기준)  
+> **작성 기준일**: 2026-12-14 (동계 시즌 진입 · Ep16~Ep18 반영)  
 > **미디어 루트**: `/Users/macmini/Movies/lifipedia-video-assets/`  
 > **문서 루트**: `/Users/macmini/Lifipedia-video/docs/reviews/video/`
 
@@ -8,12 +8,12 @@
 
 ## 1. 편성 선정 기준 3가지
 
-1. **조회 가능성 (검색 수요·클릭 매력)**  
-   - 연말 시즌 IT 선물·실수요(노이즈캔슬링 헤드폰·무선 이어폰)와 겨울 차박·동계 캠핑 핵심 장비(차박 매트·고화력 버너·고광량 랜턴·휴대용 전원)를 앞쪽에 배치해 초기 유입을 확보합니다.
-2. **시즌 적합도 (12월 중순 동계 → 초봄 전환)**  
-   - 1~3주차(동계 절정)에는 매트·버너·랜턴·파워뱅크·침낭 + 겨울용 헤드폰을 집중 편성하고, 4~5주차 오토캠핑 릴렉스 체어·코펠·롤 테이블을 거쳐 6~8주차(초봄 준비기)에 백패킹 매트·버너·초경량 체어·피크닉 테이블·패밀리 돔 텐트로 자연스럽게 전환합니다.
+1. **조회 가능성 (검색 수요·실사용 맥락)**  
+   - 연말·동계 실수요(차박·자충 매트, 노이즈캔슬링 헤드폰, 고화력 버너, 고광량 랜턴, 자취방 1인용 온열매트)를 1~3주차 앞쪽에 배치해 초기 유입과 카테고리 폭을 함께 확보합니다.
+2. **시즌 적합도 (12월 중순 동계 → 초봄·피크닉 전환)**  
+   - 1~4주차(동계 절정)에는 매트·버너·랜턴·자취 온열매트·다운 침낭·파워뱅크 + 겨울용 IT를 편성하고, 5~7주차 오토캠핑 의자·코펠·롤 테이블·백패킹 매트를 거쳐 7~9주차에 돔 텐트·3계절 합성 침낭·피크닉 테이블·원터치 팝업 텐트로 봄 시즌에 맞춰 전환합니다.
 3. **반복 느낌 방지 (동일·인접 카테고리 분산)**  
-   - 같은 군(매트·오디오·버너·의자·테이블)이나 인접 주제가 연달아 나오지 않도록 최소 **4~10편 간격**으로 교차 배치합니다. (예: 2번째 편에 IT 헤드폰을 넣어 초반 캠핑 연속 인상을 차단)
+   - 같은 군(매트·오디오·버너·침낭·의자·테이블·텐트)이나 인접 주제가 연달아 나오지 않도록 최소 **4편 이상 간격**으로 교차 배치합니다.
 
 ---
 
@@ -29,7 +29,7 @@
 
 ---
 
-## 3. 전체 15편 권장 업로드 순서·일정표 (주 2회 기준, 약 7.5주)
+## 3. 전체 18편 권장 업로드 순서·일정표 (주 2회 기준, 9주)
 
 - **발행 리듬**: 매주 **화·금 롱폼 공개**, 각각 24시간 뒤(**수·토**) 짝꿍 **숏폼 공개** 권장 (숏폼 고정 댓글·관련 동영상으로 롱폼 연결).
 
@@ -39,34 +39,39 @@
 | 2 | 1주차 금 | **Ep4** | 노이즈캔슬링 헤드폰 | `headphones/headphones-3way-longform.mp4` (4K, 247.07s, 229.5MB) | `headphones-3way-shortform.mp4` (54.80s) | `ep4-headphones/upload-kit.md` | 겨울·연말 IT 교차 |
 | 3 | 2주차 화 | **Ep13** | 해바라기·고화력 버너 | `sunflower-burners/sunflower-burners-3way-longform.mp4` (4K, 286.97s, 213.2MB) | `sunflower-burners-3way-shortform.mp4` (58.33s) | `ep13-sunflower-burners/upload-kit.md` | 동계 조리·액출 |
 | 4 | 2주차 금 | **Ep2** | 고광량 메인 캠핑 랜턴 | `camping-lantern/camping-lantern-3way-longform.mp4` (4K, 189.13s, 134.1MB) | `camping-lantern-3way-shortform.mp4` (57.50s) | `ep2-lantern/upload-kit.md` | 동계 조명(긴 밤) |
-| 5 | 3주차 화 | **Ep1** | 캠핑·차박 휴대용 전원 | `camping-power/camping-power-3way-longform.mp4` (1080p, 210.91s, 71.5MB) | `camping-power-3way-shortform-v3.mp4` (59.18s) | `upload-kit.md` | 동계 전기장판·차박 전력 |
+| 5 | 3주차 화 | **Ep18** | 자취방 1인용 탄소·전기 온열매트 | `carbon-electric-mats/carbon-electric-mats-3way-longform.mp4` (4K, 343.27s, 343.7MB) | `carbon-electric-mats-3way-shortform.mp4` (50.17s) | `ep18-carbon-electric-mats/upload-kit.md` | 20대 자취·독립 동계 난방 (Ep15와 4편 간격) |
 | 6 | 3주차 금 | **Ep8** | 다운 백패킹 침낭 | `sleeping-bags/sleeping-bags-3way-longform.mp4` (4K, 231.00s, 204.3MB) | `sleeping-bags-3way-shortform.mp4` (55.80s) | `ep8-sleeping-bags/upload-kit.md` | 동계 보온 *(개정 시 반영 확인)* |
-| 7 | 4주차 화 | **Ep3** | 무선 노이즈캔슬링 이어폰 | `earbuds/earbuds-3way-longform.mp4` (4K, 231.57s, 208.3MB) | `earbuds-3way-shortform.mp4` (71.80s) | `ep3-earbuds/upload-kit.md` | 상시 고검색 IT (Ep4와 5편 간격) |
-| 8 | 4주차 금 | **Ep10** | 오토캠핑 릴렉스 체어 | `relax-chairs/relax-chairs-3way-longform.mp4` (4K, 286.23s, 208.0MB) | `relax-chairs-3way-shortform.mp4` (58.57s) | `ep10-relax-chairs/upload-kit.md` | 오토캠핑 의자 |
-| 9 | 5주차 화 | **Ep14** | 캠핑 코펠·취사도구 | `cookware/cookware-3way-longform.mp4` (4K, 304.97s, 220.7MB) | `cookware-3way-shortform.mp4` (55.93s) | `ep14-cookware/upload-kit.md` | 조리·식기 (Ep13과 6편 간격) |
-| 10 | 5주차 금 | **Ep11** | 알루미늄 롤 테이블 | `roll-tables/roll-tables-3way-longform.mp4` (4K, 310.07s, 227.9MB) | `roll-tables-3way-shortform.mp4` (54.50s) | `ep11-roll-tables/upload-kit.md` | 오토캠핑 테이블 |
-| 11 | 6주차 화 | **Ep7** | 경량 백패킹 에어 매트리스 | `air-pads/air-pads-3way-longform.mp4` (4K, 230.50s, 190.9MB) | `air-pads-3way-shortform.mp4` (59.10s) | `ep7-air-pads/upload-kit.md` | 백패킹 수면 (Ep15와 10편 간격) |
-| 12 | 6주차 금 | **Ep6** | 백패킹 소형 버너 | `stoves/stoves-3way-longform.mp4` (4K, 215.60s, 163.4MB) | `stoves-3way-shortform.mp4` (59.13s) | `ep6-stoves/upload-kit.md` | 백패킹 화기 (Ep13과 9편 간격) |
-| 13 | 7주차 화 | **Ep5** | 초경량 패킹 폴딩 체어 | `camping-chairs/chairs-3way-longform.mp4` (4K, 218.77s, 179.9MB) | `camping-chairs-3way-shortform.mp4` (56.50s) | `ep5-chairs/upload-kit.md` | 백패킹 의자 (Ep10과 5편 간격) |
-| 14 | 7주차 금 | **Ep12** | 경량 접이식·피크닉 테이블 | `compact-tables/compact-tables-3way-longform.mp4` (4K, 307.80s, 217.4MB) | `compact-tables-3way-shortform.mp4` (56.77s) | `ep12-compact-tables/upload-kit.md` | 피크닉·테이블 (Ep11과 4편 간격) |
-| 15 | 8주차 화 | **Ep9** | 3~4인 오토캠핑 돔 텐트 | `family-tents/family-tents-3way-longform.mp4` (4K, 223.00s, 160.5MB) | `family-tents-3way-shortform.mp4` (56.33s) | `ep9-family-tents/upload-kit.md` | 초봄 시즌 개막 선점 |
+| 7 | 4주차 화 | **Ep1** | 캠핑·차박 휴대용 전원 | `camping-power/camping-power-3way-longform.mp4` (1080p, 210.91s, 71.5MB) | `camping-power-3way-shortform-v3.mp4` (59.18s) | `upload-kit.md` | 동계 차박 전력 |
+| 8 | 4주차 금 | **Ep3** | 무선 노이즈캔슬링 이어폰 | `earbuds/earbuds-3way-longform.mp4` (4K, 231.57s, 208.3MB) | `earbuds-3way-shortform.mp4` (71.80s) | `ep3-earbuds/upload-kit.md` | 상시 IT (Ep4와 6편 간격) |
+| 9 | 5주차 화 | **Ep10** | 오토캠핑 릴렉스 체어 | `relax-chairs/relax-chairs-3way-longform.mp4` (4K, 286.23s, 208.0MB) | `relax-chairs-3way-shortform.mp4` (58.57s) | `ep10-relax-chairs/upload-kit.md` | 오토캠핑 의자 |
+| 10 | 5주차 금 | **Ep14** | 캠핑 코펠·취사도구 | `cookware/cookware-3way-longform.mp4` (4K, 304.97s, 220.7MB) | `cookware-3way-shortform.mp4` (55.93s) | `ep14-cookware/upload-kit.md` | 조리·식기 (Ep13과 7편 간격) |
+| 11 | 6주차 화 | **Ep11** | 알루미늄 롤 테이블 | `roll-tables/roll-tables-3way-longform.mp4` (4K, 310.07s, 227.9MB) | `roll-tables-3way-shortform.mp4` (54.50s) | `ep11-roll-tables/upload-kit.md` | 오토캠핑 테이블 |
+| 12 | 6주차 금 | **Ep7** | 경량 백패킹 에어 매트리스 | `air-pads/air-pads-3way-longform.mp4` (4K, 230.50s, 190.9MB) | `air-pads-3way-shortform.mp4` (59.10s) | `ep7-air-pads/upload-kit.md` | 백패킹 수면 (Ep18과 7편 간격) |
+| 13 | 7주차 화 | **Ep9** | 3~4인 오토캠핑 돔 텐트 | `family-tents/family-tents-3way-longform.mp4` (4K, 223.00s, 160.5MB) | `family-tents-3way-shortform.mp4` (56.33s) | `ep9-family-tents/upload-kit.md` | 초봄 가족 캠핑 선점 |
+| 14 | 7주차 금 | **Ep6** | 백패킹 소형 버너 | `stoves/stoves-3way-longform.mp4` (4K, 215.60s, 163.4MB) | `stoves-3way-shortform.mp4` (59.13s) | `ep6-stoves/upload-kit.md` | 백패킹 화기 (Ep13과 11편, Ep14와 4편 간격) |
+| 15 | 8주차 화 | **Ep5** | 초경량 패킹 폴딩 체어 | `camping-chairs/chairs-3way-longform.mp4` (4K, 218.77s, 179.9MB) | `camping-chairs-3way-shortform.mp4` (56.50s) | `ep5-chairs/upload-kit.md` | 백패킹 의자 (Ep10과 6편 간격) |
+| 16 | 8주차 금 | **Ep16** | 3계절 합성 사각 침낭 | `synthetic-sleeping-bags/synthetic-sleeping-bags-3way-longform.mp4` (4K, 342.07s, 261.8MB) | `synthetic-sleeping-bags-3way-shortform.mp4` (55.37s) | `ep16-synthetic-sleeping-bags/upload-kit.md` | 봄·가을 차박·사각 침낭 (Ep8과 10편 간격) |
+| 17 | 9주차 화 | **Ep12** | 경량 접이식·피크닉 테이블 | `compact-tables/compact-tables-3way-longform.mp4` (4K, 307.80s, 217.4MB) | `compact-tables-3way-shortform.mp4` (56.77s) | `ep12-compact-tables/upload-kit.md` | 피크닉·테이블 (Ep11과 6편 간격) |
+| 18 | 9주차 금 | **Ep17** | 원터치 팝업·피크닉 텐트 | `popup-tents/popup-tents-3way-longform.mp4` (4K, 345.50s, 319.4MB) | `popup-tents-3way-shortform.mp4` (48.20s) | `ep17-popup-tents/upload-kit.md` | 봄 나들이 그늘막·팝업 (Ep9와 5편 간격) |
 
 ---
 
 ## 4. 카테고리 간격 검증표 & 운영 체크포인트
 
-### 카테고리 간격 검증
+### 카테고리 간격 검증 (전 구간 4편 이상 확보)
 | 카테고리 군 | 편성 위치 (순번) | 간격 |
 |---|---|---|
-| 매트 | Ep15(1번) ↔ Ep7(11번) | **10편** |
-| 버너 | Ep13(3번) ↔ Ep6(12번) | **9편** |
-| 조리 연계 (버너 ↔ 코펠) | Ep13(3번) ↔ Ep14(9번) | **6편** |
-| 오디오 (IT) | Ep4(2번) ↔ Ep3(7번) | **5편** |
-| 의자 | Ep10(8번) ↔ Ep5(13번) | **5편** |
-| 테이블 | Ep11(10번) ↔ Ep12(14번) | **4편** |
+| 매트 | Ep15(1번) ↔ Ep18(5번) ↔ Ep7(12번) | **4편 / 7편** |
+| 오디오 (IT) | Ep4(2번) ↔ Ep3(8번) | **6편** |
+| 버너 | Ep13(3번) ↔ Ep6(14번) | **11편** |
+| 조리 연계 (버너 ↔ 코펠) | Ep13(3번) ↔ Ep14(10번) ↔ Ep6(14번) | **7편 / 4편** |
+| 침낭 | Ep8(6번) ↔ Ep16(16번) | **10편** |
+| 의자 | Ep10(9번) ↔ Ep5(15번) | **6편** |
+| 테이블 | Ep11(11번) ↔ Ep12(17번) | **6편** |
+| 텐트 | Ep9(13번) ↔ Ep17(18번) | **5편** |
 
 ### 발행 전 체크사항
 - **Ep8 (다운 백패킹 침낭)**: 3주차 금 공개 전, 안티-정기가 진행 중인 침낭 문서 개정안이 반영되면 가격·스펙 변경 여부에 따라 재렌더링 여부를 결정합니다.
 - **Ep1 (휴대용 전원)**: 롱폼은 `camping-power-3way-longform.mp4`(1080p, `210.91s`), 숏폼은 `camping-power-3way-shortform-v3.mp4`(`59.18s`)를 업로드해야 합니다(`v2`/`v3` 롱폼 혼동 금지).
 - **Ep3 (무선 이어폰) 숏폼**: `71.80s`로 유튜브 쇼츠(최대 3분 지원 기준)에는 업로드 가능하나, 60초 미만 플랫폼 동시 활용이 필요할 경우 추후 컷을 권장합니다.
-- **후속 편(Ep16+) 편성 슬롯**: 팝업 텐트 신규 문서가 추가되어 Ep16을 제작하면 **8주차 금**(Ep9 돔 텐트 다음 주 또는 피크닉 테이블 이후, 봄 나들이 시즌 직전)에 배치해 텐트·피크닉 수요를 잇는 것을 권장합니다.
+- **후속 편(Ep19+ 동계 보온병)**: 제작 완료 시 겨울 시즌인 **2~4주차 금·화 슬롯** 또는 Ep2/Ep1 이후 주간에 우선 배치를 검토합니다.

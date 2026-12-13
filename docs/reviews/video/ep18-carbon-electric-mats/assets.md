@@ -16,5 +16,5 @@
 - 롱폼 10트랙 (`00_intro.wav` ~ `09_closing.wav`) + 숏폼 2트랙 (`short_00_intro.wav`, `short_01_body.wav`)
 
 ## 4. 타임라인 & 최종 렌더링 산출물
-- `carbon-electric-mats-3way-longform.fcpxml` → `carbon-electric-mats-3way-longform.mp4` (`3840×2160` 30fps, `348.70s`, `349.7MB`)
+- `carbon-electric-mats-3way-longform.fcpxml` → `carbon-electric-mats-3way-longform.mp4` (`3840×2160` 30fps, `343.27s`, `343.7MB`)
 - `carbon-electric-mats-3way-shortform.fcpxml` → `carbon-electric-mats-3way-shortform.mp4` (`1080×1920` 30fps, `50.17s`, `17.1MB`)
