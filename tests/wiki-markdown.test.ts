@@ -95,3 +95,17 @@ describe('extractWikiLinks', () => {
     expect(extractWikiLinks(`[[${'가'.repeat(81)}]]`)).toEqual([]);
   });
 });
+
+describe('출처 각주 (W52 S-2a)', () => {
+  it('#src-n 링크는 <sup> 와 aria-label="출처 n"', () => {
+    const out = html('본문 [1](#src-1)');
+    expect(out).toContain('<sup>');
+    expect(out).toContain('aria-label="출처 1"');
+    expect(out).toContain('href="#src-1"');
+  });
+  it('일반 앵커는 sup 없이 그대로', () => {
+    const out = html('[위로](#top)');
+    expect(out).not.toContain('<sup>');
+    expect(out).toContain('href="#top"');
+  });
+});

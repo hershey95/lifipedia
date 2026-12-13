@@ -30,6 +30,13 @@ export function parseSources(json: unknown): ItemSource[] {
     .slice(0, SOURCE_RULES.MAX_SOURCES);
 }
 
+/** 본문의 `## 출처` 절(줄 머리). 토막 판정(upkeep.ts)과 같은 기준. */
+export const SOURCE_SECTION = /^#{2,3}\s*출처\s*$/m;
+
+/** "출처가 없습니다" 안내: 출처 0개이고 본문 출처 절도 없을 때만(가져온 문서는 대개 본문 절이 있다). */
+export const showNoSourcesNotice = (sources: ItemSource[], description: string) =>
+  sources.length === 0 && !SOURCE_SECTION.test(description);
+
 const CODE_SPLIT = /(```[\s\S]*?```|`[^`\n]*`)/g; // markdown.ts wikiLinksToMarkdown 과 같은 방식
 
 /** 본문의 `[^n]` 을 `[n](#src-n)` 으로. 1 ≤ n ≤ count 만 바꾸고 코드 블록은 건드리지 않는다. */

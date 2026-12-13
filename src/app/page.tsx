@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { prisma } from '@/lib/db';
 import { computeMomentum } from '@/lib/ranking';
 import { TierBadge } from '@/components/TierBadge';
-import { WikiTextRenderer } from '@/components/WikiLink';
+import { WikiMarkdown } from '@/components/WikiMarkdown';
 import { AdSlot } from '@/components/AdSlot';
 
 export const dynamic = 'force-dynamic';
@@ -137,7 +137,7 @@ export default async function HomePage() {
                   {item.name}
                 </Link>
                 <div className="text-sm text-fg-muted line-clamp-3">
-                  <WikiTextRenderer text={item.description} />
+                  <WikiMarkdown source={item.description} ids={false} />
                 </div>
                 <Link href={`/theme/${item.theme.slug}`} className="block text-xs text-fg-subtle no-underline hover:text-fg truncate">
                   {item.theme.name}

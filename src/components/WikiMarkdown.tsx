@@ -35,7 +35,14 @@ export function WikiMarkdown({ source, ids = true, resolve }: { source: string; 
             const kind = linkKind(href);
             if (kind === 'unsafe') return <>{children}</>;
             // 각주 왕복에 id·aria 속성이 필요하다.
-            if (kind === 'anchor') return <a {...rest} href={href}>{children}</a>;
+            if (kind === 'anchor') {
+              const src = /^#src-(\d+)$/.exec(href!);
+              return src ? (
+                <sup><a {...rest} href={href} aria-label={`출처 ${src[1]}`}>{children}</a></sup>
+              ) : (
+                <a {...rest} href={href}>{children}</a>
+              );
+            }
             if (kind === 'internal') {
               // 빨간 링크는 색만으로 구분하지 않는다: title 과 점선 밑줄(wiki-red)도 쓴다.
               return href!.includes('&missing=1') ? (

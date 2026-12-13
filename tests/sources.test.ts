@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { parseSources, sourceRefsToMarkdown, SOURCE_RULES } from '@/lib/sources';
+import { parseSources, showNoSourcesNotice, sourceRefsToMarkdown, SOURCE_RULES } from '@/lib/sources';
 
 const src = (n: number, extra: Record<string, unknown> = {}) => ({
   title: `출처 ${n}`, url: `https://example.com/${n}`, kind: 'OFFICIAL', accessedAt: '2026-12-10', ...extra,
@@ -37,5 +37,14 @@ describe('sourceRefsToMarkdown', () => {
   it('펜스 코드와 인라인 코드 안은 그대로', () => {
     const md = '```\n[^1]\n```\n`[^1]` 밖[^1]';
     expect(sourceRefsToMarkdown(md, 1)).toBe('```\n[^1]\n```\n`[^1]` 밖[1](#src-1)');
+  });
+});
+
+describe('showNoSourcesNotice (W52 S-2a)', () => {
+  const s = { title: 't', url: 'https://a.b', kind: 'OFFICIAL' as const, accessedAt: null };
+  it('출처 0개이고 본문 출처 절도 없을 때만 참', () => {
+    expect(showNoSourcesNotice([], '본문')).toBe(true);
+    expect(showNoSourcesNotice([], '본문\n## 출처\n- [1] x')).toBe(false);
+    expect(showNoSourcesNotice([s], '본문')).toBe(false);
   });
 });

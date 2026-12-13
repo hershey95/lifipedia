@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef } from 'react';
-import { WikiTextRenderer } from './WikiLink';
+import { WikiMarkdown } from './WikiMarkdown'; // 저장 뒤 화면과 같은 마크다운 규칙. 미리보기는 resolve 없이 [[…]] 를 검색 링크로 그린다(빨간 링크 판정 없음)
 
 type MarkdownEditorProps = {
   label: string;
@@ -199,7 +199,7 @@ export function MarkdownEditor({
         <div className="card min-h-48 space-y-2 overflow-y-auto">
           <div className="prose-wiki">
             {value ? (
-              <WikiTextRenderer text={value} />
+              <WikiMarkdown source={value} ids={false} />
             ) : (
               <p className="text-fg-subtle">작성한 내용이 여기에 보입니다.</p>
             )}

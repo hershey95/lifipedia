@@ -16,6 +16,7 @@ import { ViewBeacon } from '@/components/ViewBeacon';
 import { WikiMarkdown } from '@/components/WikiMarkdown';
 import { extractToc } from '@/lib/markdown';
 import { stubReasons } from '@/lib/upkeep';
+import { SOURCE_KIND_LABEL, parseSources, showNoSourcesNotice, sourceRefsToMarkdown } from '@/lib/sources';
 import { isAllowedUrl, parseRev, safeSnapshotLinks } from '@/lib/revision';
 import { safeDecode } from '@/lib/api';
 import { personLabel } from '@/lib/people';
@@ -95,6 +96,7 @@ export default async function ItemPage({ params, searchParams }: Params) {
   const myVote = me ? item.votes.find((vote) => vote.userId === me.id) : undefined;
   const breakdown = computeScore(item.votes as ScoredVote[]);
   const toc = extractToc(item.description);
+  const sources = parseSources(item.sources);
   const links = (item.purchaseLinks as { label: string; url: string }[] | null) ?? [];
   const protection = await loadProtection(current);
   const [resolve, backlinks, info] = await Promise.all([
@@ -209,8 +211,27 @@ export default async function ItemPage({ params, searchParams }: Params) {
           ) : null}
 
           <Section title="설명">
-            <WikiMarkdown source={item.description} resolve={resolve} />
+            <WikiMarkdown source={sourceRefsToMarkdown(item.description, sources.length)} resolve={resolve} />
           </Section>
+
+          {sources.length > 0 ? (
+            <section aria-labelledby="sources-h">
+              <h2 id="sources-h" className="mb-2 border-b border-border pb-1 text-lg font-bold">출처</h2>
+              <ol className="flex list-decimal flex-col gap-1 pl-6 text-sm">
+                {sources.map((s, i) => (
+                  <li key={i} id={`src-${i + 1}`} className="min-w-0 break-words">
+                    <span className="chip mr-2">{SOURCE_KIND_LABEL[s.kind]}</span>
+                    <a href={s.url} target="_blank" rel="noopener noreferrer nofollow ugc">{s.title}</a>
+                    {s.accessedAt ? <span className="ml-2 text-xs text-fg-subtle">확인 {s.accessedAt}</span> : null}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          ) : !readOnly && showNoSourcesNotice(sources, item.description) ? (
+            <p className="text-sm text-fg-muted">
+              출처가 없습니다. <Link href={`/theme/${item.theme.slug}/item/${item.slug}/edit`}>편집</Link>에서 추가할 수 있습니다.
+            </p>
+          ) : null}
 
           {item.specSummary ? (
             <Section title="스펙 요약">
