@@ -1,0 +1,258 @@
+{
+  "gallery": "캠핑·차박 갤러리",
+  "generatedAt": "2026-12-13",
+  "items": [
+    {
+      "name": "코베아 라이트 에어매트 II (KOVEA Light Air Mat II)",
+      "tier": "BUDGET",
+      "priceKrw": 68000,
+      "specSummary": "20D·70D 나일론 립스탑, 엠보싱 공기 분산 구조, 입문형 백패킹 에어 매트",
+      "description": "## 이 제품을 고르는 이유\n- **가장 낮은 가격대의 20D·70D 나일론 립스탑 에어매트**: 20D·70D 나일론 립스탑 원단과 엠보싱 구조를 적용한 입문용 경량 백패킹 에어 매트입니다 [1].\n\n## 사기 전 꼭 걸리는 점\n- **R-value·무게 수치 텍스트 미확인**: 판매 페이지 본문 텍스트에 R-value 나 정확한 무게(g) 수치가 적혀 있지 않아 동계용 단열 판단에는 한계가 있습니다 [1].\n\n## 대안\n- 3계절용 단열 지수(R 2.7)와 경량 수치가 명시된 모델을 원하면 **니모 조르 NX 숏 머미**로 올라가는 편이 맞습니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 원단 / 구조 | 20D·70D 나일론 립스탑 / 엠보싱 구조 | [1] |\n\n## 안전·관리\n- 날카로운 돌·가시 위에 직접 깔지 않도록 그라운드시트나 텐트 바닥 위에서 사용합니다.\n- 화기나 난로 가까이에 두지 마십시오.\n\n## 출처\n- [1] 캠핑코어 - 코베아 라이트 에어매트II\n- [2] 코베아 공식몰 - 라이트 에어매트 싱글 (라인업 참고)\n\n가격 기준: 캠핑코어(소비자가·판매가 68,000원), 2026-12-13 확인",
+      "recommendReason": "10만 원 이하 입문 예산으로 가벼운 백패킹 에어매트를 처음 경험해 보고 싶은 분께 맞습니다. R-value 수치가 검증된 3~4계절용 매트가 필요하면 니모 조르 NX 이상이 낫습니다.",
+      "sources": [
+        {
+          "title": "캠핑코어 - 코베아 라이트 에어매트II",
+          "url": "https://campingcore.co.kr/product/kovea-%EC%BD%94%EB%B2%A0%EC%95%84-%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%97%90%EC%96%B4%EB%A7%A4%ED%8A%B8ii-2%EA%B0%80%EC%A7%80-%EC%83%89%EC%83%81-%EC%BA%A0%ED%95%91-%EC%B0%A8%EB%B0%95-%EB%B0%B1%ED%8C%A8%ED%82%B9-%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4/281/",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "코베아 공식몰 - 라이트 에어매트 싱글",
+          "url": "https://kovea.co.kr/product/%EB%9D%BC%EC%9D%B4%ED%8A%B8%EC%97%90%EC%96%B4%EB%A7%A4%ED%8A%B8%EC%8B%B1%EA%B8%80-%EC%BA%A0%ED%95%91-%EB%A7%A4%ED%8A%B8-%EA%B7%B8%EB%A0%88%EC%9D%B4%EC%B9%B4%ED%82%A4/2674/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "캠핑코어 소비자가·판매가 68,000원 및 20D·70D 나일론 립스탑 명시",
+          "source": 1,
+          "quote": "엠보싱 구조,편안한 경량 백패킹 에어 매트 소비자가 68,000원 판매가 68,000원 적립금 680원 상품간략설명 20D,70D 나일론 립스탑"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "캠핑코어",
+          "url": "https://campingcore.co.kr/product/kovea-%EC%BD%94%EB%B2%A0%EC%95%84-%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%97%90%EC%96%B4%EB%A7%A4%ED%8A%B8ii-2%EA%B0%80%EC%A7%80-%EC%83%89%EC%83%81-%EC%BA%A0%ED%95%91-%EC%B0%A8%EB%B0%95-%EB%B0%B1%ED%8C%A8%ED%82%B9-%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4/281/"
+        }
+      ]
+    },
+    {
+      "name": "니모 조르 NX 숏 머미 (NEMO ZOR NX Short Mummy)",
+      "tier": "BUDGET",
+      "priceKrw": 133200,
+      "specSummary": "최소 무게 약 295g (10.4 oz), R-value 2.7 (3계절용), 에어 서포트·폼 코어링 구조",
+      "description": "## 이 제품을 고르는 이유\n- **약 295g(10.4 oz) 초경량과 R-value 2.7**: 수직·수평 Axis 코어링 구조로 무게를 10.4 oz(약 295g) 수준으로 줄이면서 봄~초겨울 3계절용 R 2.7 단열 성능을 갖췄습니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **숏 머미 길이 제한과 3계절용 단열**: 숏 머미 규격이라 전신 길이 매트를 원하는 사용자에게는 짧게 느껴질 수 있고, 한겨울 혹한기 단독 사용에는 R 2.7 이 부족합니다 [1].\n\n## 대안\n- 더 높은 단열 수치(R-8.5)가 필요한 동계 백패킹이라면 **코베아 코어 라이트 에어 매트 R-8.5** 또는 **써머레스트 네오에어 엑스썸 NXT**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 최소 무게 | 약 295g (10.4 oz) | [1] |\n| 단열 지수 | R 2.7 (Three-Season) | [1] |\n\n## 안전·관리\n- 폼 코어링 매트이므로 보관 시에는 밸브를 열어 가볍게 펴 두면 복원력 유지에 유리합니다.\n\n## 출처\n- [1] 캠핑코어 - 니모 조르 NX 숏 머미\n- [2] 아토즈캠핑 - 니모 조르 NX\n\n가격 기준: 캠핑코어·아토즈캠핑(소비자가 148,000원, 판매가 133,200원), 2026-12-13 확인",
+      "recommendReason": "10만 원대 초반 예산에서 약 295g 초경량 무게와 R 2.7 3계절 단열 수치를 갖춘 숏 머미 매트를 찾는 분께 맞습니다. 전신 길이와 두꺼운 에어 쿠션이 필요하면 네오에어 엑스라이트 NXT 이상이 낫습니다.",
+      "sources": [
+        {
+          "title": "캠핑코어 - 니모 조르 NX 숏 머미",
+          "url": "https://campingcore.co.kr/product/%EB%8B%88%EB%AA%A8-nemo-%EC%A1%B0%EB%A5%B4-nx-%EC%88%8F-%EB%A8%B8%EB%AF%B8-%EC%97%90%EC%96%B4-%EC%9E%90%EC%B6%A9-%EC%BA%A0%ED%95%91-%EC%B0%A8%EB%B0%95-%EB%B0%B1%ED%8C%A8%ED%82%B9-%EB%A7%A4%ED%8A%B8/1820/",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "아토즈캠핑 - 니모 조르 NX",
+          "url": "https://atozcamping.co.kr/product/%EB%8B%88%EB%AA%A8-%EC%A1%B0%EB%A5%B4-nx/2442/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "캠핑코어 소비자가 148,000원, 판매가 133,200원 명시",
+          "source": 1,
+          "quote": "소비자가 148,000원 판매가 133,200원"
+        },
+        {
+          "claim": "아토즈캠핑 소비자가 148,000원, 판매가 133,200원 명시",
+          "source": 2,
+          "quote": "소비자가 148,000원 판매가 133,200원"
+        },
+        {
+          "claim": "R-VALUE R 2.7 (Three-Season) 및 Minimum Weight 10.4 oz 명시",
+          "source": 1,
+          "quote": "SPECIFICATIONS R-VALUE R 2.7 | Three-Season Minimum Weight 10.4 oz"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "캠핑코어",
+          "url": "https://campingcore.co.kr/product/%EB%8B%88%EB%AA%A8-nemo-%EC%A1%B0%EB%A5%B4-nx-%EC%88%8F-%EB%A8%B8%EB%AF%B8-%EC%97%90%EC%96%B4-%EC%9E%90%EC%B6%A9-%EC%BA%A0%ED%95%91-%EC%B0%A8%EB%B0%95-%EB%B0%B1%ED%8C%A8%ED%82%B9-%EB%A7%A4%ED%8A%B8/1820/"
+        },
+        {
+          "label": "아토즈캠핑",
+          "url": "https://atozcamping.co.kr/product/%EB%8B%88%EB%AA%A8-%EC%A1%B0%EB%A5%B4-nx/2442/"
+        }
+      ]
+    },
+    {
+      "name": "코베아 코어 라이트 에어 매트 R-8.5 (KOVEA Core Light Air Mat R-8.5)",
+      "tier": "MID",
+      "priceKrw": 149000,
+      "specSummary": "R-8.5 동계용 단열 표기, 전용 펌프 겸용 수납케이스 포함",
+      "description": "## 이 제품을 고르는 이유\n- **중가형 R-8.5 동계 단열 표기**: 중가 가격대에서 R-8.5 고단열 등급을 표기한 1인용 에어 매트입니다 [1][2].\n- **펌프 겸용 수납케이스 포함**: 공식 FAQ 기준 전용 펌프 겸 사용 가능한 수납케이스가 기본 구성에 들어 있습니다 [2].\n\n## 사기 전 꼭 걸리는 점\n- **무게·두께 텍스트 미기재**: 공식 FAQ 및 판매 페이지 텍스트에 정확한 무게(g)와 두께(cm) 수치가 적혀 있지 않아 배낭 패킹 무게 비교 시 확인이 필요합니다 [1][2].\n\n## 대안\n- R-value 와 함께 정확한 무게·치수 스펙이 검증된 모델을 원하면 **써머레스트 네오에어 엑스라이트 NXT** 또는 **써머레스트 네오에어 엑스썸 NXT**로 올라가는 편이 맞습니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 단열 표기 | R-8.5 | [1][2] |\n| 기본 구성 | 펌프 겸용 수납케이스 포함 | [2] |\n\n## 안전·관리\n- 펌프색으로 공기를 넣을 때 밸브 체결 부위가 꺾이지 않도록 주의합니다.\n\n## 출처\n- [1] 아웃도어랜드마크 - 코베아 코어 라이트 에어 R-8.5\n- [2] 코베아 공식몰 - 코어 라이트 에어 매트 R-8.5\n\n가격 기준: 아웃도어랜드마크(소비자가 186,000원, 판매가 149,000원), 2026-12-13 확인",
+      "recommendReason": "10만 원대 중반 예산에서 동계용 R-8.5 등급 표기와 펌프 겸용 수납케이스 구성을 함께 챙기고 싶은 분께 맞습니다. 무게와 치수가 엄격한 장거리 백패킹이라면 써머레스트 네오에어 시리즈가 낫습니다.",
+      "sources": [
+        {
+          "title": "아웃도어랜드마크 - 코베아 코어 라이트 에어 R-8.5",
+          "url": "https://outdoorlandmark.co.kr/product/%EC%BD%94%EB%B2%A0%EC%95%84-%EC%BD%94%EC%96%B4-%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%97%90%EC%96%B4-r-85-%EC%86%8C%ED%98%95%EC%BD%94%ED%8A%B8-%EB%A6%B4%EB%A0%89%EC%8A%A4%EC%BD%94%ED%8A%B8-%EA%B2%BD%EB%9F%89%EC%97%90%EC%96%B4-%EB%A6%AC%EC%8A%A4-%ED%83%84%EC%86%8C-%EC%A0%84%EA%B8%B0-%EC%BA%A0%ED%95%91%EB%A7%A4%ED%8A%B8/36896/",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "코베아 공식몰 - 코어 라이트 에어 매트 R-8.5",
+          "url": "https://kovea.co.kr/product/%EC%BD%94%EC%96%B4-%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%97%90%EC%96%B8-%EB%A7%A4%ED%8A%B8-r-85/3253/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "아웃도어랜드마크 소비자가 186,000원, 판매가 149,000원 명시",
+          "source": 1,
+          "quote": "코베아 코어 라이트 에어 R-8.5 소형코트 릴렉스코트 경량에어 리스 탄소 전기 캠핑매트 소비자가 186,000원 판매가 149,000원"
+        },
+        {
+          "claim": "코베아 공식몰 전용 펌프 겸용 수납케이스 포함 명시",
+          "source": 2,
+          "quote": "코어 라이트 에어 매트 R-8.5는 전용 펌프 겸 사용 가능한 수납케이스가 포함되어 있습니다."
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "아웃도어랜드마크",
+          "url": "https://outdoorlandmark.co.kr/product/%EC%BD%94%EB%B2%A0%EC%95%84-%EC%BD%94%EC%96%B4-%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%97%90%EC%96%B4-r-85-%EC%86%8C%ED%98%95%EC%BD%94%ED%8A%B8-%EB%A6%B4%EB%A0%89%EC%8A%A4%EC%BD%94%ED%8A%B8-%EA%B2%BD%EB%9F%89%EC%97%90%EC%96%B4-%EB%A6%AC%EC%8A%A4-%ED%83%84%EC%86%8C-%EC%A0%84%EA%B8%B0-%EC%BA%A0%ED%95%91%EB%A7%A4%ED%8A%B8/36896/"
+        }
+      ]
+    },
+    {
+      "name": "써머레스트 네오에어 엑스라이트 NXT R (Therm-a-Rest NeoAir XLite NXT R)",
+      "tier": "MID",
+      "priceKrw": 280000,
+      "specSummary": "무게 370g (R 기준), R-Value 4.5, 크기 51×183×7.6cm, 30D rip HT 나일론",
+      "description": "## 이 제품을 고르는 이유\n- **370g 무게에 R-Value 4.5 사계절 대응**: 레귤러(R) 기준 370g 의 가벼운 무게와 두께 7.6cm, R-Value 4.5 단열 성능을 갖춰 3계절부터 가벼운 동계까지 두루 쓰기 좋습니다 [1][2].\n- **이전 세대 대비 소음 저감**: 라운더 정리 기준 바스락거림 소음을 83% 줄인 개선형 NXT 버전입니다 [2].\n\n## 사기 전 꼭 걸리는 점\n- **혹한기 전용 R-Value 7 급 대비 단열 차이**: 4.5 등급이라 영하권 강설·혹한기 동계 백패킹에서는 한계가 있을 수 있습니다 [1].\n\n## 대안\n- 혹한기 동계 백패킹용 고단열이 필요하면 **써머레스트 네오에어 엑스썸 NXT**로 올라가고, 더 넓은 롱 와이드 규격을 원하면 **니모 텐서 익스트림 컨디션 롱 와이드**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 크기 / 두께 (R) | 51 × 183 × 7.6cm (두께 7.6cm) | [1][2] |\n| 중량 (R) / R-Value | 370g / 4.5 | [1][2] |\n| 소재 | 30D rip HT 나일론 | [1] |\n\n## 안전·관리\n- 펑크를 막기 위해 텐트 바닥의 잔돌을 정리한 뒤 깔고, 전용 패치 키트를 휴대합니다.\n\n## 출처\n- [1] 써머레스트 코리아 공식(호상사) - NeoAir XLite NXT\n- [2] 라운더 캠프 - 써머레스트 네오에어 엑스라이트 NXT\n\n가격 기준: 써머레스트 코리아 공식(R 사이즈 280,000원), 2026-12-13 확인",
+      "recommendReason": "370g 초경량 무게와 7.6cm 두께, R-Value 4.5 의 균형 잡힌 사계절 백패킹 에어매트를 찾는 분께 맞습니다. 한겨울 혹한기 전용 단열이 필요하면 엑스썸 NXT 나 텐서 익스트림 컨디션이 낫습니다.",
+      "sources": [
+        {
+          "title": "써머레스트 코리아 공식(호상사) - NeoAir XLite NXT",
+          "url": "http://www.msrgear.co.kr/%EC%83%81%ED%92%88/neoair-xlite-nxt%EB%84%A4%EC%98%A4%EC%97%90%EC%96%B4-%EC%97%91%EC%8A%A4%EB%9D%BC%EC%9D%B4%ED%8A%B8/",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "라운더 캠프 - 써머레스트 네오에어 엑스라이트 NXT",
+          "url": "https://camp.roundr.co.kr/products/therm-a-rest-neoair-xlite-nxt",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "써머레스트 코리아 공식 30D rip HT 나일론, R 51x183x7.6cm 명시",
+          "source": 1,
+          "quote": "소재 : 30D rip HT 나일론 사이즈 : RS – 51x168x7.6cm / R – 51x183x7.6cm"
+        },
+        {
+          "claim": "중량 R 370g, R-Value 4.5 및 R 가격 280,000원 명시",
+          "source": 1,
+          "quote": "중량 : RS – 330g / R – 370g / RW – 450g / L – 480g 색상 : 솔라 플레어 R-Value : 4.5 원산지 : 미국 RS ￦ 270,000 R ￦ 280,000"
+        },
+        {
+          "claim": "라운더 캠프 소음 83% 감소, 두께 7.6cm, R값 4.5 명시",
+          "source": 2,
+          "quote": "소음을 83% 줄였고, 두께 7.6cm에 R값 4.5로 사계절 백패킹을 겨냥했어요."
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "써머레스트 코리아 공식",
+          "url": "http://www.msrgear.co.kr/%EC%83%81%ED%92%88/neoair-xlite-nxt%EB%84%A4%EC%98%A4%EC%97%90%EC%96%B4-%EC%97%91%EC%8A%A4%EB%9D%BC%EC%9D%B4%ED%8A%B8/"
+        }
+      ]
+    },
+    {
+      "name": "써머레스트 네오에어 엑스썸 NXT R (Therm-a-Rest NeoAir XTherm NXT R)",
+      "tier": "PREMIUM",
+      "priceKrw": 320000,
+      "specSummary": "무게 440g (R 기준), R-Value 7.3, 두께 7.6cm, 바닥 70D 나일론 동계·원정용",
+      "description": "## 이 제품을 고르는 이유\n- **440g 무게에 R-Value 7.3 동계 최상급 단열**: 레귤러(R) 기준 440g 으로 무게 증가를 억제하면서 R-Value 7.3 단열 성능과 7.6cm 두께를 확보했습니다 [1][2].\n- **바닥 70D 나일론 내구성**: 원정·혹한기 지면에 대응하도록 바닥면에 70D 나일론을 적용했습니다 [2].\n\n## 사기 전 꼭 걸리는 점\n- **머미형 레귤러 기준과 높은 가격**: 기본 R 규격이라 넓은 와이드 규격을 원하면 RW/L 또는 다른 와이드 모델을 봐야 합니다 [1].\n\n## 대안\n- 더 넓은 롱 와이드 규격과 두꺼운 쿠션을 원하면 **니모 텐서 익스트림 컨디션 롱 와이드**가 대안이고, 3계절 위주라면 더 가벼운 **써머레스트 네오에어 엑스라이트 NXT**로 내려가는 편이 맞습니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 중량 (R) / 두께 | 440g / 7.6cm | [1][2] |\n| R-Value / 바닥 소재 | 7.3 / 70D 나일론 | [1][2] |\n\n## 안전·관리\n- 한겨울 사용 후 실내로 들이면 내부 공기 팽창을 막기 위해 밸브를 살짝 열어 둡니다.\n\n## 출처\n- [1] 써머레스트 코리아 공식(호상사) - NeoAir XTherm NXT\n- [2] 라운더 캠프 - 써머레스트 네오에어 엑스썸 NXT\n\n가격 기준: 써머레스트 코리아 공식(R 사이즈 320,000원), 2026-12-13 확인",
+      "recommendReason": "440g 무게와 70D 바닥 내구성을 유지하면서 R-Value 7.3 동계·혹한기 단열 성능을 확보하려는 백패커에게 맞습니다. 더 넓은 와이드 폭이 필요하면 니모 텐서 익스트림 컨디션 롱 와이드가 낫습니다.",
+      "sources": [
+        {
+          "title": "써머레스트 코리아 공식(호상사) - NeoAir XTherm NXT",
+          "url": "http://www.msrgear.co.kr/%EC%83%81%ED%92%88/neoair-xtherm-nxt%EB%84%A4%EC%98%A4%EC%97%90%EC%96%B4-%EC%97%91%EC%8A%A4%EC%8D%B8/",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "라운더 캠프 - 써머레스트 네오에어 엑스썸 NXT",
+          "url": "https://camp.roundr.co.kr/products/therm-a-rest-neoair-xtherm-nxt",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "써머레스트 코리아 공식 R 중량 440g, R-Value 7.3, R 가격 320,000원 명시",
+          "source": 1,
+          "quote": "중량 : R – 440g / RW – 540g / L – 570g 색상 : 넵튠 R-Value : 7.3 원산지 : 미국 R ￦ 320,000"
+        },
+        {
+          "claim": "라운더 캠프 R값 7.3, 바닥 70D 나일론 명시",
+          "source": 2,
+          "quote": "R값 7.3을 낸 겨울용 매트예요. 바닥에 70D 나일론을 써서 원정·혹한기 사용을"
+        },
+        {
+          "claim": "라운더 캠프 두께 7.6cm 및 무게 440g 명시",
+          "source": 2,
+          "quote": "두께 7.6cm 종류 · 라운더 캠프 분류 에어 무게 440g"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "써머레스트 코리아 공식",
+          "url": "http://www.msrgear.co.kr/%EC%83%81%ED%92%88/neoair-xtherm-nxt%EB%84%A4%EC%98%A4%EC%97%90%EC%96%B4-%EC%97%91%EC%8A%A4%EC%8D%B8/"
+        }
+      ]
+    },
+    {
+      "name": "니모 텐서 익스트림 컨디션 롱 와이드 (NEMO Tensor Extreme Conditions Long Wide)",
+      "tier": "PREMIUM",
+      "priceKrw": 349200,
+      "specSummary": "무게 약 630g, R-value 8.5, 두께 약 9cm, 스페이스 프레임 배플 구조",
+      "description": "## 이 제품을 고르는 이유\n- **R-value 8.5 동계 단열과 약 9cm 두께**: 국제 단열 성능 기준 8.5 R-value 와 스페이스 프레임 배플 구조(약 9cm 두께)로 울렁임·소음을 줄이면서 혹한기 바닥 냉기를 차단합니다 [1][2].\n- **롱 와이드 규격에 약 630g 수납**: 넉넉한 롱 와이드 규격이면서도 무게 약 630g 으로 휴대 부담을 억제했습니다 [1].\n\n## 사기 전 꼭 걸리는 점\n- **높은 가격과 630g 무게**: 머미형 레귤러(R) 동계 매트보다 가격이 높고 무게도 더 나갑니다 [1].\n\n## 대안\n- 더 가벼운 무게와 R 7.3 수준의 동계 단열이면 충분하다면 **써머레스트 네오에어 엑스썸 NXT**가 대안입니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 단열 지수 / 두께 | R-value 8.5 / 약 9cm | [1] |\n| 무게 | 약 630g (롱 와이드) | [1] |\n\n## 안전·관리\n- 날카로운 지면에서는 그라운드시트를 깔고, 보관 시에는 완전히 건조한 뒤 느슨하게 말아 둡니다.\n\n## 출처\n- [1] 캠핑코어 - 니모 텐서 익스트림 컨디션 롱 와이드 매트\n- [2] 플롬아웃도어 - 니모 텐서 익스트림 컨디션 롱 와이드\n\n가격 기준: 캠핑코어(소비자가 388,000원, 판매가 349,200원), 2026-12-13 확인",
+      "recommendReason": "넓은 롱 와이드 규격과 약 9cm 두께, R-value 8.5 의 최상급 동계 단열 성능을 한 번에 챙기려는 분께 맞습니다. 무게를 440g 대로 줄이고 싶다면 써머레스트 네오에어 엑스썸 NXT 가 낫습니다.",
+      "sources": [
+        {
+          "title": "캠핑코어 - 니모 텐서 익스트림 컨디션 롱 와이드 매트",
+          "url": "https://campingcore.co.kr/product/%EB%8B%88%EB%AA%A8-nemo-%ED%85%90%EC%84%9C-%EC%9D%B5%EC%8A%A4%ED%8A%B8%EB%A6%BC-%EC%BB%A8%EB%94%94%EC%85%98-%EB%A1%B1-%EC%99%80%EC%9D%B4%EB%93%9C-%EB%A7%A4%ED%8A%B8/1398/",
+          "accessedAt": "2026-12-13"
+        },
+        {
+          "title": "플롬아웃도어 - 니모 텐서 익스트림 컨디션 롱 와이드",
+          "url": "https://flamcamp.com/product/%EB%8B%88%EB%AA%A8-%ED%85%90%EC%84%9C-%EC%9D%B5%EC%8A%A4%ED%8A%B8%EB%A6%BC-%EC%BB%A8%EB%94%94%EC%85%98-%EB%A1%B1-%EC%99%80%EC%9D%B4%EB%93%9C-%EC%B4%88%EA%B2%BD%EB%9F%89-%EC%97%90%EC%96%B4-%EB%A7%A4%ED%8A%B8/1110/",
+          "accessedAt": "2026-12-13"
+        }
+      ],
+      "evidence": [
+        {
+          "claim": "캠핑코어 소비자가 388,000원, 판매가 349,200원 명시",
+          "source": 1,
+          "quote": "소비자가 388,000원 판매가 349,200원"
+        },
+        {
+          "claim": "무게 약 630g 명시",
+          "source": 1,
+          "quote": "무게는 약 630g, 500ml 물통 크기 로 수납이 가능해"
+        },
+        {
+          "claim": "약 9cm 두께 및 스페이스 프레임 배플 구조 명시",
+          "source": 1,
+          "quote": "스페이스 프레임™ 배플\"\" 구조는 약 9cm의 두께의 에어패드를"
+        },
+        {
+          "claim": "8.5 R-value 단열 성능 명시",
+          "source": 1,
+          "quote": "압도적인 단열 성능 8.5 R-value"
+        }
+      ],
+      "purchaseLinks": [
+        {
+          "label": "캠핑코어",
+          "url": "https://campingcore.co.kr/product/%EB%8B%88%EB%AA%A8-nemo-%ED%85%90%EC%84%9C-%EC%9D%B5%EC%8A%A4%ED%8A%B8%EB%A6%BC-%EC%BB%A8%EB%94%94%EC%85%98-%EB%A1%B1-%EC%99%80%EC%9D%B4%EB%93%9C-%EB%A7%A4%ED%8A%B8/1398/"
+        }
+      ]
+    }
+  ]
+}
