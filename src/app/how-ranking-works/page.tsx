@@ -128,7 +128,8 @@ export default function HowRankingWorksPage() {
       <Section title="7. 문서 보호" id="protection">
         <p className="text-fg">
           보호 단계는 저장하지 않고 매번 계산하며, 조건이 사라지면 자동으로 풀립니다. 보호는 편집과 되돌리기에만
-          적용되고 투표·토론·신고는 막지 않습니다.
+          적용되고 투표·토론·신고는 막지 않습니다. 지금 보호 중인 문서는 <Link href="/protected">보호 중인 문서</Link>에서
+          볼 수 있습니다.
         </p>
         <ul className="mt-3 list-disc space-y-1 pl-5 text-fg">
           <li>

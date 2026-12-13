@@ -37,6 +37,8 @@ export default async function ContributePage({ searchParams }: { searchParams: P
         <p className="mt-1 text-sm">
           {/* 라우트 핸들러라 Link(프리페치) 대신 a 를 쓴다. */}
           <a href={category ? `/random?category=${encodeURIComponent(category)}` : '/random'}>아무 문서나 열어 보기</a>
+          {' · '}
+          <Link href="/protected">보호 중인 문서</Link>
         </p>
         {category ? (
           <p className="mt-1 text-sm">

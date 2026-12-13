@@ -1,6 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   canEditAt,
+  mergeSignals,
   requiredProtection,
   userLevel,
   type ProtectionLevel,
@@ -121,4 +122,21 @@ describe('보호 수준 403', () => {
       expect(res.status).not.toBe(403 as number);
     });
   }
+});
+
+describe('mergeSignals (W52 W5-6 보호 중 문서 목록)', () => {
+  it('되돌리기만 있는 문서는 나머지를 0/false 로 채운다', () => {
+    const m = mergeSignals({ reverts: new Map([['a', 3]]), reporters: new Map(), tops: new Set() });
+    expect(m.get('a')).toEqual({ recentReverts: 3, isTopRank: false, openReporters: 0 });
+  });
+  it('신고만 있는 문서', () => {
+    const m = mergeSignals({ reverts: new Map(), reporters: new Map([['b', 2]]), tops: new Set() });
+    expect(m.get('b')).toEqual({ recentReverts: 0, isTopRank: false, openReporters: 2 });
+  });
+  it('셋 다 있으면 합치고, 단계는 문서 화면과 같은 requiredProtection 으로', () => {
+    const m = mergeSignals({ reverts: new Map([['c', 3]]), reporters: new Map([['c', 3]]), tops: new Set(['c', 'd']) });
+    expect(m.get('c')).toEqual({ recentReverts: 3, isTopRank: true, openReporters: 3 });
+    expect(m.get('d')).toEqual({ recentReverts: 0, isTopRank: true, openReporters: 0 });
+    expect(requiredProtection(m.get('c')!)).toEqual(requiredProtection({ recentReverts: 3, isTopRank: true, openReporters: 3 }));
+  });
 });

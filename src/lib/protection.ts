@@ -76,3 +76,15 @@ export function reasonText(r: ProtectionReason, s: ProtectionSignals): string {
   if (r === 'TOP_RANK') return '가격대 1위 문서';
   return `서로 다른 ${s.openReporters}명이 신고`;
 }
+
+/** 목록(/protected)용: 신호별 일괄 집계를 문서 id 로 합친다. 한쪽에만 있는 문서는 나머지를 0/false 로. */
+export function mergeSignals({ reverts, reporters, tops }: {
+  reverts: Map<string, number>;
+  reporters: Map<string, number>;
+  tops: Set<string>;
+}): Map<string, ProtectionSignals> {
+  const ids = new Set([...reverts.keys(), ...reporters.keys(), ...tops]);
+  return new Map(
+    [...ids].map((id) => [id, { recentReverts: reverts.get(id) ?? 0, isTopRank: tops.has(id), openReporters: reporters.get(id) ?? 0 }]),
+  );
+}
