@@ -1,5 +1,6 @@
 # 3편 — 무선 노이즈캔슬링 이어폰 업로드 키트 (`upload-kit.md`)
 
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/earbuds/earbuds-3way-longform.mp4` (`3840×2160`, `231.57s`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/earbuds/earbuds-3way-shortform.mp4` (`1080×1920`, `71.80s`)
 > **기준 문서**: `docs/reviews/video/ep3-earbuds/FACTS.md`
 > **기준 타임라인**: `/Users/macmini/Movies/lifipedia-video-assets/earbuds/earbuds-3way-longform.fcpxml` (총 3분 52초)
 > **주의**: 제목에 `"1위"`·`"최고"` 단정 및 가격 숫자 미사용. 모든 수치는 `ep3-earbuds/FACTS.md` 기준. 배터리 측정 기준이 달라 제품 간 배터리 비교 문구 미사용.

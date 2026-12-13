@@ -1,5 +1,6 @@
 # 1편 — 캠핑·차박 휴대용 전원 업로드 키트 (`upload-kit.md`)
 
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/camping-power/camping-power-3way-longform.mp4` (`1920×1080`, `210.91s`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/camping-power/camping-power-3way-shortform-v3.mp4` (`1080×1920`, `59.18s`)
 > **기준 문서**: `docs/reviews/video/FACTS.md`
 > **기준 타임라인**: `/Users/macmini/Movies/lifipedia-video-assets/camping-power/camping-power-3way-longform.fcpxml` (총 3분 31초)
 > **주의**: 제목에 `"1위"`·`"최고"` 단정 및 가격 숫자 미사용. 모든 수치는 `FACTS.md` 기준.

@@ -1,5 +1,6 @@
 # 2편 — 고광량 메인 캠핑 랜턴 업로드 키트 (`upload-kit.md`)
 
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/camping-lantern/camping-lantern-3way-longform.mp4` (`3840×2160`, `189.13s`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/camping-lantern/camping-lantern-3way-shortform.mp4` (`1080×1920`, `57.50s`)
 > **기준 문서**: `docs/reviews/video/ep2-lantern/FACTS.md`
 > **기준 타임라인**: `/Users/macmini/Movies/lifipedia-video-assets/camping-lantern/camping-lantern-3way-longform.fcpxml` (총 3분 12초)
 > **주의**: 제목에 `"1위"`·`"최고"` 단정 및 가격 숫자 미사용. 모든 수치는 `ep2-lantern/FACTS.md` 기준.
