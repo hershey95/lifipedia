@@ -228,4 +228,13 @@ describe('POST /api/admin/takedown', () => {
     expect((await takedown(req({ targetType: 'ITEM', targetId: 't1', reason: 'r' }))).status).toBe(400);
     expect(db.auditLog.create).not.toHaveBeenCalled();
   });
+  it('같은 대상 재호출: 블라인드는 다시 하고 TAKEDOWN 기록은 건너뛴다(W52 Z)', async () => {
+    db.auditLog.findFirst.mockResolvedValue({ id: 'a1' });
+    const res = await takedown(req({ targetType: 'POST', targetId: 't1', reason: 'r' }));
+    expect(res.status).toBe(200);
+    expect(await res.json()).toMatchObject({ blinded: true, already: true });
+    expect(db.post.updateMany.mock.calls[0][0].data.blindedAt).toBeInstanceOf(Date);
+    expect(db.auditLog.findFirst.mock.calls[0][0].where).toMatchObject({ action: 'TAKEDOWN', targetType: 'POST', targetId: 't1' });
+    expect(db.auditLog.create).not.toHaveBeenCalled();
+  });
 });

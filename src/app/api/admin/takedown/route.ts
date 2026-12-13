@@ -30,13 +30,16 @@ export async function POST(request: Request) {
           : targetType === 'POST_COMMENT'
             ? await tx.postComment.findUnique({ where, select })
             : await tx.talkComment.findUnique({ where, select });
-      if (!target) return false;
+      if (!target) return null;
+      // 블라인드는 늘 한다(구제로 풀렸어도 다시 가린다). 기록은 대상당 1개: 기준은 blindedAt 이 아니라 TAKEDOWN 기록 유무.
+      // 사건으로 블라인드된 대상에도 처음엔 기록을 쓴다(W51 9.2 "TAKEDOWN 이 있으면 구제해도 안 풀림"이 이 기록에 기댄다).
       await setBlinded(tx, { targetType, targetId }, new Date());
-      await tx.auditLog.create({ data: { actor: 'OPERATOR', action: 'TAKEDOWN', targetType, targetId, detail: { note: reason } } });
-      return true;
+      const prior = await tx.auditLog.findFirst({ where: { action: 'TAKEDOWN', targetType, targetId }, select: { id: true } });
+      if (!prior) await tx.auditLog.create({ data: { actor: 'OPERATOR', action: 'TAKEDOWN', targetType, targetId, detail: { note: reason } } });
+      return { already: !!prior };
     });
     if (!found) return fail(404, '대상을 찾을 수 없습니다.');
-    return ok({ blinded: true });
+    return ok(found.already ? { blinded: true, already: true } : { blinded: true });
   } catch (error) {
     return handleError(error);
   }
