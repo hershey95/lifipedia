@@ -56,7 +56,7 @@
   - `isStale`: 89일은 거짓, 90일은 참, 미래 시각은 거짓.
   - `hasOutgoingLink`: `[[A]]` 있음 참, 없음 거짓, 인라인 코드 안의 `[[A]]` 는 `extractWikiLinks` 와 같은 결과.
   - `findUnanswered` 는 DB mock 으로 `blindedAt: null` 이 where 에 들어가는지 1건(`board.test.ts`).
-- **데이터**: 스키마 없음.
+- **데이터**: 스키마 없음. **API**: 없다(서버 컴포넌트가 직접 읽는다).
 - **위험**:
   - 가져온 문서는 편집 기록이 없어 `createdAt` 기준이다. 대량 가져오기 직후 90일이 지나면 한꺼번에 목록에 오른다. 의도한 동작이다(정말 손대지 않은 문서다).
   - 스캔 상한(3000)을 넘으면 뒤쪽 문서는 목록에 안 나온다. 화면에 이미 `scanned` 를 반환하고 있으므로 상한에 닿으면 "앞 3000개만 계산" 한 줄을 보인다.
@@ -68,9 +68,10 @@
 3. **`how-ranking-works/page.tsx:98`**: "한 항목에 한 표" → "한 문서에 한 표". `vote/route.ts:16` 주석도 같이.
 4. **섞인 목록 정렬 링크**: `theme/[slug]/page.tsx` 의 가격대 링크가 `listSort` 대신 `sort` 를 넘긴다(12-09 dev). `listSort` 로 바꾼다. 테스트 없음(화면 동작은 이미 최신순으로 되돌아간다).
 5. **삭제 문서 `/talk`**: `item/[itemSlug]/talk/page.tsx` 의 문서 조회에 `isRemoved: false` 를 넣어 삭제 문서면 `notFound()` 다(12-08 dev, 낮음).
-6. **`takedown` 중복 방지** (`api/admin/takedown/route.ts`): 트랜잭션 안에서 대상을 찾은 뒤, 같은 `targetType`·`targetId` 의 `AuditLog { action: 'TAKEDOWN' }` 가 이미 있으면 새 기록 없이 `ok({ blinded: true, already: true })` 를 돌려준다.
+6. **`takedown` 중복 방지** (`api/admin/takedown/route.ts`): 트랜잭션 안에서 대상을 찾고 **`setBlinded` 는 늘 부른다**(이미 `where blindedAt: null` 이라 멱등이다). 그 뒤 같은 `targetType`·`targetId` 의 `AuditLog { action: 'TAKEDOWN' }` 가 이미 있으면 `auditLog.create` 만 건너뛰고 `ok({ blinded: true, already: true })` 를 돌려준다. 그 사이 구제로 블라인드가 풀렸어도 다시 가려진다.
    - **사건으로 블라인드된 대상에는 기록을 쓴다.** W51 9.2 "TAKEDOWN 이 있는 대상은 구제해도 블라인드를 풀지 않는다"가 이 기록에 기댄다. 그래서 "이미 블라인드면 건너뛴다"로 만들면 안 된다. 기준은 `blindedAt` 이 아니라 TAKEDOWN 기록 유무다.
-   - 테스트(먼저) `admin-cases-route.test.ts` 또는 새 `takedown-route.test.ts`: 두 번 호출하면 TAKEDOWN 행이 1개다. 사건으로 블라인드된 대상에 처음 호출하면 행이 생긴다.
+   - 테스트(먼저) `admin-cases-route.test.ts` 또는 새 `takedown-route.test.ts`: 두 번 호출하면 TAKEDOWN 행이 1개이고 `blindedAt` 은 채워져 있다. 사건으로 블라인드된 대상에 처음 호출하면 행이 생긴다.
+- **데이터**: 없다. **API**: 응답에 `already` 필드가 더해질 뿐 형식은 같다. **화면**: `/item/new` 404, `/talk` 404, 문구 3곳.
 - **위험**: 문구 테스트(`copy-guard.test.ts`)는 이 단어들을 보지 않으므로 영향이 없다. 404 문구를 비교하는 기존 테스트가 있으면 같이 고친다.
 
 ### 2.3 S-2a 출처 읽기 쪽 + 렌더러 통일 (S+S, 화 칸 1)
@@ -84,11 +85,11 @@
   - 문서 페이지 본문은 `wikiLinksToMarkdown(sourceRefsToMarkdown(description, sources.length))` 를 렌더한다. `sources = parseSources(item.sources)`.
   - `WikiMarkdown` 의 `a` 처리에서 `href` 가 `#src-` 로 시작하면 `<sup>` 로 감싸고 `aria-label="출처 n"` 을 단다. L 의 `linkKind` 에서 이 링크는 `anchor` 로 분류되므로 그 분기 안에 둔다(W51 2.8).
   - 본문 아래 `<section aria-labelledby="sources-h">` 에 `<ol>` 을 둔다. 줄마다 `<li id="src-n">` 안에 종류 칩(`SOURCE_KIND_LABEL`) · 제목 링크(`target="_blank" rel="noopener noreferrer nofollow ugc"`, W51 2.9) · `확인 {accessedAt}` 순이다.
-  - 출처가 0개면 섹션 대신 "출처가 없습니다. 편집에서 추가할 수 있습니다."(편집 링크) 한 줄이다. 목차(`extractToc`)에는 넣지 않는다.
-- **테스트(먼저)**: `wiki-markdown.test.ts` 에 `#src-1` 링크가 `<sup>` 와 `aria-label="출처 1"` 로 나오는 것 1건, 일반 앵커는 그대로인 것 1건.
-- **데이터**: 없다. 이 칸 뒤에도 쓰는 경로가 없어 모든 문서가 "출처가 없습니다"를 보인다.
+  - 출처가 0개이고 **본문에 `## 출처` 절도 없을 때만** 섹션 대신 "출처가 없습니다. 편집에서 추가할 수 있습니다."(편집 링크) 한 줄을 보인다. 판정은 `upkeep.ts:13` 의 `SOURCE_SECTION` 정규식을 export 해서 같이 쓴다(토막 판정 "출처 절 없음"과 같은 기준). 가져온 문서는 대부분 본문에 출처 절이 있다. 그래서 이 조건이 없으면 출처 목록 바로 위에 "출처가 없습니다"가 뜬다. 출처가 0개이고 본문 출처 절이 있으면 아무것도 더하지 않는다. 목차(`extractToc`)에는 넣지 않는다.
+- **API**: 없다. **데이터**: 없다. 이 칸 뒤에도 쓰는 경로가 없어 모든 문서의 `sources` 는 `[]` 다.
+- **테스트(먼저)**: `wiki-markdown.test.ts` 에 `#src-1` 링크가 `<sup>` 와 `aria-label="출처 1"` 로 나오는 것 1건, 일반 앵커는 그대로인 것 1건. 빈 안내 판정은 순수 함수 `showNoSourcesNotice(sources, description)` 로 빼서 `sources.test.ts` 에 3건(출처 0·본문 절 없음 → 참, 출처 0·본문 `## 출처` 있음 → 거짓, 출처 1 → 거짓).
 - **위험**:
-  - 본문에 이미 `## 출처` 절이 있는 문서는 출처 절과 "출처가 없습니다" 줄이 같이 보인다. 콘텐츠의 `sources` 를 `Item.sources` 로 옮기는 W46-2(대화형, `content:import`) 전까지의 과도기다. 안내 문구는 바꾸지 않는다. 대신 dev 보고에 "본문 출처 절이 있는 문서 N개"를 적어 W46-2 의 우선순위 근거로 남긴다.
+  - 본문 출처 절과 `Item.sources` 가 둘 다 있는 문서는 출처가 두 번 보인다. 이것은 W46-2(대화형, `content:import`)가 본문 절을 `sources` 로 옮길 때 풀린다. dev 보고에 "본문 출처 절이 있는 문서 N개"를 적어 W46-2 의 우선순위 근거로 남긴다.
   - 미리보기의 렌더 차이(빨간 링크 없음)는 위에서 받아들였다.
 
 ### 2.4 S-2b 출처 쓰기 쪽: API 필수화 + 폼 + GLOSSARY (M, 화 칸 2)
@@ -117,7 +118,7 @@
 - **적용 위치**: 라우트마다 넣지 않고 `src/middleware.ts` 하나에 둔다(쓰기 라우트 20여 개가 한 곳을 지난다). `matcher: '/api/:path*'`. `/api/auth/*`(NextAuth 자체 CSRF)와 `/api/cron/*`(Bearer)는 건너뛴다. 참이면 `403 { error: '허용되지 않은 요청입니다.' }`.
   - `host` 는 `request.headers.get('host')` 다. NAS 리버스 프록시 뒤에서 `host` 가 바뀌면 같은 출처 요청이 막힌다. 그래서 `x-forwarded-host` 가 있으면 그것을 먼저 쓴다. `// ponytail: 프록시 헤더를 믿는다. 프록시가 여럿이면 허용 호스트 목록(env)으로`.
 - **테스트(먼저)** `tests/origin.test.ts`: GET 은 통과, Origin 없음 통과, 같은 호스트 통과, 다른 호스트 차단, `null` 차단, 잘못된 URL 차단, `x-forwarded-host` 우선.
-- **데이터**: 없다.
+- **데이터**: 없다. **화면**: 없다(막힌 요청은 기존 오류 표시 경로로 403 문구가 뜬다).
 - **위험**:
   - 미들웨어가 모든 `/api` 요청에 돈다. 헤더 비교뿐이라 비용은 작다.
   - Content-Type 강제를 같이 하면 `ViewBeacon.tsx:7` 같은 클라이언트 호출을 하나씩 확인해야 한다. 이번 칸에서는 빼고, 필요하면 같은 미들웨어에 한 줄로 더한다.
@@ -136,7 +137,7 @@
 - **순수 함수** (`protection.ts`): `mergeSignals({ reverts: Map, reporters: Map, tops: Set }): Map<string, ProtectionSignals>`. 한쪽에만 있는 문서도 나머지 신호를 0/false 로 채운다.
 - **화면**: `/protected` 새 페이지. 머리에 규칙 한 문단(`PROTECTION_RULES` 값을 그대로)을 둔다. 표는 문서 · 갤러리 · 단계(`protectionLabel`) · 사유(`reasonText`)다. 60초 `unstable_cache`. 헤더에는 링크를 달지 않고 `/contribute` 와 `how-ranking-works` 보호 절에서 링크한다. 상황 갤러리·분류 갤러리 용어는 GLOSSARY 대로 쓴다.
 - **테스트(먼저)** `tests/protection.test.ts`: `mergeSignals` 3건(되돌리기만, 신고만, 셋 다). 그리고 같은 신호에서 `requiredProtection` 결과가 문서 화면과 같은지 1건.
-- **데이터**: 없다.
+- **데이터**: 없다. **API**: 없다(서버 컴포넌트가 직접 읽는다).
 - **위험**:
   - 1위 신호 비용(위 ponytail). 캐시 60초로 줄인다.
   - 문서 화면은 실시간, 목록은 최대 60초 늦다. 머리 문단에 "1분마다 갱신"을 적는다.
@@ -145,7 +146,7 @@
 - `src/lib/abuse.ts` 에 `commentVotesLastHour(db, userId): Promise<number>` 를 둔다. 세 모델(`commentVote`·`postVote`·`postCommentVote`) 합이다. `talk/[commentId]/vote/route.ts:23~26`, `posts/[id]/vote/route.ts:26~28`, `post-comments/[id]/vote/route.ts:23~25` 가 이것을 부른다. `abuse.ts` 가 prisma 를 import 하지 않게 `db` 를 인자로 받는다(지금 `abuse.ts` 가 순수 함수 파일인지 구현 때 확인).
 - `items/[id]/vote/route.ts:36` 위에 주석: "문서 투표는 순위에 들어가므로 댓글·글 투표와 예산을 나눈다(`VOTES_PER_HOUR`). 합치지 않는다."
 - **테스트**: 기존 `comment-vote-route.test.ts` 의 119/120 경계 테스트가 그대로 통과해야 한다. 새 테스트는 `abuse-limits.test.ts` 에 `commentVotesLastHour` 가 세 모델을 다 더하는 것 1건(mock db).
-- **데이터**: 없다. **위험**: 없음(동작 같음). 경계 테스트가 회귀를 잡는다.
+- **데이터**: 없다. **API**: 응답 같음. **화면**: 없다. **위험**: 없음(동작 같음). 경계 테스트가 회귀를 잡는다.
 
 ### 2.8 T 남은 라우트 테스트 (S×4, 목 칸 1)
 코드는 고치지 않는다. 테스트가 결함을 드러내면 그 칸에서 고치지 말고 dev 보고에 적고 다음 칸 앞에 한 줄로 끼운다.
@@ -154,6 +155,7 @@
 - `search`: 빈 질의 400 또는 빈 결과(현재 동작을 고정), 블라인드·삭제 글이 결과에 없다(E1-3 9.3).
 - `themes`(생성): 비로그인 401, 잘못된 slug 400.
 - 하네스는 기존 `vi.mock('@/lib/db')` 방식이다.
+- **데이터·API·화면**: 없다. **위험**: mock 테스트라 실제 쿼리 결함은 못 잡는다. 현재 동작을 고정하는 것이 목적이다.
 
 ### 2.9 남는 칸 순서
 W5-6(2.6) 하나다. 남으면 BACKLOG 12-12 P1 의 다음 항목(모바일 검색 진입)은 집지 않는다. 화면 확인 없이 넣으면 육안 확인 부채만 는다.
@@ -186,7 +188,7 @@ Q ── T(회귀망)
 |---|---|---|---|
 | W3 | — | `upkeep.ts`, `upkeep-service.ts`, `board.ts`, `contribute/page.tsx`, `theme/[slug]/page.tsx` | `upkeep.test.ts`, `board.test.ts` |
 | Z | (`takedown-route.test.ts`) | `item/new/page.tsx`, `taxonomy.ts`, `api/items/route.ts`, 404 라우트 4개, `how-ranking-works/page.tsx`, `theme/[slug]/page.tsx`, `talk/page.tsx`, `api/admin/takedown/route.ts` | `taxonomy.test.ts`, takedown |
-| S-2a | — | `page.tsx`(홈), `MarkdownEditor.tsx`, `WikiMarkdown.tsx`, `item/[itemSlug]/page.tsx` | `wiki-markdown.test.ts` |
+| S-2a | — | `page.tsx`(홈), `MarkdownEditor.tsx`, `WikiMarkdown.tsx`, `item/[itemSlug]/page.tsx`, `sources.ts`, `upkeep.ts`(`SOURCE_SECTION` export) | `wiki-markdown.test.ts`, `sources.test.ts` |
 | S-2b | — | `api/items/route.ts`, `edit/route.ts`, `ItemForm.tsx`, `edit/page.tsx`, (`draft.ts`), `GLOSSARY.md` | `edit-filter-route.test.ts` 또는 새 `edit-route.test.ts`, `items-route.test.ts`, (`draft.test.ts`) |
 | O | `src/lib/origin.ts`, `src/middleware.ts` | — | `origin.test.ts` |
 | Q | — | `abuse.ts`, 투표 라우트 4개 | `abuse-limits.test.ts` |
@@ -217,6 +219,7 @@ Q ── T(회귀망)
 ## 8. 위험 요약
 | 위험 | 대응 |
 |---|---|
+| S-2a 뒤 본문 출처 절이 있는 문서에 "출처가 없습니다"가 뜬다 | 안내는 출처 0개 **이고** 본문 `## 출처` 절이 없을 때만(`SOURCE_SECTION` 공유, 2.3) |
 | S-2a 미리보기가 서버 전용 렌더러를 못 쓴다 | 빨간 링크 없는 모드로 부른다(2.3). 목요일 칸 2 를 넘침 칸으로 비웠다 |
 | S-2b 직후 옛 편집 창이 400 | 폼·API 한 커밋, "새로고침 후 다시 편집" 문구 |
 | 임시 저장 복원이 출처를 지운다 | 2.4 의 `draft.ts` 확인 |
