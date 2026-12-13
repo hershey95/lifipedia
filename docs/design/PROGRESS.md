@@ -127,11 +127,30 @@
 - [x] (df874f5, tsc·vitest 489·build 통과, `content:check` taxonomy 오류 0) G1 `api/items` 소분류(자식 없음 + 깊이 3)만 통과, 나머지 422 · `normalizeTaxonomySeed`(중첩 `children`·`situationSlug`·`placements` → `content:check` taxonomy 0) · H5 `seed.ts` 시드 팔로워 제거 (2.7) — 목. `scripts/import-taxonomy.ts` 의 자체 변환을 이 함수로 바꾸는 것은 대화형 몫
 - [x] (02deebe, tsc·vitest 508·build 통과) S-1 `sources.ts`·`wiki.ts` 해시 호환·`snapshotUrls`·`checkEdit` 출처 URL (2.8, API·폼은 S-2) — 목
 - [x] 회고 `reviews/retro/2026-W51-retro.md` (12-11) — 금 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 남는 칸부터)
-- [ ] 남는 칸 ① S-2 출처 API(편집 필수)·폼·각주·출처 섹션 + GLOSSARY 출처 (2.9)
-- [ ] 남는 칸 ② W3 목록 3종 + `contribute/page.tsx:76` 문구 삭제 (2.10). **못 하면 W52 첫 칸 고정**
-- [ ] 남는 칸 ③ W5-6 보호 중 문서 목록(일괄 쿼리 설계 먼저) (2.10)
+- [~] 남는 칸 ① S-2 출처 API(편집 필수)·폼·각주·출처 섹션 + GLOSSARY 출처 (2.9) — W51 에서 못 함. **→ W52 섹션 S-2a·S-2b**
+- [~] 남는 칸 ② W3 목록 3종 + `contribute/page.tsx:76` 문구 삭제 (2.10) — W51 에서 못 함. **→ W52 섹션 첫 칸(고정)**
+- [~] 남는 칸 ③ W5-6 보호 중 문서 목록(일괄 쿼리 설계 먼저) (2.10) — W51 에서 못 함. **→ W52 섹션 남는 칸(설계는 W52 설계서 2.6)**
 - [~] **사람만**: K③④ 뒤 다크·라이트·375px 육안 확인 → 여기에 "육안 확인 <날짜>" 한 줄. 그 뒤 아래 줄을 `[ ]` 로
 - [~] 가드 1번(`design-tokens.test.ts`) + K-삭제(`tailwind.config.ts` 의 `ink`) — 위 육안 확인 뒤
 - [~] **사람만**: `.env` 에 `ADMIN_USER_IDS` 설정(설계서 6절 1), `dev.db` 시드 팔로우 행 정리(2.7)
 - [~] V 첫 화면 점검 — **대화형·사람만**. 선행은 G1 의 키 수정뿐(G-대화형 ② 완료)
-- [~] E1 1b(추첨·투표·집계·이의·자동 전환) — W52 이후, 1a 운영 확인 뒤(plan 12절)
+- [~] E1 1b(추첨·투표·집계·이의·자동 전환) — W52 이후, 1a 운영 확인 뒤(plan 12절). **12-13 조건 변경 → W52 섹션**
+
+## W52 (12/14~12/20)
+설계서: `docs/design/2026-W52-upkeep-sources-hardening.md` (3절 요일표 순서로 집는다. 절 번호는 이 설계서 기준). ROADMAP 에 W52 표가 없어 W51 회고 4절과 BACKLOG 12-12 권고를 기준으로 했고, 바꾼 것의 이유는 설계서 1절에 있다. 하루 2작업, 커밋마다 `tsc`·`vitest`, 작업 끝에 `build`. **스키마 변경 없음.** 무인 세션은 파일을 지우지 않는다.
+- [ ] W3 목록 3종: `STALE_DAYS`(90, `EditHistory` 마지막 편집 기준, 없으면 `Item.createdAt`)·나가는 링크 없음·답변 없는 추천 요청(`board.ts` `findUnanswered` 로 옮김, `blindedAt: null`, 캐시 밖) + 토막·미편집 오래된 순 + `contribute/page.tsx:76` 문구 삭제 (2.1) — 월 칸 1 **고정**
+- [ ] Z 작은 것: 비리프 `/item/new` `notFound`(`canHoldItems`) · API 404 "항목"→"문서" 4곳 · `how-ranking-works:98` · 섞인 목록 `listSort` · 삭제 문서 `/talk` `notFound` · `takedown` 재호출 때 TAKEDOWN 기록 중복 방지 (2.2) — 월 칸 2
+- [ ] S-2a 출처 읽기 쪽: 홈·편집 미리보기를 `WikiMarkdown` 경로로(렌더러 통일) + 각주 `<sup>` + 출처 섹션·0개 안내 (2.3) — 화 칸 1
+- [ ] S-2b 출처 쓰기 쪽(한 커밋): `edit` 의 `sources` 필수 + `items` 기본 `[]` + `ItemForm` 출처 행 + `edit/page` 초기값 + `draft.ts` 확인 + GLOSSARY 출처 (2.4) — 화 칸 2
+- [ ] O 쓰기 라우트 Origin 검사: `origin.ts` 순수 함수 + `middleware.ts`(`/api/auth`·`/api/cron` 제외, `x-forwarded-host` 우선) (2.5) — 수 칸 1. 끝나면 보안 검토
+- [ ] Q 투표 한도 공용 함수 `commentVotesLastHour` (3곳) + 문서 투표 별도 예산 주석 (2.7) — 수 칸 2
+- [ ] T 남은 라우트 테스트: `cron/snapshot`(인증 거부 먼저)·follow·search·themes (2.8) — 목 칸 1. 목 칸 2 는 넘침 칸
+- [ ] 남는 칸 W5-6 보호 중 문서 목록 `/protected`: 신호 일괄 쿼리(`groupBy` 2개 + (갤러리, 가격대) 쌍마다 `rankTier` 1회) + `mergeSignals` (2.6)
+- [ ] 회고 `reviews/retro/2026-W52-retro.md` — 금 12-18 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 남는 칸부터)
+- [~] **대화형만**: `WikiLink.tsx` 삭제(S-2a 뒤 사용처 0, 설계서 6절 3) · `scripts/import-taxonomy.ts` 를 `normalizeTaxonomySeed` 로 · `scripts/check-content.ts` 교차링크 범위(12-12·13 점검 판단 필요) · RELAY 상태 동기화 문구(회고 4.7) · `takedown` 중복이 Z 로 풀렸는지 확인
+- [~] **대화형·사람 확인 세션**(회고 4.6, 코드 아님): V 첫 화면 점검, K③④·E1·H2/H8 와 이번 주 출처 섹션·W3·보호 목록을 1440·820·375px·다크·라이트로, `dev.db` 분류 수(169/170). 끝나면 W51 "육안 확인" 줄에 날짜를 적고 가드 1번·K-삭제를 `[ ]` 로
+- [~] **사람만**: `.env` 의 `ADMIN_USER_IDS` 설정 → 실제 DB 로 신고→사건→판정→공개 기록 1건 확인. 이것이 E1 1b 착수 조건이다(회고 4.5)
+- [~] **사람만**: W51 "사람만: db:push" 줄 닫기(12-10 반영, PROGRESS W51 E1-1 아래 줄). 운영 DB 반영 때 백업 → `db push` → `Item.sources=''` 행 0 확인(아니면 `'[]'` 로)
+- [~] **사람만**: O 배포 뒤 운영에서 글쓰기 1회로 Origin 검사가 같은 출처를 막지 않는지 확인
+- [~] E1 1b(추첨·투표·집계·이의·자동 전환) — 위 `ADMIN_USER_IDS` 줄이 끝나야 `[ ]` 로 바꾼다
+- [~] W49 7절 표 — 이번에도 고르지 않음(스키마 묶음 없는 주, 설계서 1절 #13)
