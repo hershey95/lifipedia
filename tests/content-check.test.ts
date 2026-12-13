@@ -59,6 +59,13 @@ describe('checkContent', () => {
       expect(warns({ description: '공식몰은 방수 등급을 표기합니다.\n' + '가'.repeat(250) })).toContain('공식 페이지는');
     });
 
+    it('본문·요약에 영어 시간 단위(35 hours, 50H)가 있으면 경고, 인용문은 제외(2026-12-13)', () => {
+      const pad = '가'.repeat(250);
+      expect(warns({ description: '- 최대 35 hours 재생\n' + pad })).toContain('영어 단위');
+      expect(warns({ specSummary: 'ANC 켜짐 50H' })).toContain('영어 단위');
+      expect(warns({ description: '- 최대 35시간 재생\n' + pad })).not.toContain('영어 단위');
+    });
+
     it('본문 문단에 가격 숫자가 있으면 경고, 가격 기준 줄과 출처란은 제외(2026-12-10 안티 프로브)', () => {
       const pad = '가'.repeat(250);
       expect(warns({ description: '## 이 제품을 고르는 이유\n- 판매가는 10,000원입니다.\n' + pad })).toContain('본문에 가격');

@@ -88,6 +88,7 @@ export function checkContent(data: unknown, galleries: string[], linkTargets: st
     const desc = String(it.description ?? '');
     if (/^#{2,3}[^\n]*\d[\d,]*\s*(만\s*)?원/m.test(desc)) add('warn', '소제목에 가격 숫자가 있습니다. 가격은 priceKrw 와 가격 기준 줄에만 둡니다', tag);
     if (/확인되는|확인됩니다/.test(String(it.recommendReason ?? ''))) add('warn', '추천 이유가 검증 기록 말투입니다. 누구에게 맞는지 고르는 기준으로 씁니다', tag);
+    if (/\d\s?(hours?|hrs?|H)\b/.test(`${text}\n${it.specSummary ?? ''}`)) add('warn', '영어 단위(hours·H)가 있습니다. "35시간"처럼 한국어 단위로 씁니다(인용문은 원문 그대로)', tag);
     if (/오버\s?스펙|과한 사양/.test(text)) add('warn', '"오버스펙·과한 사양" 표현이 있습니다. 고가 제품의 단점은 무게·부피·추가 구매품 같은 실제 트레이드오프로 씁니다', tag);
     // 소제목·"## 출처" 이후·"가격 기준" 줄을 뺀 본문
     const body = desc.split(/^##\s*출처/m)[0].split('\n').filter((l) => !/^(#|가격 기준)/.test(l.trim())).join('\n');
