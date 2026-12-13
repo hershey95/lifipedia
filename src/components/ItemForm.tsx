@@ -6,6 +6,7 @@ import { useSession, signIn } from 'next-auth/react';
 import { TIERS, TIER_LABELS, type Tier } from '@/lib/tier';
 import { draftKey, readDraft, writeDraft } from '@/lib/draft';
 import { MarkdownEditor } from './MarkdownEditor';
+import { SOURCE_KINDS, SOURCE_KIND_LABEL, SOURCE_RULES, type ItemSource, type SourceKind } from '@/lib/sources';
 
 export type ItemFormValues = {
   name: string;
@@ -16,6 +17,7 @@ export type ItemFormValues = {
   recommendReason: string | null;
   imageUrl: string | null;
   purchaseLinks: { label: string; url: string }[];
+  sources: ItemSource[];
 };
 
 type Props =
@@ -38,6 +40,7 @@ const EMPTY: ItemFormValues = {
   recommendReason: null,
   imageUrl: null,
   purchaseLinks: [],
+  sources: [],
 };
 
 export function ItemForm(props: Props) {
@@ -180,7 +183,7 @@ export function ItemForm(props: Props) {
               className="btn-ghost"
               onClick={() => {
                 dirty.current = true;
-                setValues(draft.values);
+                setValues((cur) => ({ ...draft.values, sources: draft.values.sources ?? cur.sources })); // 옛 저장본은 출처가 없다: 현재 출처 유지
                 setSummary(draft.summary);
                 setBaseRevision(draft.baseRevision);
                 setFilterWarning(null);
@@ -255,6 +258,7 @@ export function ItemForm(props: Props) {
         maxLength={20000}
         placeholder="어떤 제품인지, 어떤 점이 좋은지 자유롭게 적어 주세요. [[문서 이름]]으로 다른 문서에 연결할 수 있습니다."
       />
+      <p className="-mt-3 text-xs text-fg-subtle">본문에 [^1] 처럼 쓰면 아래 출처 1번으로 연결됩니다.</p>
 
       <MarkdownEditor
         label="한눈에 결론 (선택, 문서 맨 위에 보입니다)"
@@ -325,6 +329,59 @@ export function ItemForm(props: Props) {
             onClick={() => set('purchaseLinks', [...values.purchaseLinks, { label: '', url: '' }])}
           >
             링크 추가
+          </button>
+        ) : null}
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-3">
+        <legend className="text-sm font-medium">
+          출처 <span className="font-normal text-fg-subtle">(선택, 최대 {SOURCE_RULES.MAX_SOURCES}개, 순서가 [^번호]입니다)</span>
+        </legend>
+        {values.sources.map((s, index) => {
+          const put = (patch: Partial<ItemSource>) => {
+            const next = [...values.sources];
+            next[index] = { ...s, ...patch };
+            set('sources', next);
+          };
+          return (
+            <div key={index} className="grid min-w-0 gap-2 rounded-xl border border-border p-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+              <label className="flex min-w-0 flex-col gap-1 text-xs">
+                {index + 1}번 제목
+                <input className="field" required maxLength={SOURCE_RULES.MAX_TITLE} value={s.title} onChange={(e) => put({ title: e.target.value })} />
+              </label>
+              <label className="flex min-w-0 flex-col gap-1 text-xs">
+                URL
+                <input className="field" type="url" required placeholder="https://" value={s.url} onChange={(e) => put({ url: e.target.value })} />
+              </label>
+              <label className="flex min-w-0 flex-col gap-1 text-xs">
+                종류
+                <select className="field" value={s.kind} onChange={(e) => put({ kind: e.target.value as SourceKind })}>
+                  {SOURCE_KINDS.map((k) => (
+                    <option key={k} value={k}>{SOURCE_KIND_LABEL[k]}</option>
+                  ))}
+                </select>
+              </label>
+              <label className="flex min-w-0 flex-col gap-1 text-xs">
+                확인일
+                <input className="field" type="date" value={s.accessedAt ?? ''} onChange={(e) => put({ accessedAt: e.target.value || null })} />
+              </label>
+              <button
+                type="button"
+                className="btn-ghost self-start"
+                onClick={() => set('sources', values.sources.filter((_, i) => i !== index))}
+              >
+                {index + 1}번 출처 삭제
+              </button>
+            </div>
+          );
+        })}
+        {values.sources.length < SOURCE_RULES.MAX_SOURCES ? (
+          <button
+            type="button"
+            className="btn-ghost self-start"
+            onClick={() => set('sources', [...values.sources, { title: '', url: '', kind: 'OFFICIAL', accessedAt: null }])}
+          >
+            출처 추가
           </button>
         ) : null}
       </fieldset>

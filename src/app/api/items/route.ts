@@ -10,6 +10,7 @@ import { toSnapshot, buildDiff, snapshotHash } from '@/lib/wiki';
 import { recordCreate } from '@/lib/contribution';
 import { checkEdit } from '@/lib/edit-filter';
 import { canHoldItems } from '@/lib/taxonomy';
+import { sourcesSchema } from '@/lib/sources';
 
 export const dynamic = 'force-dynamic';
 
@@ -25,6 +26,7 @@ const createBody = z.object({
   recommendReason: z.string().trim().max(5_000).optional(),
   imageUrl: httpUrl.optional(),
   purchaseLinks: z.array(purchaseLink).max(8).default([]),
+  sources: sourcesSchema.default([]),
   /** 가격대 검증 경고를 유저가 확인하고 그대로 진행할 때 true */
   confirmTier: z.boolean().default(false),
 });
@@ -88,6 +90,7 @@ export async function POST(request: Request) {
           recommendReason: body.recommendReason,
           imageUrl: body.imageUrl,
           purchaseLinks: body.purchaseLinks,
+          sources: body.sources,
           createdById: user.id,
         },
       });

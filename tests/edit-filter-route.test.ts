@@ -23,8 +23,8 @@ const stored = {
   name: 'n', tier: 'MID', priceKrw: 10_000, description: '0123456789',
   specSummary: null, recommendReason: null, imageUrl: null, purchaseLinks: [],
 };
-const send = (body: Record<string, unknown>) =>
-  edit(new Request('http://x', { method: 'POST', body: JSON.stringify({ baseRevision: 1, ...stored, ...body }) }), {
+const send = (body: Record<string, unknown>) => // sources 는 S-2b 부터 필수
+  edit(new Request('http://x', { method: 'POST', body: JSON.stringify({ baseRevision: 1, ...stored, sources: [], ...body }) }), {
     params: Promise.resolve({ id: 'i1' }),
   });
 const shortLink = [{ label: 'l', url: 'https://bit.ly/x' }];
@@ -69,5 +69,31 @@ describe('문서 생성 라우트', () => {
     expect(res.status).toBe(422);
     expect((await res.json()).error).toBe('blocked');
     expect(db.$transaction).not.toHaveBeenCalled();
+  });
+});
+
+describe('출처 쓰기 (W52 S-2b)', () => {
+  const src = [{ title: '공식', url: 'https://example.com/a', kind: 'OFFICIAL', accessedAt: '2026-12-13' }];
+  it('edit 에 sources 가 없으면 400 과 새로고침 안내(옛 편집 창)', async () => {
+    const res = await edit(new Request('http://x', { method: 'POST', body: JSON.stringify({ baseRevision: 1, ...stored, description: '0123456789 바뀐 본문' }) }), {
+      params: Promise.resolve({ id: 'i1' }),
+    });
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toContain('새로고침');
+  });
+  it('edit 에 sources 를 넣으면 저장한다', async () => {
+    const res = await send({ sources: src, description: '0123456789 바뀐 본문' });
+    expect(res.status).toBe(200);
+  });
+  it('새 출처의 단축 URL 은 422 blocked', async () => {
+    const res = await send({ sources: [{ ...src[0], url: 'https://bit.ly/x' }], confirmed: true });
+    expect(res.status).toBe(422);
+    expect((await res.json()).error).toBe('blocked');
+  });
+  it('생성은 sources 없이도 통과한다(기본 [])', async () => {
+    db.theme.findUnique.mockResolvedValue({ id: 't1', status: 'ACTIVE', kind: 'SITUATION' });
+    const body = { themeSlug: 's', name: 'n', tier: 'MID', description: '0123456789' };
+    const res = await create(new Request('http://x', { method: 'POST', body: JSON.stringify(body) }));
+    expect(res.status).not.toBe(400);
   });
 });

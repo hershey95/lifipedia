@@ -81,7 +81,7 @@ const ctx = { params: Promise.resolve({ id: 'i1' }) };
 type Route = (r: Request, c: typeof ctx) => Promise<Response>;
 const post = (route: Route, body: unknown) =>
   route(new Request('http://x', { method: 'POST', body: JSON.stringify(body) }), ctx);
-const editBody = { baseRevision: 1, name: 'n', tier: 'MID', description: '0123456789', purchaseLinks: [] };
+const editBody = { baseRevision: 1, name: 'n', tier: 'MID', description: '0123456789', purchaseLinks: [], sources: [] };
 
 beforeEach(() => {
   vi.clearAllMocks();

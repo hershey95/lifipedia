@@ -7,6 +7,7 @@ import { currentUser } from '@/lib/auth';
 import { canEditAt, protectionMessage, reasonText, userLevel } from '@/lib/protection';
 import { loadProtection } from '@/lib/protection-service';
 import { ItemForm } from '@/components/ItemForm';
+import { parseSources } from '@/lib/sources';
 
 export const metadata: Metadata = { title: '문서 편집', robots: { index: false } };
 
@@ -80,6 +81,7 @@ export default async function EditItemPage({ params }: { params: Promise<{ slug:
             recommendReason: item.recommendReason,
             imageUrl: item.imageUrl,
             purchaseLinks: (item.purchaseLinks as { label: string; url: string }[] | null) ?? [],
+            sources: parseSources(item.sources),
           }}
         />
       </div>

@@ -10,6 +10,7 @@ import { REVERT_LOOKBACK_REVISIONS } from '@/lib/contribution-rules';
 import { canEditAt, protectionMessage, userLevel } from '@/lib/protection';
 import { loadProtection } from '@/lib/protection-service';
 import { checkEdit } from '@/lib/edit-filter';
+import { sourcesSchema } from '@/lib/sources';
 
 export const dynamic = 'force-dynamic';
 
@@ -27,6 +28,8 @@ const body = z.object({
   recommendReason: z.string().trim().max(5_000).nullable().optional(),
   imageUrl: httpUrl.nullable().optional(),
   purchaseLinks: z.array(z.object({ label: z.string().trim().min(1).max(40), url: httpUrl })).max(8),
+  /** 필수(W52 S-2b): 빠지면 출처가 지워진 채 저장되므로 받지 않는다. */
+  sources: sourcesSchema,
 });
 
 export async function POST(request: Request, ctx: { params: Promise<{ id: string }> }) {
@@ -40,7 +43,12 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     const rate = checkRate(recentEdits, ABUSE_LIMITS.EDITS_PER_HOUR, 3_600);
     if (!rate.allowed) return fail(429, rate.reason!);
 
-    const payload = body.parse(await request.json().catch(() => null));
+    const raw: unknown = await request.json().catch(() => null);
+    // 출처 칸이 생기기 전에 열린 편집 창은 sources 를 보내지 않는다.
+    if (raw && typeof raw === 'object' && !('sources' in raw)) {
+      return fail(400, '편집 화면이 바뀌었습니다. 새로고침 후 다시 편집해 주세요.');
+    }
+    const payload = body.parse(raw);
 
     const item = await prisma.item.findUnique({
       where: { id: itemId },

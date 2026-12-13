@@ -1,6 +1,7 @@
 /** 편집 폼 임시 저장(W49 W5) — 순수 함수. localStorage 접근은 폼이 한다. */
 import { z } from 'zod';
 import { TIERS } from '@/lib/tier';
+import { SOURCE_KINDS } from '@/lib/sources';
 
 const schema = z.object({
   baseRevision: z.number(),
@@ -14,6 +15,10 @@ const schema = z.object({
     recommendReason: z.string().nullable(),
     imageUrl: z.string().nullable(),
     purchaseLinks: z.array(z.object({ label: z.string(), url: z.string() })),
+    /** 옛 저장본에는 없다(undefined). 폼은 그때 현재 출처를 유지한다 — [] 로 채우면 복원이 출처를 지운다. */
+    sources: z
+      .array(z.object({ title: z.string(), url: z.string(), kind: z.enum(SOURCE_KINDS), accessedAt: z.string().nullable() }))
+      .optional(),
   }),
 });
 

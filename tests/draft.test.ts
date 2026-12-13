@@ -26,3 +26,12 @@ describe('편집 임시 저장', () => {
     }
   });
 });
+
+describe('임시 저장의 출처 (W52 S-2b)', () => {
+  it('sources 가 따라온다. 옛 저장본(sources 없음)은 undefined 로 읽혀 폼이 현재 출처를 지키게 한다', () => {
+    const v = { name: 'n', tier: 'MID' as const, priceKrw: null, description: 'd', specSummary: null, recommendReason: null, imageUrl: null, purchaseLinks: [] };
+    const s = [{ title: 't', url: 'https://a.b', kind: 'OFFICIAL' as const, accessedAt: null }];
+    expect(readDraft(writeDraft(1, { ...v, sources: s }, ''))?.values.sources).toEqual(s);
+    expect(readDraft(writeDraft(1, v, ''))?.values.sources).toBeUndefined();
+  });
+});
