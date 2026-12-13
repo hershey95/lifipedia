@@ -13,7 +13,7 @@ const body = z.object({ type: z.enum(['UP', 'DOWN']) });
 
 /**
  * 추천/비추천.
- *  - 한 유저는 한 항목에 한 표만 가진다(DB unique). 같은 방향 재투표는 취소로 동작한다.
+ *  - 한 유저는 한 문서에 한 표만 가진다(DB unique). 같은 방향 재투표는 취소로 동작한다.
  *  - 가중치는 투표 '시점'의 신뢰도로 고정되어 과거 랭킹의 재현성을 보장한다.
  *  - 표 쓰기와 점수 재계산은 한 트랜잭션이다. 동시 요청의 unique 충돌(P2002)은 409 가 된다.
  */
@@ -30,7 +30,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
       where: { id: itemId },
       select: { id: true, isRemoved: true, theme: { select: { id: true, status: true } } },
     });
-    if (!item || item.isRemoved) return fail(404, '항목을 찾을 수 없습니다.');
+    if (!item || item.isRemoved) return fail(404, '문서를 찾을 수 없습니다.');
     if (!canContribute(item.theme.status)) return fail(403, '정식 분류 갤러리에서만 투표할 수 있습니다.');
 
     const recentVotes = await countSince(prisma.vote, { userId: user.id }, 3_600);

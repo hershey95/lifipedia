@@ -30,7 +30,7 @@ export default async function TalkPage({ params, searchParams }: Params) {
   if (docSlug === null || themeSlug === null) notFound();
 
   const item = await prisma.item.findFirst({
-    where: { slug: docSlug, theme: { slug: themeSlug } },
+    where: { slug: docSlug, isRemoved: false, theme: { slug: themeSlug } },
     select: {
       id: true, name: true, slug: true,
       theme: { select: { slug: true, name: true } },

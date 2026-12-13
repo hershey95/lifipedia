@@ -620,7 +620,7 @@ export default async function ThemePage({ params, searchParams }: Params) {
               {[null, ...TIERS].map((t) => (
                 <Link
                   key={t ?? 'all'}
-                  href={feedHref(theme.slug, { tab: 'list', sort, tier: t })}
+                  href={feedHref(theme.slug, { tab: 'list', sort: listSort, tier: t })}
                   aria-current={tierFilter === t ? 'page' : undefined}
                   className="filter-chip"
                 >

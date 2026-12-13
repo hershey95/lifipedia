@@ -31,7 +31,7 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     if (block.length) return fail(422, 'blocked', { block });
 
     const item = await prisma.item.findUnique({ where: { id: itemId }, select: { id: true, isRemoved: true } });
-    if (!item || item.isRemoved) return fail(404, '항목을 찾을 수 없습니다.');
+    if (!item || item.isRemoved) return fail(404, '문서를 찾을 수 없습니다.');
 
     let parentAuthorId: string | null = null;
     if (payload.parentId) {

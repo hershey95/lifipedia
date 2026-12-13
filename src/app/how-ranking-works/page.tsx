@@ -95,7 +95,7 @@ export default function HowRankingWorksPage() {
 
       <Section title="4. 어뷰징 방지">
         <ul className="flex list-disc flex-col gap-2 pl-5 text-fg">
-          <li>한 유저는 한 항목에 한 표만 가집니다. 같은 버튼을 다시 누르면 투표가 취소됩니다.</li>
+          <li>한 유저는 한 문서에 한 표만 가집니다. 같은 버튼을 다시 누르면 투표가 취소됩니다.</li>
           <li>시간당 투표 {ABUSE_LIMITS.VOTES_PER_HOUR}회, 편집 {ABUSE_LIMITS.EDITS_PER_HOUR}회, 하루 상황 갤러리 제안{ABUSE_LIMITS.THEME_PROPOSALS_PER_DAY}회로 제한합니다.</li>
           <li>
             가입 {RANKING_CONSTANTS.NEW_ACCOUNT_DAYS}일 미만 계정의 표는 {RANKING_CONSTANTS.NEW_ACCOUNT_MULTIPLIER}배로 축소됩니다.

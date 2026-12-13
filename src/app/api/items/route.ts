@@ -9,7 +9,7 @@ import { canContribute } from '@/lib/theme-lifecycle';
 import { toSnapshot, buildDiff, snapshotHash } from '@/lib/wiki';
 import { recordCreate } from '@/lib/contribution';
 import { checkEdit } from '@/lib/edit-filter';
-import { isLeafCategory } from '@/lib/taxonomy';
+import { canHoldItems } from '@/lib/taxonomy';
 
 export const dynamic = 'force-dynamic';
 
@@ -54,7 +54,7 @@ export async function POST(request: Request) {
     const cats = theme.kind === 'CATEGORY'
       ? await prisma.theme.findMany({ where: { kind: 'CATEGORY' }, select: { id: true, parentId: true } })
       : [];
-    if (!isLeafCategory(theme.id, cats)) return fail(422, '문서는 소분류에서만 만들 수 있습니다.');
+    if (!canHoldItems(theme, cats)) return fail(422, '문서는 소분류에서만 만들 수 있습니다.');
     if (!canContribute(theme.status)) {
       return fail(403, '정식 승격된 분류 갤러리에서만 문서를 작성할 수 있습니다.', { status: theme.status });
     }

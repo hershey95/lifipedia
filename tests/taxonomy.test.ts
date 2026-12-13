@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { categoryPath, descendantIds, isLeaf, planReassignment, tierTopsByLeaf, type CategoryNode } from '@/lib/taxonomy';
+import { canHoldItems, categoryPath, descendantIds, isLeaf, planReassignment, tierTopsByLeaf, type CategoryNode } from '@/lib/taxonomy';
 
 describe('descendantIds', () => {
   const tree: CategoryNode[] = [
@@ -89,5 +89,18 @@ describe('tierTopsByLeaf (H8: 중·대분류는 소분류별 저·중·고가 �
     expect(r[0].tops.MID?.id).toBe('b');
     expect(r[0].tops.PREMIUM?.id).toBe('c');
     expect(r[0].tops.BUDGET).toBeUndefined();
+  });
+});
+
+describe('canHoldItems (W52 Z: /item/new·POST /api/items 공용 판정)', () => {
+  const cats: CategoryNode[] = [
+    { id: 'big', parentId: null },
+    { id: 'mid', parentId: 'big' },
+    { id: 'leaf', parentId: 'mid' },
+  ];
+  it('소분류만 참, 중분류·상황 갤러리는 거짓', () => {
+    expect(canHoldItems({ id: 'leaf', kind: 'CATEGORY' }, cats)).toBe(true);
+    expect(canHoldItems({ id: 'mid', kind: 'CATEGORY' }, cats)).toBe(false);
+    expect(canHoldItems({ id: 's', kind: 'SITUATION' }, cats)).toBe(false);
   });
 });

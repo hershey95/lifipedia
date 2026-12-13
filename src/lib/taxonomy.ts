@@ -31,6 +31,11 @@ export function isLeafCategory(id: string, cats: CategoryNode[]): boolean {
   return isLeaf(id, cats) && categoryPath(id, cats)?.length === MAX_CATEGORY_DEPTH;
 }
 
+/** 문서를 둘 수 있는 곳: 소분류 분류 갤러리만(ADR 0006). */
+export function canHoldItems(theme: { id: string; kind: string }, cats: CategoryNode[]): boolean {
+  return theme.kind === 'CATEGORY' && isLeafCategory(theme.id, cats);
+}
+
 /** 자기 + 모든 하위 분류 id. */
 export function descendantIds(rootId: string, cats: CategoryNode[]): string[] {
   const ids = new Set([rootId]);
