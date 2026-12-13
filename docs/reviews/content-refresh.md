@@ -75,10 +75,47 @@
 
 ---
 
-## 4. 권장 리프레시 실행 순서
+## 4. 권장 리프레시 실행 순서 및 후속 조치 현황
 
-1. **1단계(P0) — `content/camping-2.json` 출처 복구 또는 아카이브 결정**: `prod.danawa.com`(`HTTP 403`)과 해외 자사몰(`HTTP 429`)을 `HTTP 200` 정적 HTML이 확인되는 국내 정식 유통 판매처로 교체하거나, 이미 분리된 단일 품목 문서(`camping-lantern.json`, `inflatable-air-pads.json`, `down-backpacking-sleeping-bags.json`)로 역할을 이관할지 Claude와 정리.
-2. **2단계(P1) — `content/camping.json` 규칙·출처 정비**:
-   - `[[...]]` 상황 갤러리명 위키링크 4건 즉시 제거.
-   - `priceKrw` 오름차순 재정렬 및 `korea.kr` 동일 URL 3중 사용 경고 해소.
-   - 품절·지난 행사 출처(`벤딕트`, `오늘마트`), `kr.ecoflow.com`/`jackery.com`(`HTTP 429`), `헬리녹스 체어원` 사양 `evidence` 보강.
+1. **1단계(P1 우선 실행 완료) — `content/camping.json` 규칙·출처 정비** *(2026-12-14 완료)*
+   - 혼합 품목 구성 6개는 삭제하지 않고 유지하되, 아래 5절 `'전문 문서 참조'` 매핑을 기록함.
+2. **2단계(P0 보류 중) — `content/camping-2.json` 대체 출처 후보 정리** *(운영 DB 반영 보류 상태이므로 본 파일은 수정하지 않고 아래 6절 후보표만 정리)*
+
+---
+
+## 5. `content/camping.json` (P1) 정비 완료 내역 및 전문 문서 참조
+
+### 정비 내역 (`2026-12-14` 실행)
+- **상황 갤러리명 위키링크 4건 평문 전환**: `[[캠핑·차박 갤러리]]` × 2 → `캠핑·차박 상황 갤러리`, `[[주방 & 미식 갤러리]]` → `주방 & 미식 상황 갤러리`, `[[작업용 노트북 갤러리]]` → `작업용 노트북 상황 갤러리`.
+- **`priceKrw` 엄격 오름차순 정렬**: `99,000 → 115,000 → 129,900 → 299,900 → 1,449,990 → 2,249,000` (티어: `BUDGET` 2 → `MID` 2 → `PREMIUM` 2).
+- **`HTTP 429`·중복 출처 해소**:
+  - `에코플로우 RIVER 2`: `kr.ecoflow.com`(`HTTP 429`) → `https://www.e-himart.co.kr/app/goods/goodsDetail?goodsNo=0066533061` (롯데하이마트, `HTTP 200`).
+  - `잭커리 1000 Plus + 솔라패널 세트`: `jackery.com`(`HTTP 429`) → `https://beardogs.co.kr/product/detail.html?product_no=1409` (베어독스 캠핑 본체 단품 참고, `HTTP 200`), `korea.kr` 중복 → `https://www.korea.kr/news/policyNewsView.do?newsId=148962298` (`HTTP 200`).
+  - `에코플로우 DELTA 2 Max`: `korea.kr` 중복 → `https://www.korea.kr/news/reporterView.do?newsId=148963434` (`HTTP 200`).
+- **`헬리녹스 체어원 클래식` 스펙 인용 보강**: `helinox.co.kr`에서 패킹 무게 `965g`·내하중 `145kg`·수납 케이스 `35.5 x 11 x 11cm`·`DAC` 알루미늄 합금·`블루사인®` 인증 재활용 `600D` 폴리에스테르 원문 인용 4건 추가.
+- **재확인 가능 출처 조회일 갱신**: 전 출처 `accessedAt` 을 `2026-12-14` 로 갱신 (`벤딕트` 코스트코 온라인 품절·`코도리` 오늘마트 지난 행사 링크는 현 상태 명시 유지).
+- **검증 결과**: `content:check` **오류 0, 경고 0** / `collect-facts.py` 전 15개 URL **HTTP 200**, 전 23건 인용 **FOUND (`NOT_FOUND 0`)**.
+
+### 혼합 품목 유지 및 전문 문서 참조
+> `content/camping.json` 의 혼합 품목은 삭제하지 않고 유지하며, 각 품목군은 아래 단일 유형 전문 문서를 함께 참조합니다.
+
+| `content/camping.json` 항목 | 품목군 | 대응 전문 문서(참조) |
+|---|---|---|
+| 벤딕트 차박 에어매트 프로 | 차박·자충 매트 | `content/self-inflating-car-mats.json` (전문 문서 참조) |
+| 헬리녹스 체어원 클래식 | 경량 캠핑 의자 | `content/ultralight-camping-chairs.json` (전문 문서 참조) |
+| 코도리 가스 버너 세트 | 고화력·해바라기 버너 | `content/sunflower-high-output-burners.json` (전문 문서 참조) |
+| 에코플로우 RIVER 2 / 잭커리 1000 Plus / DELTA 2 Max | 캠핑용 파워뱅크 | `content/camping-power.json` (전문 문서 참조) |
+
+---
+
+## 6. `content/camping-2.json` (P0, 운영 DB 반영 보류) 차단 출처 대체 후보
+
+> `content/camping-2.json` 은 운영 DB 반영 보류 상태이므로 본 파일을 수정하지 않고, `collect-facts.py` 에서 차단(`prod.danawa.com` `HTTP 403` 5건·해외 자사몰 `HTTP 429` 4건)된 출처를 대체할 국내 정적 HTML 후보(`2026-12-14` 기준 `HTTP 200` & `robots.txt` 허용 확인)만 정리합니다.
+
+| 항목 | 차단된 기존 출처 | 국내 대체 출처 후보 (`HTTP 200` / `robots` 허용 확인) | 재정비 시 추가 확인 필요 사항 |
+|---|---|---|---|
+| **크레모아 쓰리페이스 미니** | `prod.danawa.com` (`403`) | 심바공구 (`https://m.simbatool.co.kr/product/%ED%81%AC%EB%A0%88%EB%AA%A8%EC%95%84-3%ED%8E%98%EC%9D%B4%EC%8A%A4-%EB%AF%B8%EB%8B%88-led-%EC%BA%A0%ED%95%91%EB%9E%9C%ED%84%B4-%EC%95%84%EC%9B%83%EB%8F%84%EC%96%B4-%EC%A1%B0%EB%AA%85-%ED%9C%B4%EB%8C%80%EC%9A%A9-%EC%B6%A9%EC%A0%84%EC%8B%9D-%EB%AF%B8%EB%8B%88%EB%9E%9C%ED%84%B4-%EC%B0%A8%EB%B0%95-%EB%B0%B1%ED%8C%A8%ED%82%B9-%EC%9E%91%EC%97%85%EB%93%B1-%EB%8B%A4%ED%81%AC%EA%B7%B8%EB%A0%88%EC%9D%B4/49057/category/50/display/1/`) | 기존 1차 출처 `m.prismlight.co.kr` 유지 가능; `생활방수`·부가기능 텍스트 인용 확보 및 `[[고광량 메인 캠핑 랜턴]]` 링크 처리 결정 필요 (대응 전문 문서: `content/camping-lantern.json`) |
+| **골제로 라이트하우스 마이크로 플래시** | `goalzero.com` (`429`), `prod.danawa.com` (`403`) | 오캠프 (`https://ocamp.co.kr/product/%EC%A0%95%ED%92%88%EA%B5%AD%EB%82%B4%EB%B0%9C%EC%86%A1-%EA%B3%A8%EC%A0%9C%EB%A1%9C-%EB%9D%BC%EC%9D%B4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4-%EB%A7%88%EC%9D%B4%ED%81%AC%EB%A1%9C-%ED%94%8C%EB%9E%98%EC%89%AC-usb-%EC%B6%A9%EC%A0%84%EC%8B%9D-%EB%9E%9C%ED%84%B4-goal-zerolighthouse-micro-flash-/2868/`, 56,000원·68g·120루멘 표기) | IPX6·150루멘·USB 5V 1A 세부 스펙 텍스트가 포함된 국내 2차 판매처 추가 확보 필요 (대응 전문 문서: `content/camping-lantern.json`) |
+| **써머레스트 네오에어 엑스라이트 NXT R** | `cascadedesigns.com` (`429`), `prod.danawa.com` (`403`) | 시에라아웃도어 (`https://sierraoutdoor.co.kr/product/%EC%8D%A8%EB%A8%B8%EB%A0%88%EC%8A%A4%ED%8A%B8-%EB%84%A4%EC%98%A4%EC%97%90%EC%96%B4-%EC%97%91%EC%8A%A4%EB%9D%BC%EC%9D%B4%ED%8A%B8-nxt-l/1949/`) | 위 후보는 L(Large) 규격 페이지이므로 Regular(`R`) 규격 판매처·R-value 4.5 ASTM F3340 명시 여부·무게(370g) 텍스트 확보 필요 (대응 전문 문서: `content/inflatable-air-pads.json`) |
+| **네이처하이크 클라우드피크 2 텐트 20D** | `naturehike.com` (`429`), `prod.danawa.com` (`403`) | 아토즈캠핑 (`https://atozcamping.co.kr/product/%EB%84%A4%EC%9D%B4%EC%B2%98%ED%95%98%EC%9D%B4%ED%81%AC-%ED%81%B4%EB%9D%BC%EC%9A%B0%EB%93%9C%ED%94%BC%ED%81%AC2-%ED%85%90%ED%8A%B8-20d/1525/`, 판매가 229,000원) | 국내 정식 유통·A/S 여부와 원단(20D)·내수압·최소무게 텍스트 사양 포함 2차 출처 확보 필요 |
+| **씨투써밋 스파크 7도 레귤러** | `seatosummit.com` (`429`), `prod.danawa.com` (`403`) | 애니기어 (`http://www.anygear.co.kr/shop/shopdetail.html?branduid=1093200`), 가야미 (`http://www.gayamy.co.kr/shop/shopdetail.html?branduid=999838`) | 850+ 필파워·ISO 23537 온도·10D 원단·363g 무게의 정적 HTML 텍스트 인용 가능 여부 확인 필요 (대응 전문 문서: `content/down-backpacking-sleeping-bags.json`) |
