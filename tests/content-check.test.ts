@@ -61,8 +61,10 @@ describe('checkContent', () => {
 
     it('KC 미인증·직구 제품은 경고(가스·전기·배터리 안전 인증, 2026-12-13)', () => {
       const pad = '가'.repeat(250);
-      expect(warns({ description: '- KC 미인증 직구 제품이라 주의\n' + pad })).toContain('KC');
-      expect(warns({ description: '- KC 인증 국내 정식 유통\n' + pad })).not.toContain('KC 미인증');
+      expect(warns({ name: '강염 버너', description: '- KC 미인증 직구 제품이라 주의\n' + pad })).toContain('KC');
+      expect(warns({ name: '강염 버너', description: '- KC 인증 국내 정식 유통\n' + pad })).not.toContain('KC 미인증');
+      // 인증 대상이 아닌 제품(테이블 등)의 해외직구 가격 기준은 경고하지 않는다
+      expect(warns({ name: '롤 테이블', description: pad + '\n가격 기준: 해외직구 기준' })).not.toContain('KC 미인증');
     });
     it('가스·연소 기구에 밀폐 공간·일산화탄소 경고가 없으면 경고(2026-12-13 해바라기 버너)', () => {
       const pad = '가'.repeat(250);
