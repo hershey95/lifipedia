@@ -59,6 +59,11 @@ describe('checkContent', () => {
       expect(warns({ description: '공식몰은 방수 등급을 표기합니다.\n' + '가'.repeat(250) })).toContain('공식 페이지는');
     });
 
+    it('KC 미인증·직구 제품은 경고(가스·전기·배터리 안전 인증, 2026-12-13)', () => {
+      const pad = '가'.repeat(250);
+      expect(warns({ description: '- KC 미인증 직구 제품이라 주의\n' + pad })).toContain('KC');
+      expect(warns({ description: '- KC 인증 국내 정식 유통\n' + pad })).not.toContain('KC 미인증');
+    });
     it('가스·연소 기구에 밀폐 공간·일산화탄소 경고가 없으면 경고(2026-12-13 해바라기 버너)', () => {
       const pad = '가'.repeat(250);
       expect(warns({ name: '강염 버너', specSummary: '8,500kcal/h', description: '## 안전·관리\n- 화기 주의\n' + pad })).toContain('일산화탄소');
