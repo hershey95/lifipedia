@@ -59,6 +59,12 @@ describe('checkContent', () => {
       expect(warns({ description: '공식몰은 방수 등급을 표기합니다.\n' + '가'.repeat(250) })).toContain('공식 페이지는');
     });
 
+    it('가스·연소 기구에 밀폐 공간·일산화탄소 경고가 없으면 경고(2026-12-13 해바라기 버너)', () => {
+      const pad = '가'.repeat(250);
+      expect(warns({ name: '강염 버너', specSummary: '8,500kcal/h', description: '## 안전·관리\n- 화기 주의\n' + pad })).toContain('일산화탄소');
+      expect(warns({ name: '강염 버너', description: '## 안전·관리\n- 텐트 안 사용 금지(일산화탄소 중독)\n' + pad })).not.toContain('일산화탄소');
+      expect(warns({ name: '폴딩 체어', description: pad })).not.toContain('일산화탄소');
+    });
     it('본문·요약에 영어 시간 단위(35 hours, 50H)가 있으면 경고, 인용문은 제외(2026-12-13)', () => {
       const pad = '가'.repeat(250);
       expect(warns({ description: '- 최대 35 hours 재생\n' + pad })).toContain('영어 단위');
