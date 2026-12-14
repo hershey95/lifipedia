@@ -1,8 +1,8 @@
 # 4편 — 노이즈캔슬링 헤드폰 업로드 키트 (`upload-kit.md`)
 
-> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-longform.mp4` (`3840×2160`, `247.07s`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-shortform.mp4` (`1080×1920`, `54.80s`)
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-longform.mp4` (`3840×2160`, `254.20s`, `235.6MB`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-shortform.mp4` (`1080×1920`, `56.40s`, `17.0MB`)
 > **기준 문서**: `docs/reviews/video/ep4-headphones/FACTS.md` (`content/anc-headphones.json` 9종 기준)
-> **기준 타임라인**: `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-longform.fcpxml` (총 4분 07초, 247.07초)
+> **기준 타임라인**: `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-longform.fcpxml` (총 4분 14초, 254.20초)
 > **주의**: 제목에 `"1위"`·`"최고"` 단정 및 가격 숫자 미사용. 가격 `null` 3종(`스페이스 원`, `WH-CH720N`, `모멘텀 4 와이어리스`)은 설명란에서도 가격 언급 없음. 모든 챕터 10초 이상 충족.
 
 ---
@@ -48,11 +48,15 @@
 [챕터]
 0:00 인트로 및 세 대표 한눈에 보기
 0:29 저가 대표 — 앤커 사운드코어 스페이스 Q45
-1:13 중가 대표 — 보스 QC 헤드폰 2세대
-1:49 고가 대표 — 소니 WH-1000XM6
-2:33 함께 참고할 대안 6종
-3:11 충전식 무선 헤드폰 안전·관리 수칙
-3:34 최종 요약표 및 마무리
+1:12 중가 대표 — 보스 QC 헤드폰 2세대
+1:48 고가 대표 — 소니 WH-1000XM6
+2:31 함께 참고할 대안 6종
+3:10 충전식 무선 헤드폰 안전·관리 수칙
+3:41 최종 요약표 및 마무리
+
+[안전 및 KC 인증 확인 안내]
+- 충전식 리튬 배터리·무선 제품이므로 구매 전 제품 라벨의 KC 안전·전파 인증 표시를 확인하고, 정격 충전기와 케이블을 사용하세요.
+- 도로나 자전거 주행 중에는 주변 소리 허용 모드나 낮은 볼륨을 유지하고, 장기 보관 시 과방전·눌림을 피하세요.
 
 [출처 URL]
 - 앤커코리아 공식몰 (스페이스 Q45): https://ankerkorea.co.kr/product/detail.html?product_no=73
@@ -80,14 +84,14 @@
 ```text
 0:00 인트로 및 세 대표 한눈에 보기
 0:29 저가 대표 — 앤커 사운드코어 스페이스 Q45
-1:13 중가 대표 — 보스 QC 헤드폰 2세대
-1:49 고가 대표 — 소니 WH-1000XM6
-2:33 함께 참고할 대안 6종
-3:11 충전식 무선 헤드폰 안전·관리 수칙
-3:34 최종 요약표 및 마무리
+1:12 중가 대표 — 보스 QC 헤드폰 2세대
+1:48 고가 대표 — 소니 WH-1000XM6
+2:31 함께 참고할 대안 6종
+3:10 충전식 무선 헤드폰 안전·관리 수칙
+3:41 최종 요약표 및 마무리
 ```
 
-* FCPXML 스파인 대조(총 247.07초 ≈ 4:07, 모든 챕터 10초 이상 충족 — 최소 구간 22.80초, 마지막 구간 32.97초): `S01_Intro_Swappable`+`S02_Opening_Lineup` (`0:00`, 29.03초), `S03_Q45_Spec` (`0:29`), `S05_BoseQC2_Spec` (`1:13`), `S07_SonyXM6_Spec` (`1:49`), `S10_Alternatives` (`2:33`), `S11_Safety` (`3:11`, 22.80초), `S12_Summary`+`S13_Outro` (`3:34`, 32.97초).
+* FCPXML 스파인 대조(총 254.20초 ≈ 4:14, 모든 챕터 10초 이상 충족 — 최소 구간 30.97초, 마지막 구간 32.97초): `S01_Intro_Swappable`+`S02_Opening_Lineup` (`0:00`, 29.03초), `S03_Q45_Spec` (`0:29`), `S05_BoseQC2_Spec` (`1:12`), `S07_SonyXM6_Spec` (`1:48`), `S10_Alternatives` (`2:31`), `S11_Safety` (`3:10`, 30.97초), `S12_Summary`+`S13_Outro` (`3:41`, 32.97초).
 
 ---
 

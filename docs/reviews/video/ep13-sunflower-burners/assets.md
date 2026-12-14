@@ -16,5 +16,5 @@
 - 롱폼 8트랙 (`00_intro.wav` B안 분리 포함) + 숏폼 2트랙 (`short_00_intro.wav` B안 분리 포함)
 
 ## 4. 타임라인 & 최종 렌더링 산출물
-- `sunflower-burners-3way-longform.fcpxml` → `sunflower-burners-3way-longform.mp4` (`3840×2160` 30fps, `286.97s`, `213.2MB`)
-- `sunflower-burners-3way-shortform.fcpxml` → `sunflower-burners-3way-shortform.mp4` (`1080×1920` 30fps, `58.33s`, `10.9MB`)
+- `sunflower-burners-3way-longform.fcpxml` → `sunflower-burners-3way-longform.mp4` (`3840×2160` 30fps, `283.00s`, `210.5MB`)
+- `sunflower-burners-3way-shortform.fcpxml` → `sunflower-burners-3way-shortform.mp4` (`1080×1920` 30fps, `59.63s`, `11.1MB`)

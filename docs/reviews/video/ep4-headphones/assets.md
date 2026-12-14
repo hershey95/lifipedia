@@ -1,7 +1,7 @@
 # 4편 — 노이즈캔슬링 헤드폰 공식 소스 및 제작 자산 목록 (`assets.md`)
 
 > **로컬 저장 폴더** (git 커밋 제외): `/Users/macmini/Movies/lifipedia-video-assets/headphones/`
-> **최종 갱신**: 2026-12-13 (공식 이미지·영상 수집 및 시각 검수, 4K 그래픽 7종, 인트로 B 분리 `edge-tts` WAV 10트랙, FCPXML 2종 완성)
+> **최종 갱신**: 2026-12-14 (표현 감사 반영: Q45 그래픽·TTS 수정, KC 안전·전파 인증 라벨 안내 보강, 재렌더 완료)
 > **저작권 고지**: 사진·영상 저작권은 각 제조사(Anker Korea, Bose Korea, Sony Korea)에 있음.
 
 ---
@@ -24,15 +24,15 @@
 ## 2. 자체 제작 4K 그래픽 (`graphics/`) & `edge-tts` 오디오 (`tts/`)
 
 * **4K 그래픽 (`3840×2160` PNG 7종, Chrome headless 렌더링, 하단 흰 띠 없음·오버플로 없음 시각 검수 완료)**:
-  * `opening_lineup.png` (`1,707,884B`), `spec_q45.png` (`1,572,303B`), `spec_bose_qc2.png` (`1,568,521B`), `spec_sony_xm6.png` (`1,904,630B`), `alternatives_card.png` (`1,476,207B`, 가격 `null` 3종 가격 미표기), `safety_headphones.png` (`1,767,924B`), `summary_table.png` (`1,795,048B`)
+  * `opening_lineup.png` (`1,707,884B`), `spec_q45.png` (`1,567,617B`), `spec_bose_qc2.png` (`1,568,521B`), `spec_sony_xm6.png` (`1,904,630B`), `alternatives_card.png` (`1,476,207B`, 가격 `null` 3종 가격 미표기), `safety_headphones.png` (`1,776,737B`), `summary_table.png` (`1,795,048B`)
 * **`edge-tts` 한국어 내레이션 (`ko-KR-SunHiNeural`, `48kHz stereo WAV`, `-14 LUFS`, 10트랙)**:
   * **인트로 분리 트랙 (B안 확정: `"비교하고 찾는 수고, 저희가 대신합니다."`)**: `00_intro.wav` (3.82s), `short_00_intro.wav` (3.82s)
-  * **롱폼 본편 (7트랙)**: `01_hook.wav` (24.10s), `02_low_q45.wav` (43.51s), `03_mid_bose_qc2.wav` (35.78s), `04_high_sony_xm6.wav` (43.18s), `05_alternatives.wav` (37.80s), `06_safety.wav` (22.30s), `07_outro.wav` (32.45s)
-  * **숏폼 본편 (1트랙)**: `short_01_body.wav` (50.18s)
+  * **롱폼 본편 (7트랙)**: `01_hook.wav` (24.10s), `02_low_q45.wav` (42.48s), `03_mid_bose_qc2.wav` (35.78s), `04_high_sony_xm6.wav` (43.18s), `05_alternatives.wav` (37.80s), `06_safety.wav` (30.48s), `07_outro.wav` (32.45s)
+  * **숏폼 본편 (1트랙)**: `short_01_body.wav` (51.79s)
 
 ---
 
-## 3. Final Cut Pro 타임라인 (`.fcpxml` v1.10, XML 유효 검증 완료)
+## 3. Final Cut Pro 타임라인 (`.fcpxml` v1.10) & 최종 MP4
 
-* **롱폼 (`3840×2160` 4K 30fps, 247.07초 ≈ 4:07)**: `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-longform.fcpxml` (`9,912B`)
-* **숏폼 (`1080×1920` 9:16 30fps, 54.80초)**: `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-shortform.fcpxml` (`5,058B`)
+* **롱폼 (`3840×2160` 4K 30fps, 254.20초 ≈ 4:14, `235.6MB`)**: `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-longform.fcpxml` → `headphones-3way-longform.mp4`
+* **숏폼 (`1080×1920` 9:16 30fps, 56.40초, `17.0MB`)**: `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-3way-shortform.fcpxml` → `headphones-3way-shortform.mp4`

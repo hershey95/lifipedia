@@ -22,5 +22,5 @@
 - 롱폼 8트랙 (`00_intro.wav` B안 분리 포함) + 숏폼 2트랙 (`short_00_intro.wav` B안 분리 포함)
 
 ## 4. 타임라인 & 최종 렌더링 산출물
-- `car-mats-3way-longform.fcpxml` → `car-mats-3way-longform.mp4` (`3840×2160` 30fps, `319.20s`, `240.6MB`)
-- `car-mats-3way-shortform.fcpxml` → `car-mats-3way-shortform.mp4` (`1080×1920` 30fps, `52.97s`, `11.0MB`)
+- `car-mats-3way-longform.fcpxml` → `car-mats-3way-longform.mp4` (`3840×2160` 30fps, `324.93s`, `248.2MB`)
+- `car-mats-3way-shortform.fcpxml` → `car-mats-3way-shortform.mp4` (`1080×1920` 30fps, `53.80s`, `11.3MB`)

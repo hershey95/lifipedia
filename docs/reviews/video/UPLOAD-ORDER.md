@@ -23,9 +23,9 @@
 
 | 순서 | 에피소드 | 파일 규격 (롱폼 / 숏폼) | 권장 이유 |
 |---|---|---|---|
-| **1번** | **Ep15. 차박·자충 매트 3종** | 4K `319.20s` (240.6MB) / `52.97s` | 12월 중순 동계 차박 검색 수요가 높고, 코베아 R-5 `측정 기준 미공개`와 `ASTM`을 구분해 **"숫자를 함부로 비교하지 않는 팩트 기반 채널"** 정체성을 첫 영상부터 각인합니다. |
-| **2번** | **Ep4. 노이즈캔슬링 헤드폰 3종** | 4K `247.07s` (229.5MB) / `54.80s` | 겨울 야외 착용·연말 선물 수요가 크며, 2편 만에 IT 카테고리를 교차 편성해 캠핑 장비 반복 느낌을 방지하고 Lifipedia의 카테고리 확장성을 보여줍니다. |
-| **3번** | **Ep13. 해바라기·고화력 버너 3종** | 4K `286.97s` (213.2MB) / `58.33s` | 동계 전골·액출 버너 실수요가 크고, 한국가스안전공사 기준 **텐트·차량 안 일산화탄소 중독 금지** 안전 수칙을 전면 배치해 정보 신뢰도를 강화합니다. |
+| **1번** | **Ep15. 차박·자충 매트 3종** | 4K `324.93s` (248.2MB) / `53.80s` | 12월 중순 동계 차박 검색 수요가 높고, 코베아 R-5 `측정 기준 미공개`와 `ASTM`을 구분해 **"숫자를 함부로 비교하지 않는 팩트 기반 채널"** 정체성을 첫 영상부터 각인합니다. |
+| **2번** | **Ep4. 노이즈캔슬링 헤드폰 3종** | 4K `254.20s` (235.6MB) / `56.40s` | 겨울 야외 착용·연말 선물 수요가 크며, 2편 만에 IT 카테고리를 교차 편성해 캠핑 장비 반복 느낌을 방지하고 Lifipedia의 카테고리 확장성을 보여줍니다. |
+| **3번** | **Ep13. 해바라기·고화력 버너 3종** | 4K `283.00s` (210.5MB) / `59.63s` | 동계 전골·액출 버너 실수요가 크고, 한국가스안전공사 기준 **텐트·차량 안 일산화탄소 중독 금지** 안전 수칙을 전면 배치해 정보 신뢰도를 강화합니다. |
 
 ---
 
@@ -35,9 +35,9 @@
 
 | 순서 | 권장 일정 | 편수 | 주제 | 롱폼 파일 (`lifipedia-video-assets/`) | 숏폼 파일 | 업로드 키트 (`docs/reviews/video/`) | 편성 포인트 |
 |---|---|---|---|---|---|---|---|
-| 1 | 1주차 화 | **Ep15** | 차박·자충 매트 | `car-mats/car-mats-3way-longform.mp4` (4K, 319.20s, 240.6MB) | `car-mats-3way-shortform.mp4` (52.97s) | `ep15-car-mats/upload-kit.md` | 동계 차박·수면 |
-| 2 | 1주차 금 | **Ep4** | 노이즈캔슬링 헤드폰 | `headphones/headphones-3way-longform.mp4` (4K, 247.07s, 229.5MB) | `headphones-3way-shortform.mp4` (54.80s) | `ep4-headphones/upload-kit.md` | 겨울·연말 IT 교차 |
-| 3 | 2주차 화 | **Ep13** | 해바라기·고화력 버너 | `sunflower-burners/sunflower-burners-3way-longform.mp4` (4K, 286.97s, 213.2MB) | `sunflower-burners-3way-shortform.mp4` (58.33s) | `ep13-sunflower-burners/upload-kit.md` | 동계 조리·액출 |
+| 1 | 1주차 화 | **Ep15** | 차박·자충 매트 | `car-mats/car-mats-3way-longform.mp4` (4K, 324.93s, 248.2MB) | `car-mats-3way-shortform.mp4` (53.80s) | `ep15-car-mats/upload-kit.md` | 동계 차박·수면 |
+| 2 | 1주차 금 | **Ep4** | 노이즈캔슬링 헤드폰 | `headphones/headphones-3way-longform.mp4` (4K, 254.20s, 235.6MB) | `headphones-3way-shortform.mp4` (56.40s) | `ep4-headphones/upload-kit.md` | 겨울·연말 IT 교차 |
+| 3 | 2주차 화 | **Ep13** | 해바라기·고화력 버너 | `sunflower-burners/sunflower-burners-3way-longform.mp4` (4K, 283.00s, 210.5MB) | `sunflower-burners-3way-shortform.mp4` (59.63s) | `ep13-sunflower-burners/upload-kit.md` | 동계 조리·액출 |
 | 4 | 2주차 금 | **Ep2** | 고광량 메인 캠핑 랜턴 | `camping-lantern/camping-lantern-3way-longform.mp4` (4K, 189.13s, 134.1MB) | `camping-lantern-3way-shortform.mp4` (57.50s) | `ep2-lantern/upload-kit.md` | 동계 조명(긴 밤) |
 | 5 | 3주차 화 | **Ep18** | 자취방 1인용 탄소·전기 온열매트 | `carbon-electric-mats/carbon-electric-mats-3way-longform.mp4` (4K, 343.27s, 343.7MB) | `carbon-electric-mats-3way-shortform.mp4` (50.17s) | `ep18-carbon-electric-mats/upload-kit.md` | 20대 자취·독립 동계 난방 (Ep15와 4편 간격) |
 | 6 | 3주차 금 | **Ep8** | 다운 백패킹 침낭 | `sleeping-bags/sleeping-bags-3way-longform.mp4` (4K, 231.00s, 204.3MB) | `sleeping-bags-3way-shortform.mp4` (55.80s) | `ep8-sleeping-bags/upload-kit.md` | 동계 보온 *(개정 시 반영 확인)* |

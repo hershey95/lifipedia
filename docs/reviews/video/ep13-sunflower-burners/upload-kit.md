@@ -1,11 +1,11 @@
 # Ep13 해바라기·고화력 그리들 버너 3종 비교 — 유튜브 업로드 키트
 
-> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/sunflower-burners/sunflower-burners-3way-longform.mp4` (4K `3840×2160`, 4분 47초) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/sunflower-burners/sunflower-burners-3way-shortform.mp4` (`1080×1920`, 58.3초)
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/sunflower-burners/sunflower-burners-3way-longform.mp4` (4K `3840×2160`, 4분 43초) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/sunflower-burners/sunflower-burners-3way-shortform.mp4` (`1080×1920`, 59.6초)
 
 ---
 
 ## 1. 롱폼 제목 후보 (택 1)
-1. **캠핑 고화력·해바라기 버너, 내 스타일에 맞는 딱 하나만 | 피엔코 PB-900K · 브루클린웍스 멀티 플랫 · 코베아 스토브 알파 비교** (권장)
+1. **캠핑 고화력·해바라기 버너, 조리 방식 기준 3종 비교 | 피엔코 PB-900K · 브루클린웍스 멀티 플랫 · 코베아 스토브 알파** (권장)
 2. 1.3kg 국내 제조 그리들 vs IGT 액출 플랫 vs 7,500kcal 강염 스탠드 | 고화력 버너 5종 정리 (Lifipedia)
 
 ## 2. 숏폼 제목 후보 (택 1)
@@ -21,12 +21,12 @@ Lifipedia 문서(2026-12-13 조회)에 정리된 해바라기·고화력 그리�
 
 ⏱️ 타임스탬프 (챕터)
 0:00 인트로 및 대표 3종 한눈에 보기
-0:39 저가 대표 — 피엔코 고화력 그리들 버너 (PB-900K)
-1:23 중가 대표 — 브루클린웍스 멀티 플랫 버너
-2:09 고가 대표 — 코베아 스토브 알파 (KGB-2203)
-2:55 용도별 대안 2종 (N.I.P 옥타곤 파워스토브 · 스노우피크 강염스토브 GS-1000)
-3:38 고화력·해바라기 버너 필수 안전 수칙 (텐트·차량 안 절대 금지)
-4:18 대표 3종 최종 비교표 & 마무리
+0:38 저가 대표 — 피엔코 고화력 그리들 버너 (PB-900K)
+1:20 중가 대표 — 브루클린웍스 멀티 플랫 버너
+2:06 고가 대표 — 코베아 스토브 알파 (KGB-2203)
+2:51 용도별 대안 2종 (N.I.P 옥타곤 파워스토브 · 스노우피크 강염스토브 GS-1000)
+3:33 고화력·해바라기 버너 필수 안전 수칙 (텐트·차량 안 절대 금지)
+4:14 대표 3종 최종 비교표 & 마무리
 
 📌 본 영상 확인 가격 (2026-12-13 조회 기준, 판매처별 변동 가능)
 • 저가 대표: 피엔코 고화력 그리들 버너 (PB-900K) — 84,900원 (에스지몰)
