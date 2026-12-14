@@ -40,7 +40,7 @@
 | 3 | 2주차 화 | **Ep13** | 해바라기·고화력 버너 | `sunflower-burners/sunflower-burners-3way-longform.mp4` (4K, 283.00s, 210.5MB) | `sunflower-burners-3way-shortform.mp4` (59.63s) | `ep13-sunflower-burners/upload-kit.md` | 동계 조리·액출 |
 | 4 | 2주차 금 | **Ep2** | 고광량 메인 캠핑 랜턴 | `camping-lantern/camping-lantern-3way-longform.mp4` (4K, 232.73s, 273.1MB) | `camping-lantern-3way-shortform.mp4` (55.37s) | `ep2-lantern/upload-kit.md` | 동계 조명(긴 밤) |
 | 5 | 3주차 화 | **Ep18** | 자취방 1인용 탄소·전기 온열매트 | `carbon-electric-mats/carbon-electric-mats-3way-longform.mp4` (4K, 343.27s, 343.7MB) | `carbon-electric-mats-3way-shortform.mp4` (50.17s) | `ep18-carbon-electric-mats/upload-kit.md` | 20대 자취·독립 동계 난방 (Ep15와 4편 간격) |
-| 6 | 3주차 금 | **Ep8** | 다운 백패킹 침낭 | `sleeping-bags/sleeping-bags-3way-longform.mp4` (4K, 231.00s, 204.3MB) | `sleeping-bags-3way-shortform.mp4` (55.80s) | `ep8-sleeping-bags/upload-kit.md` | 동계 보온 *(개정 시 반영 확인)* |
+| 6 | 3주차 금 | **Ep8** | 다운 백패킹 침낭 | `sleeping-bags/sleeping-bags-3way-longform.mp4` (4K, 234.47s, 203.4MB) | `sleeping-bags-3way-shortform.mp4` (59.23s) | `ep8-sleeping-bags/upload-kit.md` | 동계 보온 *(개정 시 반영 확인)* |
 | 7 | 4주차 화 | **Ep19** | 동계 캠핑·등산 보온병 | `winter-flasks/winter-flasks-3way-longform.mp4` (4K, 362.87s, 272.1MB) | `winter-flasks-3way-shortform.mp4` (53.50s) | `ep19-winter-flasks/upload-kit.md` | 동계 산행·차박 보온병 (Ep13과 4편 간격) |
 | 8 | 4주차 금 | **Ep3** | 무선 노이즈캔슬링 이어폰 | `earbuds/earbuds-3way-longform.mp4` (4K, 231.57s, 208.3MB) | `earbuds-3way-shortform.mp4` (71.80s) | `ep3-earbuds/upload-kit.md` | 상시 IT (Ep4와 6편 간격) |
 | 9 | 5주차 화 | **Ep1** | 캠핑·차박 휴대용 전원 | `camping-power/camping-power-3way-longform.mp4` (4K, 212.90s, 162.3MB) | `camping-power-3way-shortform.mp4` (51.53s) | `upload-kit.md` | 동계 차박 전력 (Ep18과 4편 간격) |

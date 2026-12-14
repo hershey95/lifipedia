@@ -1,6 +1,6 @@
 # 8편 — 다운 백패킹 침낭 업로드 키트 (`upload-kit.md`)
 
-> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/sleeping-bags/sleeping-bags-3way-longform.mp4` (`3840×2160`, `231.00s`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/sleeping-bags/sleeping-bags-3way-shortform.mp4` (`1080×1920`, `55.80s`)
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/sleeping-bags/sleeping-bags-3way-longform.mp4` (`3840×2160`, `234.47s`, `203.4 MB`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/sleeping-bags/sleeping-bags-3way-shortform.mp4` (`1080×1920`, `59.23s`, `18.6 MB`)
 > **기준 문서**: `docs/reviews/video/ep8-sleeping-bags/FACTS.md` (`content/down-backpacking-sleeping-bags.json` 6종 기준)
 > **주의**: 제목에 `"1위"`·`"최고"` 단정 및 가격 숫자 미사용. 온도는 EN/ISO 컴포트·리밋을 구분해 표기하고 기준이 없는 3종(`트루버`, `씨투써밋 스파크`, `몽벨`)은 `"측정 기준 미기재"`로만 표기. 모든 챕터 10초 이상 충족.
 
@@ -41,14 +41,18 @@
 - 고가 대안 1: 니모 디스코 맨즈 15 EP — 라운더 캠프 674,900원 (650FP 다운 · 컴포트 -3℃ / 리밋 -9℃ · 무게 1,280g · 스푼 형태)
 - 고가 대안 2: 몽벨 심리스 다운허거 800 #0 — 캠핑코어 749,000원 (800FP EX 다운 · 발수 가공 초경량 쉘 · 슈퍼 스파이럴 스트레치·스파이더 배플 · 무게·온도 측정 기준 미기재)
 
+[안전·관리 안내]
+- 보온이 부족한 기온에서도 밀폐 텐트·차량 내부 버너·난로 등 화기 난방은 일산화탄소 중독 위험으로 절대 금지이며, 화기·난로 근처 사용을 피하세요.
+- 결로·습기가 남은 상태로 압축 보관하지 말고, 완전히 말린 뒤 큰 보관망에 펴서 보관하세요.
+
 [챕터]
 0:00 인트로 및 세 대표 한눈에 보기
 0:29 저가 대표 — 트루버 국산 덕다운 침낭 800g
-1:02 중가 대표 — 써머레스트 파섹 -6C
-1:38 고가 대표 — 써머레스트 하이페리온 -6C R
-2:15 함께 참고할 대안 3종
-2:53 다운 백패킹 침낭 안전·관리 수칙
-3:15 최종 요약표 및 마무리
+0:58 중가 대표 — 써머레스트 파섹 -6C
+1:34 고가 대표 — 써머레스트 하이페리온 -6C R
+2:11 함께 참고할 대안 3종
+2:49 다운 백패킹 침낭 안전·관리 수칙
+3:18 최종 요약표 및 마무리
 
 [출처 URL]
 - 아토즈캠핑 (트루버 국산 덕다운 침낭): https://atozcamping.co.kr/product/%ED%8A%B8%EB%A3%A8%EB%B2%84-%EA%B5%AD%EC%82%B0-%EB%8D%95%EB%8B%A4%EC%9A%B4-%EC%98%A4%EB%A6%AC%ED%84%B8-%EC%B9%A8%EB%82%AD/980/
@@ -72,14 +76,14 @@
 ```text
 0:00 인트로 및 세 대표 한눈에 보기
 0:29 저가 대표 — 트루버 국산 덕다운 침낭 800g
-1:02 중가 대표 — 써머레스트 파섹 -6C
-1:38 고가 대표 — 써머레스트 하이페리온 -6C R
-2:15 함께 참고할 대안 3종
-2:53 다운 백패킹 침낭 안전·관리 수칙
-3:15 최종 요약표 및 마무리
+0:58 중가 대표 — 써머레스트 파섹 -6C
+1:34 고가 대표 — 써머레스트 하이페리온 -6C R
+2:11 함께 참고할 대안 3종
+2:49 다운 백패킹 침낭 안전·관리 수칙
+3:18 최종 요약표 및 마무리
 ```
 
-* FCPXML 스파인 대조(총 231.00초 ≈ 3:51, 모든 챕터 10초 이상 충족 — 최소 구간 21.73초, 마지막 구간 36.40초): `S01_Intro_Swappable`+`S02_Opening_Lineup` (`0:00`, 29.07초), `S03_Truver_Spec` (`0:29`), `S05_Parsec_Spec` (`1:02`), `S07_Hyperion_Spec` (`1:38`), `S09_Alternatives` (`2:15`), `S10_Safety` (`2:53`, 21.73초), `S11_Summary`+`S12_Outro` (`3:15`, 36.40초).
+* FCPXML 스파인 대조(총 234.47초 ≈ 3:54, 모든 챕터 10초 이상 충족 — 최소 구간 28.77초, 마지막 구간 36.40초): `S01_Intro_Swappable`+`S02_Opening_Lineup` (`0:00`, 29.07초), `S03_Truver_Spec` (`0:29`, 28.77초), `S05_Parsec_Spec` (`0:58`, 36.20초), `S07_Hyperion_Spec` (`1:34`, 37.43초), `S09_Alternatives` (`2:11`, 37.47초), `S10_Safety` (`2:49`, 29.13초), `S11_Summary`+`S12_Outro` (`3:18`, 36.40초).
 
 ---
 
