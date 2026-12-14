@@ -26,4 +26,5 @@
 - `2026-12-14` | Claude Orca `msg_b9c579e4b266` · `msg_698d922f1932` | 파일럿 1번 Ep15(`car-mats`) `'먼저 볼 3가지'` 쇼츠 완료 (`1080x1920 53.10s 15.8MB`, 금지어 0건, `priceKrw` 일치, `174eaa9`)
 - `2026-12-14` | Claude Orca `msg_5038701afa0f` | Ep15 피드백 2건(`vs`→직접 비교 불가·딥슬립 펌프 별도·세로 중앙 여백) + `SHORTS-FORMAT.md` 반영 재렌더 완료 (`53.80s 16.4MB`, `9e33234`)
 - `2026-12-14` | Claude Orca `msg_b9c579e4b266` · `msg_698d922f1932` | 파일럿 2번 Ep4(`headphones`) `'먼저 볼 3가지'` 쇼츠 완료 (`1080x1920 58.28s 19.2MB`, 금지어 0건, `priceKrw` 일치, `0a23e81`)
-- `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 파일럿 3번 Ep13(`sunflower-burners`) `'먼저 볼 3가지'` 쇼츠 완료 (`1080x1920 56.65s 17.9MB`, 금지어 0건, `priceKrw` 일치) — 파일럿 3편 완료, 잔여 16편 착수
+- `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 파일럿 3번 Ep13(`sunflower-burners`) `'먼저 볼 3가지'` 쇼츠 완료 (`1080x1920 56.65s 17.9MB`, 금지어 0건, `priceKrw` 일치, `73b0d7e`) — 파일럿 3편 완료, 잔여 16편 착수
+- `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 잔여 #4 Ep2(`camping-lantern`) 쇼츠 완료 (`1080x1920 55.07s 18.8MB`, 크레모아 클린 컷 교체, 금지어 0건, `priceKrw` 일치)
