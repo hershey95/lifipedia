@@ -9,6 +9,7 @@ export function middleware(request: NextRequest) {
     method: request.method,
     origin: request.headers.get('origin'),
     host: requestHost(request.headers),
+    secFetchSite: request.headers.get('sec-fetch-site'),
   });
   return blocked ? NextResponse.json({ error: '허용되지 않은 요청입니다.' }, { status: 403 }) : NextResponse.next();
 }
