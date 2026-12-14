@@ -19,4 +19,5 @@
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep11(`roll-tables`) 쉽습니다·부담·예산·딱 하나만 제거·재렌더 완료 (4K 309.80s / 227.7MB, 숏폼 53.80s, `4993974`)
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep7(`air-pads`) 부담·예산 제거·`spec_kovea_mat.png`/MP4 재렌더 완료 (4K 229.20s / 188.9MB, 숏폼 59.10s, `732d55a`)
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep6(`stoves`) 예산·부담·충분히·복사열·하나만 제거·가스 검사필·KC 표시 보강·MP4 재렌더 완료 (4K 217.93s / 164.9MB, 숏폼 55.03s, `533bbd1`)
-- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep12(`compact-tables`) 복사열·세 가지만·딱 하나만·하나만 제거·`opening_lineup.png`/MP4 재렌더 완료 (4K 307.67s / 217.2MB, 숏폼 56.67s)
+- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep12(`compact-tables`) 복사열·세 가지만·딱 하나만·하나만 제거·`opening_lineup.png`/MP4 재렌더 완료 (4K 307.67s / 217.2MB, 숏폼 56.67s, `c95a32f`)
+- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep9(`family-tents`) 부담·예산·하나만 제거, 밀폐 텐트 화기·일산화탄소 금지 보강·`opening_lineup.png`/MP4 재렌더 완료 (4K 222.00s / 159.9MB, 숏폼 56.27s) — `COPY-AUDIT.md` 잔여 11편 전수 완료 (Ep1~Ep15 15편 전체 0건)

@@ -48,7 +48,7 @@
 | 11 | 6주차 화 | **Ep14** | 캠핑 코펠·취사도구 | `cookware/cookware-3way-longform.mp4` (4K, 302.87s, 219.2MB) | `cookware-3way-shortform.mp4` (55.33s) | `ep14-cookware/upload-kit.md` | 조리·식기 (Ep19와 4편 간격) |
 | 12 | 6주차 금 | **Ep11** | 알루미늄 롤 테이블 | `roll-tables/roll-tables-3way-longform.mp4` (4K, 309.80s, 227.7MB) | `roll-tables-3way-shortform.mp4` (53.80s) | `ep11-roll-tables/upload-kit.md` | 오토캠핑 테이블 |
 | 13 | 7주차 화 | **Ep7** | 경량 백패킹 에어 매트리스 | `air-pads/air-pads-3way-longform.mp4` (4K, 229.20s, 188.9MB) | `air-pads-3way-shortform.mp4` (59.10s) | `ep7-air-pads/upload-kit.md` | 백패킹 수면 (Ep18과 8편 간격) |
-| 14 | 7주차 금 | **Ep9** | 3~4인 오토캠핑 돔 텐트 | `family-tents/family-tents-3way-longform.mp4` (4K, 223.00s, 160.5MB) | `family-tents-3way-shortform.mp4` (56.33s) | `ep9-family-tents/upload-kit.md` | 초봄 가족 캠핑 선점 |
+| 14 | 7주차 금 | **Ep9** | 3~4인 오토캠핑 돔 텐트 | `family-tents/family-tents-3way-longform.mp4` (4K, 222.00s, 159.9MB) | `family-tents-3way-shortform.mp4` (56.27s) | `ep9-family-tents/upload-kit.md` | 초봄 가족 캠핑 선점 |
 | 15 | 8주차 화 | **Ep6** | 백패킹 소형 버너 | `stoves/stoves-3way-longform.mp4` (4K, 217.93s, 164.9MB) | `stoves-3way-shortform.mp4` (55.03s) | `ep6-stoves/upload-kit.md` | 백패킹 화기 (Ep13과 12편, Ep14와 4편 간격) |
 | 16 | 8주차 금 | **Ep5** | 초경량 패킹 폴딩 체어 | `camping-chairs/chairs-3way-longform.mp4` (4K, 218.77s, 179.9MB) | `chairs-3way-shortform.mp4` (56.50s) | `ep5-chairs/upload-kit.md` | 백패킹 의자 (Ep10과 6편 간격) |
 | 17 | 9주차 화 | **Ep16** | 3계절 합성 사각 침낭 | `synthetic-sleeping-bags/synthetic-sleeping-bags-3way-longform.mp4` (4K, 342.07s, 261.8MB) | `synthetic-sleeping-bags-3way-shortform.mp4` (55.37s) | `ep16-synthetic-sleeping-bags/upload-kit.md` | 봄·가을 차박·사각 침낭 (Ep8과 11편 간격) |

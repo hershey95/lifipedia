@@ -1,6 +1,6 @@
 # 9편 — 3~4인 오토캠핑 돔 텐트 업로드 키트 (`upload-kit.md`)
 
-> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/family-tents/family-tents-3way-longform.mp4` (`3840×2160`, `223.00s`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/family-tents/family-tents-3way-shortform.mp4` (`1080×1920`, `56.33s`)
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/family-tents/family-tents-3way-longform.mp4` (`3840×2160`, `222.00s`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/family-tents/family-tents-3way-shortform.mp4` (`1080×1920`, `56.27s`)
 > **기준 문서**: `docs/reviews/video/ep9-family-tents/FACTS.md` (`content/family-dome-tents.json` 5종 — 대표 3 + 대안 2)
 > **주의**: 제목에 `"1위"`·`"최고"` 단정 및 가격 숫자 미사용. `니모 다이거 오스모 3P` 무게 미언급, 내수압 플라이·플로어 구분 표기. 모든 챕터 10초 이상 충족.
 
@@ -24,6 +24,7 @@
 비교하고 찾는 수고, 저희가 대신합니다.
 3~4인 오토캠핑 돔 텐트 소분류에서 입문 4인 돔, 3.24kg 경량 3인 돔, 서서 생활하는 4인 패밀리 돔까지 Lifipedia 문서 기준 대표 3종과 대안 2종을 구매 판단 순서(누구에게 맞나 → 고르는 이유 → 사기 전 걸리는 점)로 정리했습니다.
 내수압은 플라이와 플로어를 구분해 표기했으며, 모든 사양과 가격은 2026-12-13 조회 기록을 바탕으로 작성했습니다.
+텐트 내부에서 버너·난로 등 화기를 사용하면 일산화탄소 중독과 화재 위험이 있으므로 절대 금지입니다.
 
 [대표 3종 가격 및 판매처 — 조회일 2026-12-13 기준]
 - 저가 대표: 코베아 이지 돔 II 4인용
@@ -43,10 +44,10 @@
 [챕터]
 0:00 인트로 및 세 대표 한눈에 보기
 0:27 저가 대표 — 코베아 이지 돔 II 4인용
-1:06 중가 대표 — MSR 엘릭서 3 2025
-1:42 고가 대표 — MSR 해비튜드 4
-2:20 함께 참고할 대안 2종
-2:48 오토캠핑 돔 텐트 안전·관리 수칙
+1:05 중가 대표 — MSR 엘릭서 3 2025
+1:41 고가 대표 — MSR 해비튜드 4
+2:19 함께 참고할 대안 2종
+2:47 오토캠핑 돔 텐트 안전·관리 수칙
 3:11 최종 요약표 및 마무리
 
 [출처 URL]
@@ -71,14 +72,14 @@
 ```text
 0:00 인트로 및 세 대표 한눈에 보기
 0:27 저가 대표 — 코베아 이지 돔 II 4인용
-1:06 중가 대표 — MSR 엘릭서 3 2025
-1:42 고가 대표 — MSR 해비튜드 4
-2:20 함께 참고할 대안 2종
-2:48 오토캠핑 돔 텐트 안전·관리 수칙
+1:05 중가 대표 — MSR 엘릭서 3 2025
+1:41 고가 대표 — MSR 해비튜드 4
+2:19 함께 참고할 대안 2종
+2:47 오토캠핑 돔 텐트 안전·관리 수칙
 3:11 최종 요약표 및 마무리
 ```
 
-* FCPXML 스파인 대조(총 223.00초 ≈ 3:43, 모든 챕터 10초 이상 충족 — 최소 구간 23.43초, 마지막 구간 31.53초): `S01_Intro_Swappable`+`S02_Opening_Lineup` (`0:00`, 26.87초), `S03_EasyDome2_Spec` (`0:27`), `S05_Elixir3_Spec` (`1:06`), `S07_Habitude4_Spec` (`1:42`), `S09_Alternatives` (`2:20`, 27.93초), `S10_Safety` (`2:48`, 23.43초), `S11_Summary`+`S12_Outro` (`3:11`, 31.53초).
+* FCPXML 스파인 대조(총 222.00초 ≈ 3:42, 모든 챕터 10초 이상 충족 — 최소 구간 23.40초, 마지막 구간 31.47초): `S01_Intro_Swappable`+`S02_Opening_Lineup` (`0:00`, 26.87초), `S03_EasyDome2_Spec` (`0:27`, 37.80초), `S05_Elixir3_Spec` (`1:05`, 36.23초), `S07_Habitude4_Spec` (`1:41`, 38.30초), `S09_Alternatives` (`2:19`, 27.93초), `S10_Safety` (`2:47`, 23.40초), `S11_Summary`+`S12_Outro` (`3:11`, 31.47초).
 
 ---
 
