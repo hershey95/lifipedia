@@ -15,6 +15,6 @@
 ## 3. 음성 (`tts/`, `edge-tts` `ko-KR-SunHiNeural`, 48kHz stereo WAV, `-14 LUFS`)
 - 롱폼 8트랙 (`00_intro.wav` B안 분리 포함) + 숏폼 2트랙 (`short_00_intro.wav` B안 분리 포함)
 
-## 4. 타임라인 & 최종 렌더링 산출물
-- `cookware-3way-longform.fcpxml` → `cookware-3way-longform.mp4` (`3840×2160` 30fps, `304.97s`, `220.7MB`)
-- `cookware-3way-shortform.fcpxml` → `cookware-3way-shortform.mp4` (`1080×1920` 30fps, `55.93s`, `10.1MB`)
+## 4. 타임라인 & 최종 렌더링 산출물 (`2026-12-14` `COPY-AUDIT.md` 반영 재렌더)
+- `cookware-3way-longform.fcpxml` → `cookware-3way-longform.mp4` (`3840×2160` 30fps, `302.87s`, `229,836,242B` / `219.2MB`)
+- `cookware-3way-shortform.fcpxml` → `cookware-3way-shortform.mp4` (`1080×1920` 30fps, `55.33s`, `10,537,052B` / `10.0MB`)
