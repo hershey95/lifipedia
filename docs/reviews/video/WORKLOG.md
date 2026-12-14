@@ -33,4 +33,5 @@
 - `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 잔여 #7 Ep19(`winter-flasks`) 쇼츠 완료 (`1080x1920 53.47s 16.3MB`, 금지어 0건, `priceKrw` 일치, `96da63a`)
 - `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 잔여 #8 Ep3(`earbuds`) 쇼츠 완료 (`1080x1920 56.23s 17.5MB`, 금지어 0건, `priceKrw` 일치, `ca20d6d`)
 - `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 잔여 #9 Ep1(`camping-power`) 쇼츠 완료 (`1080x1920 55.67s 17.5MB`, 금지어 0건, `priceKrw` 일치, `ffd2f37`)
-- `2026-12-14` | Claude Orca `msg_074c0d2bec5d` | Ep1 피드백 2건(Wh·AC 출력 표기 없음, 160Wh 항공사 규정 확인) + `CRITERIA.md` 동기화 재렌더 완료 (`56.47s 18.1MB`)
+- `2026-12-14` | Claude Orca `msg_074c0d2bec5d` | Ep1 피드백 2건(Wh·AC 출력 표기 없음, 160Wh 항공사 규정 확인) + `CRITERIA.md` 동기화 재렌더 완료 (`56.47s 18.1MB`, `d2b6d49`)
+- `2026-12-14` | Claude Orca `msg_074c0d2bec5d` | 잔여 #10 Ep10(`relax-chairs`) 쇼츠 완료 (`1080x1920 55.60s 17.0MB`, 금지어 0건, `priceKrw` 일치)
