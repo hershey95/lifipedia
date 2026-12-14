@@ -29,4 +29,5 @@
 - `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 파일럿 3번 Ep13(`sunflower-burners`) `'먼저 볼 3가지'` 쇼츠 완료 (`1080x1920 56.65s 17.9MB`, 금지어 0건, `priceKrw` 일치, `73b0d7e`) — 파일럿 3편 완료, 잔여 16편 착수
 - `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 잔여 #4 Ep2(`camping-lantern`) 쇼츠 완료 (`1080x1920 55.07s 18.8MB`, 크레모아 클린 컷 교체, 금지어 0건, `priceKrw` 일치, `af7c2da`)
 - `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 잔여 #5 Ep18(`carbon-electric-mats`) 쇼츠 완료 (`1080x1920 55.38s 18.8MB`, 금지어 0건, `priceKrw` 일치, `418dabe`)
-- `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 잔여 #6 Ep8(`sleeping-bags`) 쇼츠 완료 (`1080x1920 54.27s 17.5MB`, 금지어 0건, `priceKrw` 일치)
+- `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 잔여 #6 Ep8(`sleeping-bags`) 쇼츠 완료 (`1080x1920 54.27s 17.5MB`, 금지어 0건, `priceKrw` 일치, `e31d8c8`)
+- `2026-12-14` | Claude Orca `msg_d186a2263fe1` | 잔여 #7 Ep19(`winter-flasks`) 쇼츠 완료 (`1080x1920 53.47s 16.3MB`, 금지어 0건, `priceKrw` 일치)
