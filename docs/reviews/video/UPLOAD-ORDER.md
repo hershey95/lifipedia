@@ -38,7 +38,7 @@
 | 1 | 1주차 화 | **Ep15** | 차박·자충 매트 | `car-mats/car-mats-3way-longform.mp4` (4K, 324.93s, 248.2MB) | `car-mats-3way-shortform.mp4` (53.80s) | `ep15-car-mats/upload-kit.md` | 동계 차박·수면 |
 | 2 | 1주차 금 | **Ep4** | 노이즈캔슬링 헤드폰 | `headphones/headphones-3way-longform.mp4` (4K, 254.20s, 235.6MB) | `headphones-3way-shortform.mp4` (56.40s) | `ep4-headphones/upload-kit.md` | 겨울·연말 IT 교차 |
 | 3 | 2주차 화 | **Ep13** | 해바라기·고화력 버너 | `sunflower-burners/sunflower-burners-3way-longform.mp4` (4K, 283.00s, 210.5MB) | `sunflower-burners-3way-shortform.mp4` (59.63s) | `ep13-sunflower-burners/upload-kit.md` | 동계 조리·액출 |
-| 4 | 2주차 금 | **Ep2** | 고광량 메인 캠핑 랜턴 | `camping-lantern/camping-lantern-3way-longform.mp4` (4K, 189.13s, 134.1MB) | `camping-lantern-3way-shortform.mp4` (57.50s) | `ep2-lantern/upload-kit.md` | 동계 조명(긴 밤) |
+| 4 | 2주차 금 | **Ep2** | 고광량 메인 캠핑 랜턴 | `camping-lantern/camping-lantern-3way-longform.mp4` (4K, 232.73s, 273.1MB) | `camping-lantern-3way-shortform.mp4` (55.37s) | `ep2-lantern/upload-kit.md` | 동계 조명(긴 밤) |
 | 5 | 3주차 화 | **Ep18** | 자취방 1인용 탄소·전기 온열매트 | `carbon-electric-mats/carbon-electric-mats-3way-longform.mp4` (4K, 343.27s, 343.7MB) | `carbon-electric-mats-3way-shortform.mp4` (50.17s) | `ep18-carbon-electric-mats/upload-kit.md` | 20대 자취·독립 동계 난방 (Ep15와 4편 간격) |
 | 6 | 3주차 금 | **Ep8** | 다운 백패킹 침낭 | `sleeping-bags/sleeping-bags-3way-longform.mp4` (4K, 231.00s, 204.3MB) | `sleeping-bags-3way-shortform.mp4` (55.80s) | `ep8-sleeping-bags/upload-kit.md` | 동계 보온 *(개정 시 반영 확인)* |
 | 7 | 4주차 화 | **Ep19** | 동계 캠핑·등산 보온병 | `winter-flasks/winter-flasks-3way-longform.mp4` (4K, 362.87s, 272.1MB) | `winter-flasks-3way-shortform.mp4` (53.50s) | `ep19-winter-flasks/upload-kit.md` | 동계 산행·차박 보온병 (Ep13과 4편 간격) |

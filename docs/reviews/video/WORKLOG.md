@@ -1,0 +1,13 @@
+# Lifipedia 영상 제작 작업 로그 (`WORKLOG.md`)
+
+> 모든 지시 출처·완료 이력·커밋 해시를 날짜별로 1줄 기록한다.
+
+- `2026-12-14` | Claude Orca `msg_a5215e29eab5` | Ep17(팝업 텐트)·Ep18(탄소·전기 온열매트) 제작 착수 → 완료 (`720b685`, `a8d822e`)
+- `2026-12-14` | Claude Orca `msg_8b2a8941e9a2` | Ep17 내레이션 2곳 보강·재렌더 → 완료 (`45d874c`)
+- `2026-12-14` | Claude Orca `msg_826a5ed1f7f5` | Ep18 내레이션·안전카드 보강·재렌더 및 UPLOAD-ORDER 갱신 → 완료 (`859e254`)
+- `2026-12-14` | Claude Orca `msg_021adc30c0d1` | Ep19(동계 보온병 6종, 써모스 트래블 킹 교체 반영) 제작 → 완료 (`5c653c0`)
+- `2026-12-14` | Claude Orca `msg_a4f9f5435dd9` | 19편 운영 문서(UPLOAD-ORDER·HOOKS·UPLOAD-CHECKLIST) 확장·검증 → 완료 (`61ec0ea`)
+- `2026-12-14` | Claude Orca `msg_372949871b36` | `origin/claude/peaceful-pasteur-abbqgx` 일일 병합 → 완료 (`89f3beb`)
+- `2026-12-14` | Claude Orca `msg_070a5d139470` | Ep1~Ep15 `COPY-AUDIT.md` 작성 및 첫 3편(Ep15·Ep4·Ep13) 수정·재렌더 → 완료 (`7bbf7c7`)
+- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | `COPY-AUDIT.md` 잔여 11편(`Ep2→Ep1→Ep8→Ep3→Ep10→Ep14→Ep11→Ep7→Ep6→Ep12→Ep9`) 편 단위 수정·재렌더 착수
+- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep2(`camping-lantern`) 구두 가격 제거·KC 인증 추가·표준 4K 재구성 완료 (4K 232.73s / 273.1MB, 숏폼 55.37s)
