@@ -52,7 +52,7 @@
 | 15 | 8주차 화 | **Ep6** | 백패킹 소형 버너 | `stoves/stoves-3way-longform.mp4` (4K, 217.93s, 164.9MB) | `stoves-3way-shortform.mp4` (55.03s) | `ep6-stoves/upload-kit.md` | 백패킹 화기 (Ep13과 12편, Ep14와 4편 간격) |
 | 16 | 8주차 금 | **Ep5** | 초경량 패킹 폴딩 체어 | `camping-chairs/chairs-3way-longform.mp4` (4K, 218.77s, 179.9MB) | `chairs-3way-shortform.mp4` (56.50s) | `ep5-chairs/upload-kit.md` | 백패킹 의자 (Ep10과 6편 간격) |
 | 17 | 9주차 화 | **Ep16** | 3계절 합성 사각 침낭 | `synthetic-sleeping-bags/synthetic-sleeping-bags-3way-longform.mp4` (4K, 342.07s, 261.8MB) | `synthetic-sleeping-bags-3way-shortform.mp4` (55.37s) | `ep16-synthetic-sleeping-bags/upload-kit.md` | 봄·가을 차박·사각 침낭 (Ep8과 11편 간격) |
-| 18 | 9주차 금 | **Ep12** | 경량 접이식·피크닉 테이블 | `compact-tables/compact-tables-3way-longform.mp4` (4K, 307.80s, 217.4MB) | `compact-tables-3way-shortform.mp4` (56.77s) | `ep12-compact-tables/upload-kit.md` | 피크닉·테이블 (Ep11과 6편 간격) |
+| 18 | 9주차 금 | **Ep12** | 경량 접이식·피크닉 테이블 | `compact-tables/compact-tables-3way-longform.mp4` (4K, 307.67s, 217.2MB) | `compact-tables-3way-shortform.mp4` (56.67s) | `ep12-compact-tables/upload-kit.md` | 피크닉·테이블 (Ep11과 6편 간격) |
 | 19 | 10주차 화 | **Ep17** | 원터치 팝업·피크닉 텐트 | `popup-tents/popup-tents-3way-longform.mp4` (4K, 345.50s, 319.4MB) | `popup-tents-3way-shortform.mp4` (48.20s) | `ep17-popup-tents/upload-kit.md` | 봄 나들이 그늘막·팝업 (Ep9와 5편 간격) |
 
 ---

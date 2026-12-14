@@ -1,11 +1,11 @@
 # Ep12 경량 접이식·피크닉 테이블 3종 비교 — 유튜브 업로드 키트
 
-> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/compact-tables/compact-tables-3way-longform.mp4` (4K `3840×2160`, 5분 8초) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/compact-tables/compact-tables-3way-shortform.mp4` (`1080×1920`, 56.8초)
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/compact-tables/compact-tables-3way-longform.mp4` (4K `3840×2160`, `307.67s` / 5분 8초) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/compact-tables/compact-tables-3way-shortform.mp4` (`1080×1920`, `56.67s`)
 
 ---
 
 ## 1. 롱폼 제목 후보 (택 1)
-1. **경량 접이식 테이블, 내 캠핑에 맞는 딱 하나만 | 라이프 테트라 솔로 · 소토 필드 카이트 · 헬리녹스 테이블원 하드탑 비교** (권장)
+1. **경량 접이식 테이블, 하중·높이 기준 비교 | 라이프 테트라 솔로 · 소토 필드 카이트 · 헬리녹스 테이블원 하드탑** (권장)
 2. 289g 초경량 vs 14mm 초슬림 vs 50kg 하드탑 | 백패킹·피크닉 테이블 6종 정리 (Lifipedia)
 
 ## 2. 숏폼 제목 후보 (택 1)
@@ -25,8 +25,8 @@ Lifipedia 문서(2026-12-13 조회)에 정리된 경량 접이식·피크닉 테
 1:31 중가 대표 — 소토 필드 카이트 (ST-632)
 2:17 고가 대표 — 헬리녹스 테이블원 하드탑
 3:08 용도별 대안 3종 (스노우라인 미니테이블 22 · 코베아 임팩트 퓨전 · 니모 문랜더)
-4:06 경량 접이식 테이블 안전·관리 체크포인트
-4:39 대표 3종 최종 비교표 & 마무리
+4:07 경량 접이식 테이블 안전·관리 체크포인트
+4:38 대표 3종 최종 비교표 & 마무리
 
 📌 본 영상 확인 가격 (2026-12-13 조회 기준, 판매처별 변동 가능)
 • 저가 대표: 라이프 울트라 테이블 테트라 솔로 — 29,000원 (에이스아웃도어 할인가)
