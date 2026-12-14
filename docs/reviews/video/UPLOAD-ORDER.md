@@ -44,7 +44,7 @@
 | 7 | 4주차 화 | **Ep19** | 동계 캠핑·등산 보온병 | `winter-flasks/winter-flasks-3way-longform.mp4` (4K, 362.87s, 272.1MB) | `winter-flasks-3way-shortform.mp4` (53.50s) | `ep19-winter-flasks/upload-kit.md` | 동계 산행·차박 보온병 (Ep13과 4편 간격) |
 | 8 | 4주차 금 | **Ep3** | 무선 노이즈캔슬링 이어폰 | `earbuds/earbuds-3way-longform.mp4` (4K, 236.57s, 211.3MB) | `earbuds-3way-shortform.mp4` (53.90s) | `ep3-earbuds/upload-kit.md` | 상시 IT (Ep4와 6편 간격) |
 | 9 | 5주차 화 | **Ep1** | 캠핑·차박 휴대용 전원 | `camping-power/camping-power-3way-longform.mp4` (4K, 212.90s, 162.3MB) | `camping-power-3way-shortform.mp4` (51.53s) | `upload-kit.md` | 동계 차박 전력 (Ep18과 4편 간격) |
-| 10 | 5주차 금 | **Ep10** | 오토캠핑 릴렉스 체어 | `relax-chairs/relax-chairs-3way-longform.mp4` (4K, 286.23s, 208.0MB) | `relax-chairs-3way-shortform.mp4` (58.57s) | `ep10-relax-chairs/upload-kit.md` | 오토캠핑 의자 |
+| 10 | 5주차 금 | **Ep10** | 오토캠핑 릴렉스 체어 | `relax-chairs/relax-chairs-3way-longform.mp4` (4K, 286.13s, 207.9MB) | `relax-chairs-3way-shortform.mp4` (58.67s) | `ep10-relax-chairs/upload-kit.md` | 오토캠핑 의자 |
 | 11 | 6주차 화 | **Ep14** | 캠핑 코펠·취사도구 | `cookware/cookware-3way-longform.mp4` (4K, 304.97s, 220.7MB) | `cookware-3way-shortform.mp4` (55.93s) | `ep14-cookware/upload-kit.md` | 조리·식기 (Ep19와 4편 간격) |
 | 12 | 6주차 금 | **Ep11** | 알루미늄 롤 테이블 | `roll-tables/roll-tables-3way-longform.mp4` (4K, 310.07s, 227.9MB) | `roll-tables-3way-shortform.mp4` (54.50s) | `ep11-roll-tables/upload-kit.md` | 오토캠핑 테이블 |
 | 13 | 7주차 화 | **Ep7** | 경량 백패킹 에어 매트리스 | `air-pads/air-pads-3way-longform.mp4` (4K, 230.50s, 190.9MB) | `air-pads-3way-shortform.mp4` (59.10s) | `ep7-air-pads/upload-kit.md` | 백패킹 수면 (Ep18과 8편 간격) |

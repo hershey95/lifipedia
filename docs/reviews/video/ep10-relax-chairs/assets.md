@@ -26,6 +26,6 @@
 - `video/intro_16x9.mp4`, `video/outro_16x9.mp4`, `video/intro_9x16.mp4`, `video/outro_9x16.mp4`
 - `audio/bgm_ambient_loop.wav`
 
-## 5. 타임라인 & 최종 렌더링 산출물
-- `relax-chairs-3way-longform.fcpxml` → `relax-chairs-3way-longform.mp4` (`3840×2160` 30fps, `286.23s`)
-- `relax-chairs-3way-shortform.fcpxml` → `relax-chairs-3way-shortform.mp4` (`1080×1920` 30fps, `58.57s`)
+## 5. 타임라인 & 최종 렌더링 산출물 (`2026-12-14` `COPY-AUDIT.md` 반영 재렌더)
+- `relax-chairs-3way-longform.fcpxml` → `relax-chairs-3way-longform.mp4` (`3840×2160` 30fps, `286.13s`, `218,039,376B` / `207.9 MB`)
+- `relax-chairs-3way-shortform.fcpxml` → `relax-chairs-3way-shortform.mp4` (`1080×1920` 30fps, `58.67s`, `12,411,119B` / `11.8 MB`)
