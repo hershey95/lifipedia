@@ -1,11 +1,11 @@
 # Ep11 알루미늄 롤 테이블 3종 비교 — 유튜브 업로드 키트
 
-> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/roll-tables/roll-tables-3way-longform.mp4` (4K `3840×2160`, 5분 10초) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/roll-tables/roll-tables-3way-shortform.mp4` (`1080×1920`, 54.5초)
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/roll-tables/roll-tables-3way-longform.mp4` (4K `3840×2160`, `309.80s`, `227.7 MB`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/roll-tables/roll-tables-3way-shortform.mp4` (`1080×1920`, `53.80s`, `11.1 MB`)
 
 ---
 
 ## 1. 롱폼 제목 후보 (택 1)
-1. **알루미늄 롤 테이블, 내 인원에 맞는 딱 하나만 | 캡틴스태그 M-3713 · 스노우라인 경량롤 · 탑앤탑 1200 비교** (권장)
+1. **알루미늄 롤 테이블, 내 인원 기준 3종 비교 | 캡틴스태그 M-3713 · 스노우라인 경량롤 · 탑앤탑 1200** (권장)
 2. 700g 솔로 테이블 vs 4단 조절 3.55kg vs 풀 알루미늄 4인 1200 | 알루미늄 롤 테이블 5종 정리 (Lifipedia)
 3. 캠핑 롤 테이블 크기·높이 조절·무게 한눈에 비교 | 대표 3종 + 대안 2종
 
@@ -48,7 +48,7 @@ Lifipedia 문서(2026-12-13 조회)에 정리된 알루미늄 롤 테이블 5종
 ```
 
 ## 4. 썸네일 문구 가이드
-- 메인 카피: `롤 테이블 딱 하나만`
+- 메인 카피: `인원별 롤 테이블 3종 비교`
 - 서브 카피: `캡틴스태그 · 스노우라인 · 탑앤탑`
 - 시각 구성: 3종 스튜디오 컷 3분할 + 하단 배지(`2.4만 · 9.9만 · 16.8만`)
 

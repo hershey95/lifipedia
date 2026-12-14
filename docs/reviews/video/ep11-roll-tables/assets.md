@@ -26,6 +26,6 @@
 - `video/intro_16x9.mp4`, `video/outro_16x9.mp4`, `video/intro_9x16.mp4`, `video/outro_9x16.mp4`
 - `audio/bgm_ambient_loop.wav`
 
-## 5. 타임라인 & 최종 렌더링 산출물
-- `roll-tables-3way-longform.fcpxml` → `roll-tables-3way-longform.mp4` (`3840×2160` 30fps, `310.07s`)
-- `roll-tables-3way-shortform.fcpxml` → `roll-tables-3way-shortform.mp4` (`1080×1920` 30fps, `54.50s`)
+## 5. 타임라인 & 최종 렌더링 산출물 (`2026-12-14` `COPY-AUDIT.md` 반영 재렌더)
+- `roll-tables-3way-longform.fcpxml` → `roll-tables-3way-longform.mp4` (`3840×2160` 30fps, `309.80s`, `238,784,177B` / `227.7 MB`)
+- `roll-tables-3way-shortform.fcpxml` → `roll-tables-3way-shortform.mp4` (`1080×1920` 30fps, `53.80s`, `11,615,768B` / `11.1 MB`)

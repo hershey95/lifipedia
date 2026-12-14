@@ -46,7 +46,7 @@
 | 9 | 5주차 화 | **Ep1** | 캠핑·차박 휴대용 전원 | `camping-power/camping-power-3way-longform.mp4` (4K, 212.90s, 162.3MB) | `camping-power-3way-shortform.mp4` (51.53s) | `upload-kit.md` | 동계 차박 전력 (Ep18과 4편 간격) |
 | 10 | 5주차 금 | **Ep10** | 오토캠핑 릴렉스 체어 | `relax-chairs/relax-chairs-3way-longform.mp4` (4K, 286.13s, 207.9MB) | `relax-chairs-3way-shortform.mp4` (58.67s) | `ep10-relax-chairs/upload-kit.md` | 오토캠핑 의자 |
 | 11 | 6주차 화 | **Ep14** | 캠핑 코펠·취사도구 | `cookware/cookware-3way-longform.mp4` (4K, 302.87s, 219.2MB) | `cookware-3way-shortform.mp4` (55.33s) | `ep14-cookware/upload-kit.md` | 조리·식기 (Ep19와 4편 간격) |
-| 12 | 6주차 금 | **Ep11** | 알루미늄 롤 테이블 | `roll-tables/roll-tables-3way-longform.mp4` (4K, 310.07s, 227.9MB) | `roll-tables-3way-shortform.mp4` (54.50s) | `ep11-roll-tables/upload-kit.md` | 오토캠핑 테이블 |
+| 12 | 6주차 금 | **Ep11** | 알루미늄 롤 테이블 | `roll-tables/roll-tables-3way-longform.mp4` (4K, 309.80s, 227.7MB) | `roll-tables-3way-shortform.mp4` (53.80s) | `ep11-roll-tables/upload-kit.md` | 오토캠핑 테이블 |
 | 13 | 7주차 화 | **Ep7** | 경량 백패킹 에어 매트리스 | `air-pads/air-pads-3way-longform.mp4` (4K, 230.50s, 190.9MB) | `air-pads-3way-shortform.mp4` (59.10s) | `ep7-air-pads/upload-kit.md` | 백패킹 수면 (Ep18과 8편 간격) |
 | 14 | 7주차 금 | **Ep9** | 3~4인 오토캠핑 돔 텐트 | `family-tents/family-tents-3way-longform.mp4` (4K, 223.00s, 160.5MB) | `family-tents-3way-shortform.mp4` (56.33s) | `ep9-family-tents/upload-kit.md` | 초봄 가족 캠핑 선점 |
 | 15 | 8주차 화 | **Ep6** | 백패킹 소형 버너 | `stoves/stoves-3way-longform.mp4` (4K, 215.60s, 163.4MB) | `stoves-3way-shortform.mp4` (59.13s) | `ep6-stoves/upload-kit.md` | 백패킹 화기 (Ep13과 12편, Ep14와 4편 간격) |
