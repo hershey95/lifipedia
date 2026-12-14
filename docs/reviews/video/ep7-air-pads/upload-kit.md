@@ -1,6 +1,6 @@
 # 7편 — 경량 백패킹 에어 매트리스 업로드 키트 (`upload-kit.md`)
 
-> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/air-pads/air-pads-3way-longform.mp4` (`3840×2160`, `230.50s`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/air-pads/air-pads-3way-shortform.mp4` (`1080×1920`, `59.10s`)
+> **업로드 파일**: 롱폼 `/Users/macmini/Movies/lifipedia-video-assets/air-pads/air-pads-3way-longform.mp4` (`3840×2160`, `229.20s`, `188.9 MB`) · 숏폼 `/Users/macmini/Movies/lifipedia-video-assets/air-pads/air-pads-3way-shortform.mp4` (`1080×1920`, `59.10s`, `19.2 MB`)
 > **기준 문서**: `docs/reviews/video/ep7-air-pads/FACTS.md` (`content/inflatable-air-pads.json` 6종 기준)
 > **주의**: 제목에 `"1위"`·`"최고"`·`"최상급"` 단정 및 가격 숫자 미사용. 코베아 `R-8.5`는 측정 기준 미공개로 ASTM R값과 직접 비교하지 않음. 모든 챕터 10초 이상 충족.
 
@@ -44,11 +44,11 @@
 [챕터]
 0:00 인트로 및 세 대표 한눈에 보기
 0:30 저가 대표 — 코베아 라이트 에어매트 II
-1:00 중가 대표 — 써머레스트 네오에어 엑스라이트 NXT R
-1:36 고가 대표 — 써머레스트 네오에어 엑스썸 NXT R
-2:12 함께 참고할 대안 3종
-2:51 백패킹 에어 매트리스 안전·관리 수칙
-3:14 최종 요약표 및 마무리
+0:59 중가 대표 — 써머레스트 네오에어 엑스라이트 NXT R
+1:34 고가 대표 — 써머레스트 네오에어 엑스썸 NXT R
+2:11 함께 참고할 대안 3종
+2:50 백패킹 에어 매트리스 안전·관리 수칙
+3:13 최종 요약표 및 마무리
 
 [출처 URL]
 - 캠핑코어 (코베아 라이트 에어매트 II): https://campingcore.co.kr/product/kovea-%EC%BD%94%EB%B2%A0%EC%95%84-%EB%9D%BC%EC%9D%B4%ED%8A%B8-%EC%97%90%EC%96%B4%EB%A7%A4%ED%8A%B8ii-2%EA%B0%80%EC%A7%80-%EC%83%89%EC%83%81-%EC%BA%A0%ED%95%91-%EC%B0%A8%EB%B0%95-%EB%B0%B1%ED%8C%A8%ED%82%B9-%EB%A7%A4%ED%8A%B8%EB%A6%AC%EC%8A%A4/281/
@@ -72,14 +72,14 @@
 ```text
 0:00 인트로 및 세 대표 한눈에 보기
 0:30 저가 대표 — 코베아 라이트 에어매트 II
-1:00 중가 대표 — 써머레스트 네오에어 엑스라이트 NXT R
-1:36 고가 대표 — 써머레스트 네오에어 엑스썸 NXT R
-2:12 함께 참고할 대안 3종
-2:51 백패킹 에어 매트리스 안전·관리 수칙
-3:14 최종 요약표 및 마무리
+0:59 중가 대표 — 써머레스트 네오에어 엑스라이트 NXT R
+1:34 고가 대표 — 써머레스트 네오에어 엑스썸 NXT R
+2:11 함께 참고할 대안 3종
+2:50 백패킹 에어 매트리스 안전·관리 수칙
+3:13 최종 요약표 및 마무리
 ```
 
-* FCPXML 스파인 대조(총 230.50초 ≈ 3:51, 모든 챕터 10초 이상 충족 — 최소 구간 22.93초, 마지막 구간 36.27초): `S01_Intro_Swappable`+`S02_Opening_Lineup` (`0:00`, 29.87초), `S03_KoveaMat_Spec` (`0:30`), `S05_XLite_Spec` (`1:00`), `S07_XTherm_Spec` (`1:36`), `S09_Alternatives` (`2:12`), `S10_Safety` (`2:51`, 22.93초), `S11_Summary`+`S12_Outro` (`3:14`, 36.27초).
+* FCPXML 스파인 대조(총 229.20초 ≈ 3:49, 모든 챕터 10초 이상 충족 — 최소 구간 22.93초, 마지막 구간 36.23초): `S01_Intro_Swappable`+`S02_Opening_Lineup` (`0:00`, 29.83초), `S03_KoveaMat_Spec` (`0:30`, 28.80초), `S05_XLite_Spec` (`0:59`, 35.73초), `S07_XTherm_Spec` (`1:34`, 36.80초), `S09_Alternatives` (`2:11`, 38.87초), `S10_Safety` (`2:50`, 22.93초), `S11_Summary`+`S12_Outro` (`3:13`, 36.23초).
 
 ---
 
