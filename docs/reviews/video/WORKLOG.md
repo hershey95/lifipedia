@@ -17,4 +17,5 @@
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep10(`relax-chairs`) 어렵습니다·합리적인 예산·딱 하나만 제거·재렌더 완료 (4K 286.13s / 207.9MB, 숏폼 58.67s, `efdb7b5`)
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep14(`cookware`) 예산·부담·내식성·열전도·쉽고/쉬워·딱 하나만 제거·그래픽5종/MP4 재렌더 완료 (4K 302.87s / 219.2MB, 숏폼 55.33s, `282a76f`)
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep11(`roll-tables`) 쉽습니다·부담·예산·딱 하나만 제거·재렌더 완료 (4K 309.80s / 227.7MB, 숏폼 53.80s, `4993974`)
-- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep7(`air-pads`) 부담·예산 제거·`spec_kovea_mat.png`/MP4 재렌더 완료 (4K 229.20s / 188.9MB, 숏폼 59.10s)
+- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep7(`air-pads`) 부담·예산 제거·`spec_kovea_mat.png`/MP4 재렌더 완료 (4K 229.20s / 188.9MB, 숏폼 59.10s, `732d55a`)
+- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep6(`stoves`) 예산·부담·충분히·복사열·하나만 제거·가스 검사필·KC 표시 보강·MP4 재렌더 완료 (4K 217.93s / 164.9MB, 숏폼 55.03s)
