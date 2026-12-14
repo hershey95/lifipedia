@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { canHoldItems, categoryPath, descendantIds, isLeaf, planReassignment, tierTopsByLeaf, type CategoryNode } from '@/lib/taxonomy';
+import { shouldUpdateGuide, canHoldItems, categoryPath, descendantIds, isLeaf, planReassignment, tierTopsByLeaf, type CategoryNode } from '@/lib/taxonomy';
 
 describe('descendantIds', () => {
   const tree: CategoryNode[] = [
@@ -102,5 +102,21 @@ describe('canHoldItems (W52 Z: /item/new·POST /api/items 공용 판정)', () =>
     expect(canHoldItems({ id: 'leaf', kind: 'CATEGORY' }, cats)).toBe(true);
     expect(canHoldItems({ id: 'mid', kind: 'CATEGORY' }, cats)).toBe(false);
     expect(canHoldItems({ id: 's', kind: 'SITUATION' }, cats)).toBe(false);
+  });
+});
+
+describe('shouldUpdateGuide (분류 갤러리 설명 갱신)', () => {
+  const guide = '고를 때 먼저 볼 3가지: ① 가 ② 나 ③ 다.';
+  it('파일에 설명이 없으면 건드리지 않는다', () => {
+    expect(shouldUpdateGuide(null, undefined)).toBe(false);
+  });
+  it('DB 설명이 비었거나 같은 형식의 이전 안내문이면 갱신한다', () => {
+    expect(shouldUpdateGuide(null, guide)).toBe(true);
+    expect(shouldUpdateGuide('', guide)).toBe(true);
+    expect(shouldUpdateGuide('고를 때 먼저 볼 3가지: ① 옛 ② 옛 ③ 옛.', guide)).toBe(true);
+  });
+  it('같은 내용이거나 사람이 쓴 다른 설명은 덮어쓰지 않는다', () => {
+    expect(shouldUpdateGuide(guide, guide)).toBe(false);
+    expect(shouldUpdateGuide('운영자가 직접 쓴 소개', guide)).toBe(false);
   });
 });

@@ -86,3 +86,9 @@ export function tierTopsByLeaf<T extends { id: string; themeId: string; tier: Ti
     return { leafId, count: mine.length, tops };
   }).sort((a, b) => b.count - a.count || a.leafId.localeCompare(b.leafId));
 }
+
+/** import-taxonomy: 이미 있는 분류의 설명을 '먼저 볼 3가지' 안내문으로 갱신해도 되는가. 사람이 쓴 다른 설명은 덮어쓰지 않는다. */
+export function shouldUpdateGuide(current: string | null, next: string | undefined): boolean {
+  if (!next || current === next) return false;
+  return !current || current.startsWith('고를 때 먼저 볼 3가지');
+}
