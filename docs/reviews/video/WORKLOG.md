@@ -12,4 +12,5 @@
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | `COPY-AUDIT.md` 잔여 11편(`Ep2→Ep1→Ep8→Ep3→Ep10→Ep14→Ep11→Ep7→Ep6→Ep12→Ep9`) 편 단위 수정·재렌더 착수
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep2(`camping-lantern`) 구두 가격 제거·KC 인증 추가·표준 4K 재구성 완료 (4K 232.73s / 273.1MB, 숏폼 55.37s, `6a2690c`)
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep1(`camping-power`) 가성비·부담·구두 가격 제거·KC 안전·전파 인증 추가·표준 4K 업그레이드 완료 (4K 212.90s / 162.3MB, 숏폼 51.53s, `e217531`)
-- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep8(`sleeping-bags`) 예산·실속·부담 제거·밀폐 텐트·차량 화기 난방 금지 추가·재렌더 완료 (4K 234.47s / 203.4MB, 숏폼 59.23s)
+- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep8(`sleeping-bags`) 예산·실속·부담 제거·밀폐 텐트·차량 화기 난방 금지 추가·재렌더 완료 (4K 234.47s / 203.4MB, 숏폼 59.23s, `a8951c1`)
+- `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep3(`earbuds`) 가성비·예산·부담·충분히 제거, KC 전파·안전인증 추가, 숏폼 60초 미만 단축 재렌더 완료 (4K 236.57s / 211.3MB, 숏폼 53.90s)

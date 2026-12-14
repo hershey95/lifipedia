@@ -1,7 +1,7 @@
 # 3편 — 무선 노이즈캔슬링 이어폰 공식 소스 및 제작 자산 목록 (`assets.md`)
 
 > **로컬 저장 폴더** (git 커밋 제외): `/Users/macmini/Movies/lifipedia-video-assets/earbuds/`
-> **최종 갱신**: 2026-12-10 (삼성 제품 컷 상단 홍보 문구 크롭 반영, 4K 그래픽 7종, 인트로 B 분리 `edge-tts` WAV 10트랙, 4K·9:16 FCPXML 2종 완성)
+> **최종 갱신**: 2026-12-14 (`COPY-AUDIT.md` 반영: `가성비`·`예산`·`부담`·`충분히` 제거, KC 전파·안전인증 확인 추가, 숏폼 `< 60s` (`53.90s`) 단축 및 4K·9:16 재렌더 완료)
 > **저작권 고지**: 사진·영상 저작권은 각 제조사(Anker Korea, Samsung, Apple)에 있음.
 
 ---
@@ -33,18 +33,18 @@
 ## 2. 자체 제작 4K 그래픽 (`graphics/`) & `edge-tts` 오디오 (`tts/`)
 
 * **4K 그래픽 (`3840×2160` PNG 7종, Chrome headless 렌더링, 하단 흰 띠 없음·오버플로 없음 시각 검수 완료)**:
-  * `opening_lineup.png` (`1,681,251B`), `spec_p30i.png` (`1,555,512B`), `spec_buds3fe.png` (`2,764,133B`), `spec_airpodspro3.png` (`1,426,809B`), `alternatives_card.png` (`1,430,982B`, 고가 대안 문구 `'다른 생태계·브랜드의 고가 선택지'` 수정·중앙 컴팩트 레이아웃 반영), `safety_earbuds.png` (`1,762,502B`), `summary_table.png` (`1,808,305B`)
+  * `opening_lineup.png` (`1,680,017B`), `spec_p30i.png` (`1,551,061B`), `spec_buds3fe.png` (`2,762,330B`), `spec_airpodspro3.png` (`1,426,809B`), `alternatives_card.png` (`1,429,729B`), `safety_earbuds.png` (`1,772,902B`), `summary_table.png` (`1,808,305B`)
 * **`edge-tts` 한국어 내레이션 (`ko-KR-SunHiNeural`, `48kHz stereo WAV`, `-14 LUFS`, 10트랙)**:
-  * **인트로 분리 트랙 (B안 확정: `"비교하고 찾는 수고, 저희가 대신합니다."`)**: `00_intro.wav` (3.82s), `short_00_intro.wav` (3.82s)
-  * **롱폼 본편 (7트랙)**: `01_hook.wav` (22.39s), `02_low_p30i.wav` (48.48s), `03_mid_buds3fe.wav` (39.89s), `04_high_airpodspro3.wav` (37.10s), `05_alternatives.wav` (21.29s), `06_safety.wav` (22.03s), `07_outro.wav` (32.47s)
-  * **숏폼 본편 (1트랙)**: `short_01_body.wav` (67.20s)
+  * **인트로 분리 트랙 (B안 확정: `"비교하고 찾는 수고, 저희가 대신합니다."`)**: `00_intro.wav` (`3.82s`), `short_00_intro.wav` (`3.82s`)
+  * **롱폼 본편 (7트랙)**: `01_hook.wav` (`22.20s`), `02_low_p30i.wav` (`47.26s`), `03_mid_buds3fe.wav` (`39.17s`), `04_high_airpodspro3.wav` (`37.10s`), `05_alternatives.wav` (`21.29s`), `06_safety.wav` (`29.66s`), `07_outro.wav` (`31.94s`)
+  * **숏폼 본편 (1트랙, `+16%`)**: `short_01_body.wav` (`49.30s`)
 
 ---
 
-## 3. Final Cut Pro 타임라인 (`.fcpxml` v1.10, XML 유효 검증 완료)
+## 3. Final Cut Pro 타임라인 (`.fcpxml` v1.10) & 최종 MP4
 
-* **롱폼 (`3840×2160` 4K 30fps, 231.57초)**: `/Users/macmini/Movies/lifipedia-video-assets/earbuds/earbuds-3way-longform.fcpxml` (`11,558B`)
+* **롱폼 (`3840×2160` 4K 30fps, `236.57s`)**: `/Users/macmini/Movies/lifipedia-video-assets/earbuds/earbuds-3way-longform.fcpxml` (`11,558B`) → `/Users/macmini/Movies/lifipedia-video-assets/earbuds/earbuds-3way-longform.mp4` (`221,564,905B` / `211.3 MB`)
   * 인트로(`S01_Intro_Swappable`)는 `00_intro.wav` 및 `S01_Intro_Title_Swappable` 자막 클립으로 분리 배치
   * Apple 공식 영상은 클린 구간(`34s~40s`, `11s~14s`, `27s~30s`)만 음소거(`-96dB`) 서브클립으로 배치
-* **숏폼 (`1080×1920` 9:16 30fps, 71.80초)**: `/Users/macmini/Movies/lifipedia-video-assets/earbuds/earbuds-3way-shortform.fcpxml` (`4,888B`)
+* **숏폼 (`1080×1920` 9:16 30fps, `53.90s`)**: `/Users/macmini/Movies/lifipedia-video-assets/earbuds/earbuds-3way-shortform.fcpxml` (`4,887B`) → `/Users/macmini/Movies/lifipedia-video-assets/earbuds/earbuds-3way-shortform.mp4` (`21,369,076B` / `20.4 MB`)
   * 인트로(`SH01_Intro_Swappable`)는 `short_00_intro.wav` 및 `SH01_Intro_Title_Swappable` 자막 클립으로 분리 배치

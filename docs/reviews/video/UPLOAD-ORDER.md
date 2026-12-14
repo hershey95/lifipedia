@@ -42,7 +42,7 @@
 | 5 | 3주차 화 | **Ep18** | 자취방 1인용 탄소·전기 온열매트 | `carbon-electric-mats/carbon-electric-mats-3way-longform.mp4` (4K, 343.27s, 343.7MB) | `carbon-electric-mats-3way-shortform.mp4` (50.17s) | `ep18-carbon-electric-mats/upload-kit.md` | 20대 자취·독립 동계 난방 (Ep15와 4편 간격) |
 | 6 | 3주차 금 | **Ep8** | 다운 백패킹 침낭 | `sleeping-bags/sleeping-bags-3way-longform.mp4` (4K, 234.47s, 203.4MB) | `sleeping-bags-3way-shortform.mp4` (59.23s) | `ep8-sleeping-bags/upload-kit.md` | 동계 보온 *(개정 시 반영 확인)* |
 | 7 | 4주차 화 | **Ep19** | 동계 캠핑·등산 보온병 | `winter-flasks/winter-flasks-3way-longform.mp4` (4K, 362.87s, 272.1MB) | `winter-flasks-3way-shortform.mp4` (53.50s) | `ep19-winter-flasks/upload-kit.md` | 동계 산행·차박 보온병 (Ep13과 4편 간격) |
-| 8 | 4주차 금 | **Ep3** | 무선 노이즈캔슬링 이어폰 | `earbuds/earbuds-3way-longform.mp4` (4K, 231.57s, 208.3MB) | `earbuds-3way-shortform.mp4` (71.80s) | `ep3-earbuds/upload-kit.md` | 상시 IT (Ep4와 6편 간격) |
+| 8 | 4주차 금 | **Ep3** | 무선 노이즈캔슬링 이어폰 | `earbuds/earbuds-3way-longform.mp4` (4K, 236.57s, 211.3MB) | `earbuds-3way-shortform.mp4` (53.90s) | `ep3-earbuds/upload-kit.md` | 상시 IT (Ep4와 6편 간격) |
 | 9 | 5주차 화 | **Ep1** | 캠핑·차박 휴대용 전원 | `camping-power/camping-power-3way-longform.mp4` (4K, 212.90s, 162.3MB) | `camping-power-3way-shortform.mp4` (51.53s) | `upload-kit.md` | 동계 차박 전력 (Ep18과 4편 간격) |
 | 10 | 5주차 금 | **Ep10** | 오토캠핑 릴렉스 체어 | `relax-chairs/relax-chairs-3way-longform.mp4` (4K, 286.23s, 208.0MB) | `relax-chairs-3way-shortform.mp4` (58.57s) | `ep10-relax-chairs/upload-kit.md` | 오토캠핑 의자 |
 | 11 | 6주차 화 | **Ep14** | 캠핑 코펠·취사도구 | `cookware/cookware-3way-longform.mp4` (4K, 304.97s, 220.7MB) | `cookware-3way-shortform.mp4` (55.93s) | `ep14-cookware/upload-kit.md` | 조리·식기 (Ep19와 4편 간격) |
@@ -74,5 +74,5 @@
 ### 발행 전 체크사항
 - **Ep8 (다운 백패킹 침낭)**: 3주차 금 공개 전, 안티-정기가 진행 중인 침낭 문서 개정안이 반영되면 가격·스펙 변경 여부에 따라 재렌더링 여부를 결정합니다.
 - **Ep1 (휴대용 전원)**: 2026-12-14 표준 4K 파이프라인으로 재렌더 완료(`camping-power-3way-longform.mp4` 4K `212.90s` / `camping-power-3way-shortform.mp4` `51.53s`). 구버전 `v2`/`v3` 파일은 사용하지 않습니다.
-- **Ep3 (무선 이어폰) 숏폼**: `71.80s`로 유튜브 쇼츠(최대 3분 지원 기준)에는 업로드 가능하나, 60초 미만 플랫폼 동시 활용이 필요할 경우 추후 컷을 권장합니다.
+- **Ep3 (무선 이어폰) 숏폼**: 2026-12-14 감사 재렌더에서 `53.90s`로 단축 완료해 19편 전편 숏폼이 60초 미만(`1080×1920`) 규격으로 통일되었습니다.
 - **후속 편(Ep20+)**: 신규 `content/` 문서 추가 및 영상화 시 계절성과 동일 카테고리 4편 이상 간격 원칙을 유지해 배치합니다(세부 점검은 `UPLOAD-CHECKLIST.md` 기준).
