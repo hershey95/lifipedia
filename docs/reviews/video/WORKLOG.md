@@ -22,4 +22,5 @@
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep12(`compact-tables`) 복사열·세 가지만·딱 하나만·하나만 제거·`opening_lineup.png`/MP4 재렌더 완료 (4K 307.67s / 217.2MB, 숏폼 56.67s, `c95a32f`)
 - `2026-12-14` | Claude Orca `msg_f2f4e503306e` | Ep9(`family-tents`) 부담·예산·하나만 제거, 밀폐 텐트 화기·일산화탄소 금지 보강·`opening_lineup.png`/MP4 재렌더 완료 (4K 222.00s / 159.9MB, 숏폼 56.27s, `9cbff88`) — `COPY-AUDIT.md` 잔여 11편 전수 완료 (Ep1~Ep15 15편 전체 0건)
 - `2026-12-14` | Claude Orca `msg_b9c579e4b266` | 쇼츠 전용('먼저 볼 3가지') 전환 A단계: 19개 분류 `docs/reviews/CRITERIA.md` 작성·검증 완료 (57개 기준, 금지 표현 0건, `cc6c3b3`)
-- `2026-12-14` | Claude Orca `msg_b9c579e4b266` · `msg_698d922f1932` | 쇼츠 전환 B단계: `CRITERIA.md` Ep4 동기화, `SHORTS-FORMAT.md` 작성 및 공용 세로 렌더러 `render_shorts.py` 구축 완료
+- `2026-12-14` | Claude Orca `msg_b9c579e4b266` · `msg_698d922f1932` | 쇼츠 전환 B단계: `CRITERIA.md` Ep4 동기화, `SHORTS-FORMAT.md` 작성 및 공용 세로 렌더러 `render_shorts.py` 구축 완료 (`080d22e`)
+- `2026-12-14` | Claude Orca `msg_b9c579e4b266` · `msg_698d922f1932` | 파일럿 1번 Ep15(`car-mats`) `'먼저 볼 3가지'` 쇼츠 완료 (`1080x1920 53.10s 15.8MB`, 금지어 0건, `priceKrw` 일치)
