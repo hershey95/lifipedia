@@ -1,8 +1,9 @@
 'use client';
 
 import { useRouter } from 'next/navigation';
-import { useState } from 'react';
+import { useOptimistic, useState, useTransition } from 'react';
 import { useSession, signIn } from 'next-auth/react';
+import { applyFollow, type FollowState } from '@/lib/follow-state';
 
 type Props = {
   themeSlug: string;
@@ -15,28 +16,42 @@ type Props = {
 export function FollowButton({ themeSlug, initialFollowing, initialCount, threshold, status }: Props) {
   const session = useSession();
   const router = useRouter();
-  const [following, setFollowing] = useState(initialFollowing);
-  const [count, setCount] = useState(initialCount);
+  const [busy, startTransition] = useTransition();
+  const [state, setState] = useState<FollowState>({ following: initialFollowing, count: initialCount });
+  // 요청 중에만 낙관 값을 보여 주고, 실패하면 transition 이 끝나며 state 로 되돌아간다.
+  const [shown, setShown] = useOptimistic(state);
   const [promoted, setPromoted] = useState(false);
-  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
-  async function toggle() {
+  function toggle() {
     if (session.status !== 'authenticated') {
       void signIn();
       return;
     }
-    setBusy(true);
-    const response = await fetch(`/api/themes/${encodeURIComponent(themeSlug)}/follow`, { method: 'POST' });
-    setBusy(false);
-    if (!response.ok) return;
-
-    const data = await response.json();
-    setFollowing(data.following);
-    setCount(data.theme.followerCount);
-    if (data.justPromoted) setPromoted(true);
-    router.refresh();
+    if (busy) return;
+    setError(null);
+    startTransition(async () => {
+      setShown(applyFollow(state));
+      try {
+        const response = await fetch(`/api/themes/${encodeURIComponent(themeSlug)}/follow`, { method: 'POST' });
+        if (!response.ok) {
+          setError('팔로우에 실패했습니다.');
+          return;
+        }
+        const data = await response.json();
+        // await 뒤의 갱신은 다시 transition 으로 감싸야 낙관 값과 함께 교체된다.
+        startTransition(() => {
+          setState({ following: data.following, count: data.theme.followerCount });
+          if (data.justPromoted) setPromoted(true);
+          router.refresh();
+        });
+      } catch {
+        setError('네트워크 오류로 팔로우에 실패했습니다.');
+      }
+    });
   }
 
+  const { following, count } = shown;
   const remaining = Math.max(0, threshold - count);
 
   return (
@@ -44,6 +59,7 @@ export function FollowButton({ themeSlug, initialFollowing, initialCount, thresh
       <button type="button" className={following ? 'btn-ghost' : 'btn-primary'} onClick={toggle} disabled={busy}>
         {following ? '팔로우 중' : '팔로우'} · {count.toLocaleString('ko-KR')}
       </button>
+      {error ? <p role="alert" className="text-xs text-danger-fg">{error}</p> : null}
       {status === 'PROPOSED' ? (
         <p className="text-xs text-fg-muted">
           {promoted ? '정식으로 승격되었습니다!' : `정식 승격까지 ${remaining}명 남았습니다.`}
