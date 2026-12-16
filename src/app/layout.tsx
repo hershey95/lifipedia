@@ -55,12 +55,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
     <html lang="ko">
       <body>
         <Providers>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded-md focus:bg-surface focus:px-3 focus:py-2 focus:text-sm"
+          >
+            본문 바로가기
+          </a>
           <Header unreadCount={unreadCount} />
 
           {/* 본문 + 사이드바. DOM 은 본문 먼저(좁은 화면의 첫 화면·초점), 넓은 화면에서만 사이드바가 왼쪽 */}
           <div className="wrap py-6">
             <div className="flex flex-col lg:flex-row items-start gap-6">
-              <main className="flex-1 w-full min-w-0">{children}</main>
+              <main id="main" tabIndex={-1} className="flex-1 w-full min-w-0 focus:outline-none">{children}</main>
               <Sidebar groups={sidebarGroups} />
             </div>
           </div>
