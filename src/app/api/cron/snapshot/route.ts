@@ -10,6 +10,8 @@ const query = z.object({
   /** 생략하면 직전 기간(막 끝난 달/해)을 대상으로 한다. */
   periodKey: z.string().regex(/^\d{4}(-\d{2})?$/).optional(),
   topN: z.coerce.number().int().min(1).max(10).default(3),
+  /** 끝난 기간의 기존 스냅샷을 덮어쓴다. 기본은 건너뜀. */
+  force: z.enum(['1']).optional(),
 });
 
 /**
@@ -29,6 +31,7 @@ async function run(request: Request) {
       periodType: params.periodType,
       periodKey,
       topN: params.topN,
+      force: params.force === '1',
     });
 
     return ok({ report });

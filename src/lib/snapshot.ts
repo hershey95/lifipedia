@@ -42,17 +42,32 @@ export type SnapshotReport = {
   themesProcessed: number;
   rowsWritten: number;
   provisionalTiers: number;
+  /** 끝난 기간에 이미 기록이 있어 건너뛰었다(덮어쓰려면 force). */
+  skipped: boolean;
 };
 
-/** 기간 전체에 대해 모든 ACTIVE 테마 x 가격대의 상위 topN 을 기록한다. */
+/**
+ * 기간 전체에 대해 모든 ACTIVE 테마 x 가격대의 상위 topN 을 기록한다.
+ * 이미 끝난 기간에 행이 있으면 force 없이는 건너뛴다(과거 순위 재현 원칙).
+ */
 export async function generateSnapshots(params: {
   periodType: 'MONTHLY' | 'YEARLY';
   periodKey: string;
   topN?: number;
+  force?: boolean;
 }): Promise<SnapshotReport> {
   const topN = params.topN ?? 3;
   const { from, until } =
     params.periodType === 'MONTHLY' ? monthRange(params.periodKey) : yearRange(params.periodKey);
+
+  if (!params.force && until.getTime() <= Date.now()) {
+    const existing = await prisma.rankingSnapshot.count({
+      where: { periodType: params.periodType, periodKey: params.periodKey },
+    });
+    if (existing > 0) {
+      return { periodType: params.periodType, periodKey: params.periodKey, themesProcessed: 0, rowsWritten: 0, provisionalTiers: 0, skipped: true };
+    }
+  }
 
   const themes = await prisma.theme.findMany({ where: { status: 'ACTIVE' }, select: { id: true } });
 
@@ -117,5 +132,6 @@ export async function generateSnapshots(params: {
     themesProcessed: themes.length,
     rowsWritten,
     provisionalTiers,
+    skipped: false,
   };
 }
