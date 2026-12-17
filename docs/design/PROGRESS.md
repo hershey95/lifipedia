@@ -149,6 +149,8 @@
 - [x] (b0f8f9e, tsc·vitest 561·build 통과, 육안 미확인) BACKLOG P2 `FollowButton` `useOptimistic` + `follow-state.ts` `applyFollow` (12-15 무인 세션, W52 큐가 비어 BACKLOG 에서 집음)
 - [x] (7e02817, tsc·vitest 565·build 통과, 육안 미확인) BACKLOG P2 스냅샷 과거 기간 덮어쓰기 방지: 끝난 기간에 행이 있으면 건너뜀, cron `?force=1` 로만 덮어씀 (12-16 무인 세션)
 - [x] (eacd138, tsc·vitest 567·build 통과, 육안 미확인) BACKLOG P2 접근성 본문 바로가기 링크 + `<main id="main">` (`focus-visible`·`prefers-reduced-motion` 은 `globals.css` 에 이미 있었음) (12-16 무인 세션)
+- [x] (a2c0781, docs 만, 코드 변경 없음) BACKLOG P2 GLOSSARY "토막 문서"·"기여할 거리" 중복 정의를 코드(`upkeep.ts`) 기준 하나로 (12-17 무인 세션)
+- [x] (dff50db, tsc·vitest 569·build 통과, 육안 미확인) BACKLOG P2 루트 `loading.tsx` 스켈레톤(`role="status"`, `motion-safe:animate-pulse`) (12-17 무인 세션)
 - [ ] 회고 `reviews/retro/2026-W52-retro.md` — 금 12-18 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 남는 칸부터)
 - [~] **대화형만**: `WikiLink.tsx` 삭제(S-2a 뒤 사용처 0, 설계서 6절 3) · `scripts/import-taxonomy.ts` 를 `normalizeTaxonomySeed` 로 · `scripts/check-content.ts` 교차링크 범위(12-12·13 점검 판단 필요) · RELAY 상태 동기화 문구(회고 4.7) · `takedown` 중복이 Z 로 풀렸는지 확인
 - [~] **대화형·사람 확인 세션**(회고 4.6, 코드 아님): V 첫 화면 점검, K③④·E1·H2/H8 와 이번 주 출처 섹션·W3·보호 목록을 1440·820·375px·다크·라이트로, `dev.db` 분류 수(169/170). 끝나면 W51 "육안 확인" 줄에 날짜를 적고 가드 1번·K-삭제를 `[ ]` 로
