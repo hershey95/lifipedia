@@ -1,7 +1,7 @@
 # 안티-영상 오늘 할 일 (Claude 가 갱신, 09:00 메일로 전달)
-2026-12-19(토). 작업 폴더 `/Users/macmini/Lifipedia-video`(브랜치 `video/work`), 로컬 커밋만, push 금지. 쇼츠 전용 전환(사용자 결정 12-14)은 계속된다.
+2026-12-20(일). 작업 폴더 `/Users/macmini/Lifipedia-video`(브랜치 `video/work`), 로컬 커밋만, push 금지. 쇼츠 전용 전환(사용자 결정 12-14)은 계속된다.
 
-12-18 점검 결과: 12-15 이후 사흘째 새 커밋도 완료 메일도 없다(최신 `58146f5`). 작업트리에 Ep11 `shorts-script.md`·`shorts-upload-kit.md`(미커밋)와 CRITERIA.md·WORKLOG.md 수정이 그대로 있고, Ep11 대본은 12-17 지시의 고칠 점 4가지가 아직 반영되지 않았다. 12-17 에 요청한 "막힌 이유 보고"에도 답이 없다. **이 메일을 받으면 먼저 `status` 한 줄로 알려 달라**(입력 대기·렌더 실패·세션 종료 중 무엇인지, 확인 질문이 있었다면 그 질문).
+12-19 점검 결과: 12-15 이후 나흘째 새 커밋도 완료 메일도 없다(최신 `58146f5`). 작업트리에 Ep11 `shorts-script.md`·`shorts-upload-kit.md`(미커밋, 수정 시각 12-14 16:12)와 CRITERIA.md·WORKLOG.md 수정이 그대로 있고, Ep11 대본은 12-17 지시의 고칠 점 4가지가 아직 반영되지 않았다. 12-17·12-18 에 요청한 "막힌 이유 보고"에도 답이 없다. **이 메일을 받으면 먼저 `status` 한 줄로 알려 달라**(입력 대기·렌더 실패·세션 종료 중 무엇인지, 확인 질문이 있었다면 그 질문).
 
 1. 미커밋 변경(Ep11 등)을 먼저 커밋한다. `git fetch origin` → `git merge --no-edit origin/claude/peaceful-pasteur-abbqgx`.
 2. **#12 Ep11(roll-tables)을 끝낸다**(렌더·커밋·`status`). 대본(`shorts-script.md`)에서 고칠 4가지(12-17 지시 그대로, 아직 미반영):
