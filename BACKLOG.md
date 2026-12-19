@@ -1,7 +1,59 @@
 # BACKLOG (Claude 관리, 토요일 격차 분석으로 갱신)
 > 4주 통합 로드맵: `docs/design/ROADMAP.md` (W43~W46), 진행: `docs/design/PROGRESS.md`. 아래는 로드맵 밖 항목과 격차 분석 결과.
 > 우선순위 P0 즉시 / P1 2주 / P2 분기. 규모 S<½일, M 1~2일, L 3일+.
-> 최종 갱신: 2026-12-12 (격차 분석, 코드 미수정. 근거는 파일:줄). **12-12 절이 최신이다.** 12-05 이전 절은 이력이며, 낡은 항목은 최신 절 "이전 항목 상태"에서 정정한다.
+> 최종 갱신: 2026-12-19 (격차 분석, 코드 미수정. 근거는 파일:줄). **12-19 절이 최신이다.** 12-12 이전 절은 이력이며, 낡은 항목은 최신 절 "이전 항목 상태"에서 정정한다.
+
+## 격차 분석 2026-12-19 (W52 토요일)
+Read/Grep/Glob 으로 대조했다. `tsc`·`vitest`·`build` 는 이 세션에서 돌리지 않았다(12-18 회고·dev 보고 기록: HEAD `f2b7fba`, 55파일 569건 통과, build 통과). 화면·`dev.db` 는 보지 못했다. `ref-*.md` 는 11-28 대조를 이어받고 다시 읽지 않았다. W53 설계 세션이 후보로 쓰도록 순서를 매겼다(회고 4.1·4.2).
+
+### 이전 항목 상태 (12-12 대비 정정)
+- **해결(W52):** 쓰기 라우트 Origin 검사(`src/middleware.ts:2,10` + `src/lib/origin.ts`), `loading.tsx`(`src/app/loading.tsx`), `WikiLink.tsx` 삭제와 사용처 0(`src` grep `WikiTextRenderer` 0건. 12-12 P1 렌더러 항목 닫음), 남은 라우트 테스트(`tests/remaining-routes.test.ts`), `Item.sources` 읽기·쓰기(`wiki.ts:17,26,37`), 비리프 `/item/new` 차단·`takedown` 중복(Z, PROGRESS W52), 투표 한도 공용 함수(Q), 스냅샷 과거 덮어쓰기 방지·`FollowButton` `useOptimistic`·접근성 바로가기·GLOSSARY 중복(PROGRESS W52 무인 4건).
+- **그대로:** `ADMIN_USER_IDS` 미설정 시 아무도 운영자가 아님(`operator.ts:1~3`, 설정 여부는 확인 못 함). 처리방침·약관 라우트 0(`src/app/{privacy,terms,policy,legal,transparency}*` Glob 0건, 7주째). 모바일 검색·`/recent`·`/contribute`·순위 안내 진입점 없음(`Header.tsx:26` `hidden sm:block`, `:44,59,62` `hidden md:inline-flex`). CSP `'unsafe-inline'`(`next.config.mjs:19~20`). OAuth 토큰 컬럼(`schema.prisma:68,69,73`)과 `PrismaAdapter`(`auth.ts:25`). `docker-compose.yml:17` `prisma db push`. `tailwind.config.ts:10~11` `ink` 브리지(육안 확인 대기). "테마" 문구 16건·10파일(`src` grep, 전부 API·lib, 12-12 와 같음). `api/search/route.ts:13` 요청 제한 0.
+- **새로 확인한 부재:** 계정 삭제·내보내기 라우트 0(`src/app/api/me` grep 탈퇴·DELETE 0건). Playwright·접근성 자동 점검 의존성 0(`package.json` grep 0건). 백업 자동화 스크립트 0(`scripts` grep 백업·backup 0건). `content-check.ts` 에 다나와 1% 가격 검사 없음(`danawa`·`1%` grep 0건).
+
+### P0
+- **[P0·S·사용자] `ADMIN_USER_IDS` 설정 + 사건 1건 실측.** 코드는 닫혔으나(`operator.ts:3` fail closed) 운영 입력이 없으면 `/admin/cases` 는 403 이고 신고는 쌓이기만 한다. E1 1b 착수 조건(PROGRESS W52 `[~]`).
+- **[P0·S·사용자] 처리방침·약관 없음.** 운영자 사실 4가지(책임자 연락처·서버 위치·OAuth·백업 주기) 대기 7주째. OAuth 로 개인정보를 받는다(`auth.ts:25`). 공개 운영 전 필수. 사실이 없어도 **틀을 먼저 만들 수 있는지**(빈칸 4곳 표시) W53 설계에서 정한다.
+
+### P1
+- **[P1·M·사용자] NAS 반영 절차 문서가 없다.** `docker-compose.yml:17` 이 시작 때마다 `db push` 를 한다. 12-10 사고(`Item.sources` 가 빈 문자열, `PROGRESS.md:119`)가 운영 DB 에서 재현될 수 있다. 절차에 ① 백업 ② `db push` ③ `select count(*) from Item where sources=''` 0 확인 ④ Origin 검사(`middleware.ts`)가 프록시 뒤에서 같은 출처를 막지 않는지 글쓰기 1회를 넣는다. 배포 전 필수.
+- **[P1·M·사용자] 육안 확인 6주째.** K③④·E1·H2/H8·출처 섹션·W3·`/protected`. 가드 1번·`ink` 브리지 삭제(`tailwind.config.ts:10`)가 막혀 있다. 사람이 날짜를 정하지 않으면 계속 이월된다.
+- **[P1·S] 모바일에서 검색과 주요 링크 진입점이 없다.** `Header.tsx:26` 검색창은 640px 미만에서 숨고 `:44,59,62` 링크는 768px 미만에서 숨는다. 대체 메뉴(`details` 한 줄)가 `src/components` 에 없다(grep 메뉴·`md:hidden` 0건). 쇼츠 유입이 시작되면 모바일이 주 경로이므로 격상한다.
+- **[P1·S·사용자] OAuth 토큰이 DB 에 남는다.** `schema.prisma:68,69,73`. 로그인 후 토큰을 쓰지 않으면 `linkAccount` 이벤트에서 비우거나 어댑터 래퍼로 걸러낸다. 백업 유출 시 함께 나간다. 결정 필요(비우면 이후 OAuth 재사용 불가).
+- **[P1·S] 검색 API 요청 제한 없음**(`api/search/route.ts:13`). 읽기 제한을 NAS 프록시로 할지 앱으로 할지 결정(P2 에서 격상: 공개 운영 시 가장 싼 부하 공격 경로).
+- **[P1·M] 계정 삭제·내보내기 없음**(`api/me` 에 삭제 0건). 처리방침을 쓰면 삭제 요청 절차가 필요하다. 최소안: 수동 절차를 처리방침에 명시, 코드는 기여 익명화(ROADMAP W46-3).
+- **[P1·S] E1 1b 는 착수 조건 대기**(위 P0 첫 항목). 그 사이 무인 세션이 `[~]` 를 못 집으므로 큐가 빈다. W53 설계가 사람 몫 없이도 채울 수 있는 후보(아래 "W53 후보")를 가져야 한다.
+
+### P2
+- **[P2·S] `src` 의 "테마" 16건**(`api/items/route.ts`, `api/search/route.ts`, `api/themes/**`, `abuse.ts` 2, `tier.ts`, `theme-lifecycle.ts` 4, `cron/lifecycle` 3, `snapshot.ts`, `scoring-service.ts`). 사용자에게 보이는 오류 문구부터. 이름이 코드 식별자(`themes` 경로·모델)와 섞이므로 문자열만 바꾼다.
+- **[P2·S] `content:check` 에 가격 검사 없음**(`content-check.ts` grep `danawa`·`1%` 0건). 가격 정책 한 줄(사용자)이 먼저고 그 뒤 다나와 URL 이 있으면 1% 이내·`status OK` 를 검사한다. camping-2 다나와 4종이 매주 재지적된다.
+- **[P2·S] `scripts/import-taxonomy.ts` 가 자체 변환을 쓴다**(대화형 몫, `PROGRESS.md:127`). `normalizeTaxonomySeed` 와 어긋나면 `content:check` 와 import 결과가 다르다.
+- **[P2·M] SQLite 백업 자동화 없음**(`scripts` grep 0건, `scripts/` 수정은 대화형·사람). 절차 문서(`DEPLOY_NAS.md:111~124`)뿐이고 복구 리허설 기록이 없다. 위 NAS 반영 절차와 한 묶음으로 정한다.
+- **[P2·M] 접근성 자동 점검·Playwright 시각 회귀 없음**(`package.json` grep 0건, 의존성 설치 허용 필요). 대비 테스트(`tests/design-tokens.test.ts:37` 은 라이트 반전만).
+- **[P2·S] CSP `'unsafe-inline'`**(`next.config.mjs:19~20`). 사용자 마크다운은 raw HTML 금지라 위험 낮음. nonce 는 후속.
+- **[P2·S] `vid` 쿠키 서명 없음**(`api/views/route.ts`, 환경변수 신설은 사용자 결정). 조회는 정렬 신호일 뿐이라 영향 작음.
+- 이월 유지: 충돌 해결 화면(L), 분류 태그·토론 말머리(`schema.prisma` 에 없음), 필드별 단어 diff·가격 파서, 성능 예산 미측정, 이동·병합·편집 요청 큐(ROADMAP 후순위), W49 7절 표, 보상 2단계(ADR 0003), 제휴 구매 링크(ROADMAP 보상 절 "별도").
+- **[P2·S] 콘텐츠 운영**: 디시인사이드 인용 삭제 결정, 코스트코 재고 확인, 안티·안티-영상 Orca 터미널 무응답(회고 3.2). 코드 격차가 아니라 사용자 과제다.
+
+### ref-* 대조 (11-28 이후 변화만)
+- `ref-security`: Origin 검사(P1-5) **해결**. OAuth 토큰(P1, `:360`)·계정 삭제(`:371`)·`/transparency`(P2-3)·라이선스 고지·만 14세 확인은 **미해결**(위 P1·처리방침 묶음). 라이선스 고지 문구는 처리방침과 같이(`PROGRESS.md:95`, 화면·약관 고지 미완).
+- `ref-frontend`: TD-4(모바일 검색)·TD-5(사이드바)는 H2 로 사이드바만 해결, **검색 진입은 미해결**(위 P1). 렌더러 통일(TD-7·8) **해결**.
+- `ref-design-system`: 라이트 기본 전환 완료(12-06). 토글·가드 1번·`ink` 삭제는 육안 확인 대기. 대비 테스트·Playwright 미해결(P2).
+- `ref-backend`: 출처(J) **해결**, 알림(C)·댓글 투표·보호·원장 **해결**. 편집 요청(E)·이동·병합(L)은 후순위 그대로. 태그(K)·말머리(H) 미등록.
+
+### W53 후보 (무인 세션이 집을 수 있는 순서, 사람 몫 제외)
+1. **[S] 모바일 헤더 진입점**(`Header.tsx` `details` 메뉴: 검색·최근 변경·기여할 거리·순위 안내). 화면 확인은 대화형.
+2. **[S] "테마" 문구 16건 정리**(사용자에게 보이는 오류 문구 먼저, 식별자는 유지) + 테스트 한 줄.
+3. **[S] 검색 API 요청 제한**(`api/search/route.ts:13`, 기존 `countSince` 재사용). 앱 쪽으로 정하는 경우만. 프록시로 정하면 건너뜀.
+4. **[S] OAuth 토큰 비우기**(`auth.ts` 이벤트) — 사용자 결정 뒤.
+5. **[M] 계정 삭제 최소안**(기여 익명화 `personLabel` 규칙과 맞추기) — 처리방침 사실이 정해진 뒤.
+6. **[S] `content:check` 가격 검사** — 가격 정책 한 줄이 정해진 뒤.
+7. 사람 몫 선행: `ADMIN_USER_IDS`, 육안 확인 날짜, 처리방침 사실 4가지, NAS 반영 절차 확인.
+
+### 권고 (12/20 토요일 격차 → 12/20 일요일 W53 설계)
+1. W53 요일표는 위 후보 1~3 을 월~수에 두고, 4~6 은 사용자 결정 줄이 `[ ]` 로 바뀐 뒤에만 집는다. W52 처럼 대화형이 요일표를 앞당겨 월~목이 비는 일을 피하려면 요일표 칸마다 "무인 가능/대화형만"을 적는다.
+2. 사용자 몫 4가지(`ADMIN_USER_IDS`·육안 확인·처리방침 사실·NAS 반영 확인)는 일일 보고 맨 위에 한 번만 올린다. 처리방침은 사실 없이 틀을 먼저 만든다.
+3. NAS 반영 절차 문서(P1 첫 항목)를 W53 첫 칸 문서 작업으로 둔다. 배포가 가까울수록 값이 크다.
 
 ## 격차 분석 2026-12-12 (W51 토요일)
 Read/Grep/Glob 으로 대조했다. `tsc`·`vitest`·`build` 는 이 세션에서 돌리지 않았다(12-11 회고 기록: HEAD `30e91fe`, 509건 통과). 화면·`dev.db` 는 보지 못했다. `ref-*.md` 는 11-28 대조를 이어받고 다시 읽지 않았다. W52 조정안(`retro/2026-W51-retro.md` 4절)에 있는 것은 다시 적지 않고 근거만 더한다.
