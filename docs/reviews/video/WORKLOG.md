@@ -38,4 +38,5 @@
 - `2026-12-14` | Claude Orca `msg_074c0d2bec5d` | 잔여 #11 Ep14(`cookware`) 쇼츠 완료 (`1080x1920 51.06s 14.8MB`, 금지어 0건, `priceKrw` 일치, `f030670`)
 - `2026-12-20` | Claude Orca `msg_f9b55ac7dd6e` · `msg_562b033009f3` | `origin/claude/peaceful-pasteur-abbqgx`(`9feea65`) 병합, 렌더·쇼츠 제작 중단 유지(기존 MP4·키트·Ep11 초안 보존), `CRITERIA.md` 26개 분류(78기준, #20~#26 복원·공통 안전·KC 제거) 및 `UPLOAD-ORDER.md` 쇼츠 전용 전환 완료 (`e714231`)
 - `2026-12-20` | Claude Orca `msg_f960f2460b96` | Ep4(`headphones`) 1편 재개 1단계: 새 3기준(배터리·코덱 / 무게·폴딩 / 공식가·보증·앱, 안전·KC는 `08_outro`만)으로 `shorts-script.md`·`shorts-upload-kit.md` 수정 완료 (`021a20e`)
-- `2026-12-20` | Claude Orca `msg_e80c6c139121` | Ep4(`headphones`) 문구 2건 반영 재렌더 완료 (`1080x1920 55.14s 17.7MB`, `PRICE_CHECK=OK 99900/359000/619000`, `BAN_HITS=0`, 프레임 확인·승인 대기)
+- `2026-12-20` | Claude Orca `msg_e80c6c139121` | Ep4(`headphones`) 문구 2건 반영 재렌더 완료 (`1080x1920 55.14s 17.7MB`, `PRICE_CHECK=OK 99900/359000/619000`, `BAN_HITS=0`, `4b5eeb0` · Claude 승인 완료 `msg_32b6fec53b40`)
+- `2026-12-20` | Claude Orca `msg_32b6fec53b40` | Ep1(`camping-power`) 새 기준(공통 안전·KC는 `08_outro`만) 재렌더 완료 (`1080x1920 56.44s 17.7MB`, `PRICE_CHECK=OK 89990/299900/2249000`, `BAN_HITS=0`)
