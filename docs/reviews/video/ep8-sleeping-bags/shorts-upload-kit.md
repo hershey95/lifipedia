@@ -1,15 +1,15 @@
 # Ep8 — 다운 백패킹 침낭 쇼츠 업로드 키트 (`shorts-upload-kit.md`)
 
-> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/sleeping-bags/sleeping-bags-shorts.mp4` (`1080×1920`, `30fps`, `54.27s`, `17.5 MB`)
+> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/sleeping-bags/sleeping-bags-shorts.mp4` (`1080×1920`, `30fps`, `52.91s`, `16.9 MB`)
 > **기준 문서**: `content/down-backpacking-sleeping-bags.json` (조회일 `2026-12-13`) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #6
 
 ## 1. 제목 후보 (40자 안팎)
 1. 다운 침낭 고를 때 딱 3가지 기준 정리 #Shorts
-2. 백패킹 동계 침낭 볼 3가지 — EN기준·무게·안전 #Shorts
+2. 백패킹 동계 침낭 볼 3가지 — EN기준·무게·착용핏 #Shorts
 
 ## 2. 설명란 (짧은 요약 · 챕터 없음)
 ```text
-다운 백패킹 침낭 고를 때 EN·ISO 온도 기준 명시 여부, 필파워·총무게 vs 충전량 구분, 핏·겉감·화기 난방 금지 3가지를 먼저 확인하세요.
+다운 백패킹 침낭 고를 때 EN·ISO 컴포트·리밋 온도 표기 여부(기준이 달라 직접 비교 불가), 필파워·총무게·충전량 구분, 착용 핏·겉감 데니어·스트레치 3가지를 먼저 확인하세요.
 저가 트루버 덕다운 800g, 중가 써머레스트 파섹 -6C, 고가 하이페리온 -6C R 핵심 사양을 정리했습니다.
 보온이 부족해도 밀폐 텐트·차량 내부 화기 난방은 일산화탄소 중독 위험으로 절대 금지입니다.
 전체 사양표와 출처는 고정 댓글 Lifipedia 문서를 참고하세요.
@@ -23,7 +23,7 @@
 - 저가 대표: 트루버 국산 덕다운 오리털 침낭 800g (179,000원, 충전량 옵션 · FP/온도/총무게 미기재)
 - 중가 대표: 써머레스트 파섹 -6C (560,000원, 900FP · EN 컴포트 -1°C / 리밋 -8°C · 무게 미기재)
 - 고가 대표: 써머레스트 하이페리온 -6C R (652,000원, 900FP · 총 0.58kg · EN 리밋 -6°C · 슬림 핏)
-(조회일 2026-12-13 · 밀폐 공간 화기 난방 절대 금지)
+(조회일 2026-12-13 · 밀폐 공간 화기 난방 절대 금지 · 비압축 건조 보관)
 ```
 
 ## 4. 해시태그
