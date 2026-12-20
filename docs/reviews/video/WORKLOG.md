@@ -71,7 +71,8 @@
 - `2026-12-20` | Claude Orca `msg_5bd08e307e6b` | `origin/claude/peaceful-pasteur-abbqgx`(`6ba4d1f`·`c9e0a3c`) 병합(`d623978`) 및 Ep23(`air-fryers-ovens`) 신규 제작 완료 (`1080x1920 54.71s 17.9MB`, `PRICE_CHECK=OK 88000/169000/222000` 브라운 HF3000KBK·아이닉 AO-16L·샤크닌자 FN100KR 3구조 대비, 건강/기름덜/효능 표현 0건, TTS 영문 약어 0건, `BAN_HITS=0`)
 - `2026-12-20` | Claude Orca `msg_ded687974cb9` | 이슈 연계 쇼츠 포맷 초안 [ISSUE-SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/ISSUE-SHORTS-FORMAT.md) 작성 완료 (문서만·렌더/업로드 금지, `01_hook` 2단 구성·실명/얼굴/로고 금지·8개 게이트·3일 규칙·업로드 키트 메타·미렌더 예시 반영, `66788a7`)
 - `2026-12-20` | Claude Orca `msg_dcb990988f1b` | `origin/claude/peaceful-pasteur-abbqgx`(`114533a`) 병합(`f39306d`) 및 Ep24(`bldc-hair-dryers`) 신규 제작 완료 (`1080x1920 55.57s 17.5MB`, `PRICE_CHECK=OK 89000/129000/464440` 유닉스 디오 UN-A7300N·라이펀 SE Plus·다이슨 HD16, JMW 교차 사양 회피, 모발·두피·케어·손상 효능 및 풍속·소음 직접 비교 0건, TTS 영문 약어 0건, `BAN_HITS=0`, `cdbd4ac`)
-- `2026-12-20` | Claude Orca `msg_d102f553e8b6` | 완성 23편 즉시 업로드 목록표 [UPLOAD-READY.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/UPLOAD-READY.md) 작성 완료 (업로드 미실행·7일 기준 재확인 필요 13편/유지 가능 10편, `GLOSSARY.md` PASS)
+- `2026-12-20` | Claude Orca `msg_d102f553e8b6` | 완성 23편 즉시 업로드 목록표 [UPLOAD-READY.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/UPLOAD-READY.md) 작성 완료 (업로드 미실행·7일 기준 재확인 필요 13편/유지 가능 10편, `GLOSSARY.md` PASS, `48e3745`)
+- `2026-12-20` | Claude Orca `msg_0c62eba874a8` | 보류 중인 Ep11(`ep11-roll-tables/shorts-{script,upload-kit}.md`) 보관 초안 정리 완료 (`CRITERIA ## 12`·저가 대표 없음·스노우라인 경량롤 `99,000원`·노스피크 3.0 블랙 `157,000원` 반영, 렌더·업로드 금지 및 `UPLOAD-ORDER`/`UPLOAD-READY` 제외 유지)
 
 ## 가격 조회일 오래된 순 목록 (완성 23편 기준 · 2026-12-20 점검)
 
