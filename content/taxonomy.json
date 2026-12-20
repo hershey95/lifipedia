@@ -808,7 +808,8 @@
             },
             {
               "slug": "bldc-hair-dryers",
-              "name": "BLDC 항공모터 고풍량 헤어드라이어"
+              "name": "BLDC 항공모터 고풍량 헤어드라이어",
+              "description": "고를 때 먼저 볼 3가지: ① 모터 방식(BLDC·디지털)·회전수(RPM)와 소비전력(W) ② 풍속·온도 조절 단계와 냉온풍 순환·자동 온도 제어·노즐 인식 기능 ③ 본체 무게(g)·코드 길이(m)·자석·센서형 노즐 구성"
             },
             {
               "slug": "smart-waterproof-bidets",
