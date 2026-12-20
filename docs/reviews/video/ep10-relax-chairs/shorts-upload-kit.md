@@ -1,7 +1,7 @@
 # Ep10 — 오토캠핑 릴렉스 체어 쇼츠 업로드 키트 (`shorts-upload-kit.md`)
 
-> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/relax-chairs/relax-chairs-shorts.mp4` (`1080×1920`, `30fps`, `53.36s`, `15.9 MB`)
-> **기준 문서**: `content/relax-armchairs.json` (조회일 `2026-12-13`) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #10
+> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/relax-chairs/relax-chairs-shorts.mp4` (`1080×1920`, `30fps`, `53.36s`, `16.0 MB`)
+> **기준 문서**: `content/relax-armchairs.json` (조회일 `2026-12-20`) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #10
 
 ## 1. 제목 후보 (40자 안팎)
 1. 캠핑 릴렉스 체어 고를 때 딱 3가지 기준 #Shorts
@@ -12,7 +12,7 @@
 오토캠핑 릴렉스 체어 고를 때 최대 내하중(kg)·시트 높이, 설치 구조(원액션·조립)·리클라이닝·팔걸이, 수납 길이·무게 3가지를 먼저 확인하세요.
 저가 코베아 컴피 릴렉스, 중가 스노우피크 로우체어30, 고가 헬리녹스 사바나 체어 핵심 사양을 정리했습니다.
 전체 사양표와 출처는 고정 댓글 Lifipedia 문서를 참고하세요.
-조회일 2026-12-13 · 판매처 가격·재고는 수시로 변동되며, 사진 저작권은 각 제조사·판매처에 있습니다.
+조회일 2026-12-20 · 판매처 가격·재고는 수시로 변동되며, 사진 저작권은 각 제조사·판매처에 있습니다.
 ```
 
 ## 3. 고정 댓글 템플릿
@@ -22,7 +22,7 @@
 - 저가 대표: 코베아 컴피 릴렉스 롱 체어 (65,000원, 3.4kg · 원액션 · 100kg 한도 · 각도 고정)
 - 중가 대표: 스노우피크 로우체어30 브라운 (190,000원, 3.6kg · 좌면 30cm · 수납 101cm · 대나무 팔걸이)
 - 고가 대표: 헬리녹스 사바나 체어 (220,000원, 1.83kg · 좌면 45.6cm · 수납 50.5cm · 145kg 한도)
-(조회일 2026-12-13 · 내하중 엄수 및 평평한 바닥 설치, 관절 체결·대나무 팔걸이 건조 보관)
+(조회일 2026-12-20 · 내하중 엄수 및 평평한 바닥 설치, 관절 체결·대나무 팔걸이 건조 보관)
 ```
 
 ## 4. 해시태그

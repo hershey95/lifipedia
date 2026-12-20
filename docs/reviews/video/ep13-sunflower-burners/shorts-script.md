@@ -1,8 +1,8 @@
 # Ep13 — 해바라기·고화력 버너 쇼츠 대본 (`shorts-script.md`)
 
-> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `53.68s`, `'먼저 볼 3가지'` 구조 — 12-14 새 기준 반영)
-> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #3 · `content/sunflower-high-output-burners.json` (조회일 `2026-12-13`)
-> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/sunflower-burners/sunflower-burners-shorts.mp4` (`16.6 MB`)
+> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `53.68s`, `'먼저 볼 3가지'` 구조 — 12-20 조회일 갱신 반영)
+> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #3 · `content/sunflower-high-output-burners.json` (조회일 `2026-12-20`)
+> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/sunflower-burners/sunflower-burners-shorts.mp4` (`16.7 MB`)
 
 | 카드 | 길이 | 화면 핵심 카드 | 내레이션 (음성 가격 미언급) |
 |---|---|---|---|

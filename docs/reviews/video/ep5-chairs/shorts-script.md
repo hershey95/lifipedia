@@ -1,7 +1,7 @@
 # Ep5 — 초경량 패킹 폴딩 체어 쇼츠 대본 (`shorts-script.md`)
 
 > **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `54.30s`, `'먼저 볼 3가지'` 구조 — 12-20 시청자 표현 2건 반영)
-> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #16 · `content/ultralight-camping-chairs.json` (조회일 `2026-12-13`)
+> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #16 · `content/ultralight-camping-chairs.json` (조회일 `2026-12-20`)
 > **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/camping-chairs/camping-chairs-shorts.mp4` (`16.8 MB`)
 
 | 카드 | 길이 | 화면 핵심 카드 | 내레이션 (음성 가격 미언급) |

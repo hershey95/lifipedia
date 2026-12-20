@@ -1,7 +1,7 @@
 # Ep16 — 3계절 합성 사각 침낭 쇼츠 업로드 키트 (`shorts-upload-kit.md`)
 
-> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/synthetic-sleeping-bags/synthetic-sleeping-bags-shorts.mp4` (`1080×1920`, `30fps`, `54.73s`, `17.0 MB`)
-> **기준 문서**: `content/3season-synthetic-sleeping-bags.json` (조회일 `2026-12-13`) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #17
+> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/synthetic-sleeping-bags/synthetic-sleeping-bags-shorts.mp4` (`1080×1920`, `30fps`, `54.73s`, `17.1 MB`)
+> **기준 문서**: `content/3season-synthetic-sleeping-bags.json` (조회일 `2026-12-20`) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #17
 
 ## 1. 제목 후보 (40자 안팎)
 1. 3계절 사각 침낭 고를 때 딱 3가지 기준 정리 #Shorts
@@ -12,7 +12,7 @@
 3계절 합성 사각 침낭 고를 때 EN/ISO 온도 측정 기준 및 생존 한계 구분, 펼친 가로 폭·하한 온도, 판매처 무게 표기 대조·압축삭 구성 3가지를 먼저 확인하세요.
 저가 코베아 템플라도 600, 중가 템플라도 1500, 고가 데오스 에코다운 핵심 사양을 정리했습니다.
 전체 사양표와 출처는 고정 댓글 Lifipedia 문서를 참고하세요.
-조회일 2026-12-13 · 판매처 가격·재고는 수시로 변동되며, 사진 저작권은 각 제조사·판매처에 있습니다.
+조회일 2026-12-20 · 판매처 가격·재고는 수시로 변동되며, 사진 저작권은 각 제조사·판매처에 있습니다.
 ```
 
 ## 3. 고정 댓글 템플릿
@@ -22,7 +22,7 @@
 - 저가 대표: 코베아 템플라도 600 사각 침낭 (45,000원, 190×72cm · 1.2kg · 표기 컴포트 15℃·리밋 10℃ · 기준 미공개)
 - 중가 대표: 코베아 템플라도 1500 사각 침낭 (65,000원, 200×85cm · 판매처별 무게 상이 1,120g·2,300g · 기준 미공개)
 - 고가 대표: 데오스 에코다운 사각침낭 500/1500 (129,000원, 500 총 860g·1500 총 1860g · 펼친 크기·기준 미공개)
-(조회일 2026-12-13 · 3계절 침낭 영하권 혹한기 단독 취침 금지, 텐트·차량 내부 화기 난방 금지 및 건조 보관)
+(조회일 2026-12-20 · 3계절 침낭 영하권 혹한기 단독 취침 금지, 텐트·차량 내부 화기 난방 금지 및 건조 보관)
 ```
 
 ## 4. 해시태그

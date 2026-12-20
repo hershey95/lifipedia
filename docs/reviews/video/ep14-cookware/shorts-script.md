@@ -1,7 +1,7 @@
 # Ep14 — 캠핑 코펠·취사도구 쇼츠 대본 (`shorts-script.md`)
 
 > **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `52.88s`, `16.1 MB`, `'먼저 볼 3가지'` 구조)
-> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #11 · `content/hard-anodized-cookware.json` (조회일 `2026-12-13`)
+> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #11 · `content/hard-anodized-cookware.json` (조회일 `2026-12-20`)
 > **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/cookware/cookware-shorts.mp4`
 
 | 카드 | 길이 | 화면 핵심 카드 | 내레이션 (음성 가격 미언급) |

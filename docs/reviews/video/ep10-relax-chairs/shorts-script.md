@@ -1,7 +1,7 @@
 # Ep10 — 오토캠핑 릴렉스 체어 쇼츠 대본 (`shorts-script.md`)
 
-> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `53.36s`, `15.9 MB`, `'먼저 볼 3가지'` 구조)
-> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #10 · `content/relax-armchairs.json` (조회일 `2026-12-13`)
+> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `53.36s`, `16.0 MB`, `'먼저 볼 3가지'` 구조)
+> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #10 · `content/relax-armchairs.json` (조회일 `2026-12-20`)
 > **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/relax-chairs/relax-chairs-shorts.mp4`
 
 | 카드 | 길이 | 화면 핵심 카드 | 내레이션 (음성 가격 미언급) |

@@ -1,8 +1,8 @@
 # Ep16 — 3계절 합성 사각 침낭 쇼츠 대본 (`shorts-script.md`)
 
-> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `54.73s`, `'먼저 볼 3가지'` 구조 — 12-14 새 기준 반영)
-> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #17 · `content/3season-synthetic-sleeping-bags.json` (조회일 `2026-12-13`)
-> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/synthetic-sleeping-bags/synthetic-sleeping-bags-shorts.mp4` (`17.0 MB`)
+> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `54.73s`, `'먼저 볼 3가지'` 구조 — 12-20 조회일 갱신 반영)
+> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #17 · `content/3season-synthetic-sleeping-bags.json` (조회일 `2026-12-20`)
+> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/synthetic-sleeping-bags/synthetic-sleeping-bags-shorts.mp4` (`17.1 MB`)
 
 | 카드 | 길이 | 화면 핵심 카드 | 내레이션 (음성 가격 미언급) |
 |---|---|---|---|
