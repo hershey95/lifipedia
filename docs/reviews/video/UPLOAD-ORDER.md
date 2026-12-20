@@ -1,6 +1,6 @@
 # Lifipedia 20편 유튜브 쇼츠 업로드 순서표 (`UPLOAD-ORDER.md`)
 
-> **작성 기준일**: 2026-12-20 (쇼츠 전용 전환 · Ep20 음파 전동칫솔 추가 · Ep11 중단 대기 중)  
+> **작성 기준일**: 2026-12-20 (쇼츠 20편 완성 · Ep1~10, Ep12~14, Ep16~21 반영 · Ep11 보류 제외)  
 > **미디어 루트**: `/Users/macmini/Movies/lifipedia-video-assets/`  
 > **문서 루트**: `/Users/macmini/Lifipedia-video/docs/reviews/video/`  
 > **제작 규격**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `30fps`, `60초 미만`, `'먼저 볼 3가지'` 구조) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md)
@@ -38,7 +38,7 @@
 | 순서 | 편수 | 주제 | 쇼츠 파일 (`lifipedia-video-assets/`) | 쇼츠 업로드 키트 (`docs/reviews/video/`) | 상태 | 편성 포인트 |
 |---|---|---|---|---|---|---|
 | 1 | **Ep15** | 차박·자충 매트 | `car-mats/car-mats-shorts.mp4` (`53.80s`, `16.4MB`) | `ep15-car-mats/shorts-upload-kit.md` | 완료 (검수 반영) | 동계 차박·수면 |
-| 2 | **Ep4** | 노이즈캔슬링 헤드폰 | `headphones/headphones-shorts.mp4` (`55.14s`, `17.7MB`) | `ep4-headphones/shorts-upload-kit.md` | 완료 (새 기준·개별 조회일 반영) | 겨울·연말 IT 교차 |
+| 2 | **Ep4** | 노이즈캔슬링 헤드폰 | `headphones/headphones-shorts.mp4` (`55.14s`, `17.7MB`) | `ep4-headphones/shorts-upload-kit.md` | 완료 (Q45 127,300원·전종 12-20 반영) | 겨울·연말 IT 교차 |
 | 3 | **Ep13** | 해바라기·고화력 버너 | `sunflower-burners/sunflower-burners-shorts.mp4` (`53.68s`, `16.6MB`) | `ep13-sunflower-burners/shorts-upload-kit.md` | 완료 (새 기준 반영) | 동계 조리·액출 |
 | 4 | **Ep2** | 고광량 메인 캠핑 랜턴 | `camping-lantern/camping-lantern-shorts.mp4` (`55.00s`, `18.4MB`) | `ep2-lantern/shorts-upload-kit.md` | 완료 (새 기준 반영) | 동계 조명(긴 밤) |
 | 5 | **Ep18** | 자취방 1인용 탄소·전기 온열매트 | `carbon-electric-mats/carbon-electric-mats-shorts.mp4` (`54.28s`, `17.9MB`) | `ep18-carbon-electric-mats/shorts-upload-kit.md` | 완료 (경동나비엔 EME520-SP 교체) | 20대 자취·독립 동계 난방 (Ep15와 4편 간격) |
@@ -48,15 +48,17 @@
 | 9 | **Ep1** | 캠핑·차박 휴대용 전원 | `camping-power/camping-power-shorts.mp4` (`54.54s`, `17.0MB`) | `ep1-camping-power/shorts-upload-kit.md` | 완료 (A1695 84,900원·조회일 반영) | 동계 차박 전력 (Ep18과 4편 간격) |
 | 10 | **Ep10** | 오토캠핑 릴렉스 체어 | `relax-chairs/relax-chairs-shorts.mp4` (`53.36s`, `15.9MB`) | `ep10-relax-chairs/shorts-upload-kit.md` | 완료 (새 기준 재작성 반영) | 오토캠핑 의자 |
 | 11 | **Ep14** | 캠핑 코펠·취사도구 | `cookware/cookware-shorts.mp4` (`52.88s`, `16.1MB`) | `ep14-cookware/shorts-upload-kit.md` | 완료 (새 기준 재작성 반영) | 조리·식기 (Ep19와 4편 간격) |
-| 12 | **Ep11** | 알루미늄 롤 테이블 | `roll-tables/roll-tables-shorts.mp4` *(중단 전 초안 `51.83s` 보존)* | `ep11-roll-tables/shorts-upload-kit.md` *(미커밋 초안 보존)* | 중단·대기 (가격 불명 제품 정기 처리 후 반영) | 오토캠핑 테이블 |
+| 12 | **Ep21** | 올인원 로봇청소기 | `robot-vacuums-allinone/robot-vacuums-allinone-shorts.mp4` (`53.96s`, `16.5MB`) | `ep21-robot-vacuums-allinone/shorts-upload-kit.md` | 완료 (새 기준 반영) | 30대 이직·육아·독립 생활가전 (Ep20과 8편 간격) |
 | 13 | **Ep7** | 경량 백패킹 에어 매트리스 | `air-pads/air-pads-shorts.mp4` (`53.72s`, `17.0MB`) | `ep7-air-pads/shorts-upload-kit.md` | 완료 (표현 2건 보완 반영) | 백패킹 수면 (Ep18과 8편 간격) |
 | 14 | **Ep9** | 3~4인 오토캠핑 돔 텐트 | `family-tents/family-tents-shorts.mp4` (`52.50s`, `15.7MB`) | `ep9-family-tents/shorts-upload-kit.md` | 완료 (내수압 고지·52.50s 단축) | 초봄 가족 캠핑 선점 |
 | 15 | **Ep6** | 백패킹 소형 버너 | `stoves/stoves-shorts.mp4` (`55.73s`, `17.1MB`) | `ep6-stoves/shorts-upload-kit.md` | 완료 (새 기준 반영) | 백패킹 화기 (Ep13과 12편, Ep14와 4편 간격) |
 | 16 | **Ep5** | 초경량 패킹 폴딩 체어 | `camping-chairs/camping-chairs-shorts.mp4` (`54.30s`, `16.8MB`) | `ep5-chairs/shorts-upload-kit.md` | 완료 (시청자 표현 2건 반영) | 백패킹 의자 (Ep10과 6편 간격) |
 | 17 | **Ep16** | 3계절 합성 사각 침낭 | `synthetic-sleeping-bags/synthetic-sleeping-bags-shorts.mp4` (`54.73s`, `17.0MB`) | `ep16-synthetic-sleeping-bags/shorts-upload-kit.md` | 완료 (새 기준 반영) | 봄·가을 차박·사각 침낭 (Ep8과 11편 간격) |
-| 18 | **Ep12** | 경량 접이식·피크닉 테이블 | `compact-tables/compact-tables-shorts.mp4` (`54.90s`, `16.5MB`) | `ep12-compact-tables/shorts-upload-kit.md` | 완료 (새 기준 반영) | 피크닉·테이블 (Ep11과 6편 간격) |
+| 18 | **Ep12** | 경량 접이식·피크닉 테이블 | `compact-tables/compact-tables-shorts.mp4` (`54.90s`, `16.5MB`) | `ep12-compact-tables/shorts-upload-kit.md` | 완료 (새 기준 반영) | 피크닉·테이블 (단독 편성) |
 | 19 | **Ep17** | 원터치 팝업·피크닉 텐트 | `popup-tents/popup-tents-shorts.mp4` (`53.60s`, `17.6MB`) | `ep17-popup-tents/shorts-upload-kit.md` | 완료 (내수압 비교 불가 고지 반영) | 봄 나들이 그늘막·팝업 (Ep9와 5편 간격) |
-| 20 | **Ep20** | 음파 전동칫솔 | `sonic-electric-toothbrushes/sonic-electric-toothbrushes-shorts.mp4` (`52.13s`, `17.0MB`) | `ep20-sonic-electric-toothbrushes/shorts-upload-kit.md` | 완료 (새 기준 반영) | 40대+ 웰빙·생활가전 첫 편성 |
+| 20 | **Ep20** | 음파 전동칫솔 | `sonic-electric-toothbrushes/sonic-electric-toothbrushes-shorts.mp4` (`52.13s`, `17.0MB`) | `ep20-sonic-electric-toothbrushes/shorts-upload-kit.md` | 완료 (새 기준 반영) | 40대+ 웰빙·생활가전 (Ep21과 8편 간격) |
+
+> **보류 편 (업로드 순번 제외)**: **Ep11 알루미늄 롤 테이블** (`roll-tables/roll-tables-shorts.mp4` 중단 전 초안 `51.83s` · `ep11-roll-tables/shorts-upload-kit.md` 미커밋 초안 보존 · 가격 불명 제품 정기 처리 후 별도 편성)
 
 ---
 
@@ -71,11 +73,11 @@
 | 조리·식음 (버너·보온병·코펠) | Ep13(3번) ↔ Ep19(7번) ↔ Ep14(11번) ↔ Ep6(15번) | **4편 / 4편 / 4편** |
 | 침낭 | Ep8(6번) ↔ Ep16(17번) | **11편** |
 | 의자 | Ep10(10번) ↔ Ep5(16번) | **6편** |
-| 테이블 | Ep11(12번) ↔ Ep12(18번) | **6편** |
+| 테이블 | Ep12(18번) | **단독 편성 (Ep11 보류 제외)** |
 | 텐트 | Ep9(14번) ↔ Ep17(19번) | **5편** |
-| 웰빙·생활가전 | Ep20(20번) | **단독 첫 편성** |
+| 생활가전·웰빙 | Ep21(12번) ↔ Ep20(20번) | **8편** |
 
 ### 발행 전 체크사항
-- **새 기준 재렌더 및 제작 현황 (12-20 Claude `msg_e9a68a3daf4a`·`msg_e1a453010024`·`msg_b018ea0b8204`·`msg_2abe69102ebc`·`msg_ac9d3597838e`)**: 미제작 6편(`Ep7·Ep9·Ep5·Ep16·Ep12·Ep17`), Phase B 8편(`Ep1·Ep18·Ep4·Ep7·Ep9·Ep5·Ep17·Ep19`), 신규 `Ep20`(음파 전동칫솔 `52.13s`), 감사 승인 재작성 3편(`Ep8` `52.91s`·`Ep10` `53.36s`·`Ep14` `52.88s`), `Ep19` 스탠리 `12-20` 반영(`51.53s`) 완료. `Ep15` 그대로 유지, `Ep11` 롤 테이블은 보류 유지.
+- **완성 20편 현황 (12-20 Claude `msg_fb2a327de64a`·`msg_7a91a6909fab`)**: `Ep1~10, Ep12~14, Ep16~21` 총 20편 완료(`Ep21` 올인원 로봇청소기 `53.96s` 12번 편성, `Ep4` Q45 `127,300원`·전종 `12-20` 재렌더 `55.14s`). 보류 중인 `Ep11` 롤 테이블은 업로드 순번에서 제외했습니다.
 - **기존 롱폼·구형 숏폼 아카이브**: `*-3way-longform.mp4`, `*-3way-shortform.mp4`, 기존 `upload-kit.md` 파일은 삭제하지 않고 보관만 합니다.
-- **후속 편(Ep21+)**: 신규 `content/` 문서 추가 및 영상화 시 계절성과 동일 카테고리 4편 이상 간격 원칙을 유지해 배치합니다(세부 점검은 `UPLOAD-CHECKLIST.md` 기준).
+- **후속 편(Ep22+)**: 신규 `content/` 문서 추가 및 영상화 시 계절성과 동일 카테고리 4편 이상 간격 원칙을 유지해 배치합니다(세부 점검은 `UPLOAD-CHECKLIST.md` 기준).
