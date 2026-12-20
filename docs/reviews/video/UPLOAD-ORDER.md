@@ -1,6 +1,6 @@
-# Lifipedia 22편 유튜브 쇼츠 업로드 순서표 (`UPLOAD-ORDER.md`)
+# Lifipedia 23편 유튜브 쇼츠 업로드 순서표 (`UPLOAD-ORDER.md`)
 
-> **작성 기준일**: 2026-12-20 (쇼츠 22편 완성 · Ep1~10, Ep12~14, Ep16~23 반영 · Ep11 보류 제외)  
+> **작성 기준일**: 2026-12-20 (쇼츠 23편 완성 · Ep1~10, Ep12~14, Ep16~24 반영 · Ep11 보류 제외)  
 > **미디어 루트**: `/Users/macmini/Movies/lifipedia-video-assets/`  
 > **문서 루트**: `/Users/macmini/Lifipedia-video/docs/reviews/video/`  
 > **제작 규격**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `30fps`, `60초 미만`, `'먼저 볼 3가지'` 구조) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md)
@@ -30,7 +30,7 @@
 
 ---
 
-## 3. 전체 22편 쇼츠 업로드 순서표 (순서 1~22 유지)
+## 3. 전체 23편 쇼츠 업로드 순서표 (순서 1~23 유지)
 
 - **발행 리듬**: 쇼츠 주 N회 (업로드 주기는 사용자가 결정 — 현재 공란)
 - **참고**: 기존 4K 롱폼(`*-3way-longform.mp4`)·구형 숏폼(`*-3way-shortform.mp4`)·`upload-kit.md`는 삭제하지 않고 아카이브 보관합니다.
@@ -54,11 +54,12 @@
 | 15 | **Ep6** | 백패킹 소형 버너 | `stoves/stoves-shorts.mp4` (`55.73s`, `17.1MB`) | `ep6-stoves/shorts-upload-kit.md` | 완료 (새 기준 반영) | 백패킹 화기 (Ep13과 12편, Ep14와 4편 간격) |
 | 16 | **Ep5** | 초경량 패킹 폴딩 체어 | `camping-chairs/camping-chairs-shorts.mp4` (`54.30s`, `16.8MB`) | `ep5-chairs/shorts-upload-kit.md` | 완료 (시청자 표현 2건 반영) | 백패킹 의자 (Ep10과 6편 간격) |
 | 17 | **Ep16** | 3계절 합성 사각 침낭 | `synthetic-sleeping-bags/synthetic-sleeping-bags-shorts.mp4` (`54.73s`, `17.0MB`) | `ep16-synthetic-sleeping-bags/shorts-upload-kit.md` | 완료 (새 기준 반영) | 봄·가을 차박·사각 침낭 (Ep8과 11편 간격) |
-| 18 | **Ep12** | 경량 접이식·피크닉 테이블 | `compact-tables/compact-tables-shorts.mp4` (`54.90s`, `16.5MB`) | `ep12-compact-tables/shorts-upload-kit.md` | 완료 (새 기준 반영) | 피크닉·테이블 (단독 편성) |
-| 19 | **Ep17** | 원터치 팝업·피크닉 텐트 | `popup-tents/popup-tents-shorts.mp4` (`53.60s`, `17.6MB`) | `ep17-popup-tents/shorts-upload-kit.md` | 완료 (내수압 비교 불가 고지 반영) | 봄 나들이 그늘막·팝업 (Ep9와 5편 간격) |
-| 20 | **Ep20** | 음파 전동칫솔 | `sonic-electric-toothbrushes/sonic-electric-toothbrushes-shorts.mp4` (`52.13s`, `17.0MB`) | `ep20-sonic-electric-toothbrushes/shorts-upload-kit.md` | 완료 (새 기준 반영) | 40대+ 웰빙·생활가전 (Ep21과 8편 간격) |
+| 18 | **Ep20** | 음파 전동칫솔 | `sonic-electric-toothbrushes/sonic-electric-toothbrushes-shorts.mp4` (`52.13s`, `17.0MB`) | `ep20-sonic-electric-toothbrushes/shorts-upload-kit.md` | 완료 (새 기준·카피 보정) | 40대+ 웰빙·생활가전 (Ep21과 6편, Ep24와 5편 간격) |
+| 19 | **Ep12** | 경량 접이식·피크닉 테이블 | `compact-tables/compact-tables-shorts.mp4` (`54.90s`, `16.5MB`) | `ep12-compact-tables/shorts-upload-kit.md` | 완료 (새 기준 반영) | 피크닉·테이블 (단독 편성) |
+| 20 | **Ep17** | 원터치 팝업·피크닉 텐트 | `popup-tents/popup-tents-shorts.mp4` (`53.60s`, `17.6MB`) | `ep17-popup-tents/shorts-upload-kit.md` | 완료 (내수압·카피 보정) | 봄 나들이 그늘막·팝업 (Ep9와 6편 간격) |
 | 21 | **Ep22** | 원룸용 접이식 워킹패드·런닝머신 | `walking-pads-treadmills/walking-pads-treadmills-shorts.mp4` (`56.00s`, `18.4MB`) | `ep22-walking-pads-treadmills/shorts-upload-kit.md` | 완료 (새 기준 반영) | 홈트 & 헬스 첫 편성 |
 | 22 | **Ep23** | 에어프라이어 (바스켓·오븐형) | `air-fryers-ovens/air-fryers-ovens-shorts.mp4` (`54.71s`, `17.9MB`) | `ep23-air-fryers-ovens/shorts-upload-kit.md` | 완료 (새 기준·3구조 대비) | 주방 & 미식 첫 편성 |
+| 23 | **Ep24** | BLDC 항공모터 고풍량 헤어드라이어 | `bldc-hair-dryers/bldc-hair-dryers-shorts.mp4` (`55.57s`, `17.5MB`) | `ep24-bldc-hair-dryers/shorts-upload-kit.md` | 완료 (새 기준·모터/제어/무게) | 위생·욕실·이미용 첫 편성 (Ep20과 5편 간격) |
 
 > **보류 편 (업로드 순번 제외)**: **Ep11 알루미늄 롤 테이블** (`roll-tables/roll-tables-shorts.mp4` 중단 전 초안 `51.83s` · `ep11-roll-tables/shorts-upload-kit.md` 미커밋 초안 보존 · 가격 불명 제품 정기 처리 후 별도 편성)
 
@@ -75,13 +76,13 @@
 | 조리·식음 (버너·보온병·코펠) | Ep13(3번) ↔ Ep19(7번) ↔ Ep14(11번) ↔ Ep6(15번) | **4편 / 4편 / 4편** |
 | 침낭 | Ep8(6번) ↔ Ep16(17번) | **11편** |
 | 의자 | Ep10(10번) ↔ Ep5(16번) | **6편** |
-| 테이블 | Ep12(18번) | **단독 편성 (Ep11 보류 제외)** |
-| 텐트 | Ep9(14번) ↔ Ep17(19번) | **5편** |
-| 생활가전·웰빙 | Ep21(12번) ↔ Ep20(20번) | **8편** |
+| 테이블 | Ep12(19번) | **단독 편성 (Ep11 보류 제외)** |
+| 텐트 | Ep9(14번) ↔ Ep17(20번) | **6편** |
+| 생활가전·위생·이미용 | Ep21(12번) ↔ Ep20(18번) ↔ Ep24(23번) | **6편 / 5편** |
 | 홈트 & 헬스 | Ep22(21번) | **단독 편성** |
 | 주방 & 미식 | Ep23(22번) | **단독 편성** |
 
 ### 발행 전 체크사항
-- **완성 22편 현황 (12-20 Claude `msg_fb2a327de64a`·`msg_7a91a6909fab`·`msg_7722b7d8f6a9`·`msg_2b6b0d9e2956`·`msg_5bd08e307e6b`)**: `Ep1~10, Ep12~14, Ep16~23` 총 22편 완료(21편 전수 품질·업로드 키트·컨택트시트 육안 점검 완료 + 신규 `Ep23` 에어프라이어 바스켓·오븐형 `54.71s` 22번 편성). 보류 중인 `Ep11` 롤 테이블은 업로드 순번에서 제외했습니다.
+- **완성 23편 현황 (12-20 Claude `msg_fb2a327de64a`·`msg_7a91a6909fab`·`msg_7722b7d8f6a9`·`msg_2b6b0d9e2956`·`msg_5bd08e307e6b`·`msg_dcb990988f1b`)**: `Ep1~10, Ep12~14, Ep16~24` 총 23편 완료(전수 품질·업로드 키트·`Ep24` BLDC 헤어드라이어 `55.57s` 23번 편성). 보류 중인 `Ep11` 롤 테이블은 업로드 순번에서 제외했습니다.
 - **기존 롱폼·구형 숏폼 아카이브**: `*-3way-longform.mp4`, `*-3way-shortform.mp4`, 기존 `upload-kit.md` 파일은 삭제하지 않고 보관만 합니다.
-- **후속 편(Ep24+)**: 신규 `content/` 문서 추가 및 영상화 시 계절성과 동일 카테고리 4편 이상 간격 원칙을 유지해 배치합니다(세부 점검은 `UPLOAD-CHECKLIST.md` 기준).
+- **후속 편(Ep25+)**: 신규 `content/` 문서 추가 및 영상화 시 계절성과 동일 카테고리 4편 이상 간격 원칙을 유지해 배치합니다(세부 점검은 `UPLOAD-CHECKLIST.md` 기준).
