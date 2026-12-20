@@ -16,13 +16,13 @@
 ## 1. 기준 대비 바뀐 것과 이유
 | # | 변경 | 이유 |
 |---|---|---|
-| 1 | **월요일 첫 칸이 N(배포 경로)이다. compose 환경변수 누락을 고치는 일이 더해졌다** | `docker-compose.yml:25~34` 의 `app.environment` 는 변수를 하나씩 나열한다. `env_file` 은 없다. 이 목록에 `ADMIN_USER_IDS` 가 없다. 그래서 사용자가 NAS 의 `.env` 에 값을 넣어도 컨테이너에 전달되지 않는다. `.env` 는 `${…}` 치환에만 쓰인다. 회고 5절과 BACKLOG P0 가 매일 올리는 사용자 몫이 NAS 에서는 아무 효과가 없었다. `src` 의 `process.env.*` 와 compose 목록을 대조했다. 빠진 런타임 키는 `ADMIN_USER_IDS` 하나다(`NODE_ENV` 는 이미지가, `NEXT_PUBLIC_ADS_ENABLED` 는 빌드가 정한다). BACKLOG 권고 3(반영 절차 문서를 첫 칸에)과 같은 칸에 묶는다 |
+| 1 | **월요일 첫 칸이 N(배포 경로)이다. compose 환경변수 누락을 고치는 일이 더해졌다** | `docker-compose.yml:25~34` 의 `app.environment` 는 변수를 하나씩 나열한다. `env_file` 은 없다. 이 목록에 `ADMIN_USER_IDS` 가 없다. 그래서 사용자가 NAS 의 `.env` 에 값을 넣어도 컨테이너에 전달되지 않는다. `.env` 는 `${…}` 치환에만 쓰이고, 이미지에도 들어가지 않는다(`.dockerignore:6` 이 `.env` 를 뺀다). 회고 5절과 BACKLOG P0 가 매일 올리는 사용자 몫이 NAS 에서는 아무 효과가 없었다. `src` 의 `process.env.*` 와 compose 목록을 대조했다. 빠진 런타임 키는 `ADMIN_USER_IDS` 하나다(`NODE_ENV` 는 이미지가, `NEXT_PUBLIC_ADS_ENABLED` 는 빌드가 정한다). BACKLOG 권고 3(반영 절차 문서를 첫 칸에)과 같은 칸에 묶는다 |
 | 2 | **검색 요청 제한(R)은 스키마 없이 한다.** 범위는 `/api/search` 와 `/search` 페이지다 | 회고 4.8 과 BACKLOG 는 "스키마 필요"로 적었다. 하지만 `views.ts:28` 의 `createIpLimiter`(메모리, IP별)가 이미 있고 `api/views` 가 쓴다. BACKLOG 후보 3 의 "`countSince` 재사용"은 사용자별 DB 집계라 익명 GET 에는 맞지 않는다. 그리고 `search/page.tsx:25,31` 은 `/api/search` 를 거치지 않고 prisma 를 직접 부른다. API 만 막으면 주 경로가 열려 있다. 한도기 하나를 두 곳이 같이 쓴다. 앱으로 할지 NAS 프록시로 할지는 사용자 결정으로 남았다. 기본값은 앱이다(6절 2). 프록시로 정해지면 이 칸을 되돌리지 않아도 된다(둘이 겹쳐도 무해) |
 | 3 | **"테마" 16건은 칸이 아니라 작은 묶음(J)의 한 항목이다** | grep 결과 16건 모두 주석·JSDoc 이다. 사용자에게 보이는 문자열은 0건이다. BACKLOG 의 "사용자에게 보이는 오류 문구부터"는 해당이 없다. `abuse.ts:21` 주석("시간당")과 상수(`THEME_PROPOSALS_PER_DAY`)가 어긋난 것도 같이 고친다 |
 | 4 | **라이선스 고지(L)를 넣는다** | 12-02 사용자 승인(본문 CC BY-SA 4.0, 데이터 CC BY 4.0, `PROGRESS.md:95`)이 있는데 화면에 고지가 없다(`layout.tsx:74~83`). 결정이 필요 없는 무인 칸이다. 회고 3.2(큐가 이틀째 빔)에 대한 답이기도 하다 |
 | 5 | **처리방침은 화면 틀을 만들지 않는다. 수집 항목 초안 문서(P)만 쓴다** | BACKLOG P0 는 "빈칸 4곳 표시로 틀을 먼저 만들 수 있는지" 정하라고 했다. 빈칸이 있는 처리방침을 공개 화면에 두면 미완성 고지가 운영 중에 노출된다. 코드에서 읽을 수 있는 사실(무엇을 저장하고 언제 지우는지)만 문서로 정리한다. 그러면 사용자는 4가지만 채우면 된다 |
-| 6 | **12-20 수용분 3건(A)은 대화형만이다** | RELAY "상호 피드백 시퀀스" 4는 "수용된 코드·설계 변경은 대화형 Claude 가 구현"이라고 한다. `force=1` 구조화 로그, `loading-skeleton.test.ts` 렌더 검사 전환, 스냅샷 누락분 채우기 모드다. 설계는 2.7 에 적어 두고 요일표에는 넣지 않는다 |
-| 7 | **목요일 두 칸은 넘침 칸이다** | 무인 가능한 칸은 6개(N·L·M·R·J·P)다. 사용자 결정에 묶인 후보 3개(OAuth 토큰 비우기, 계정 삭제 최소안, `content:check` 가격 검사)는 결정 전에 집지 않는다(BACKLOG 권고 1). 결정이 오면 넘침 칸에 넣는다 |
+| 6 | **12-20 수용분 A①·A②를 목요일 두 칸에 넣는다. A③(채우기 모드)만 넘침 `[~]`** | RELAY "상호 피드백 시퀀스" 4는 "수용된 코드·설계 변경은 대화형 Claude 가 구현"이라고 한다. 하지만 수용 수정은 전에도 요일표 `[ ]` 칸에 들어갔다(W49 R-1·R-2, W50 A·B, 12-14 EGM 응답 테스트). 목요일을 비우면 회고 3.2(큐가 빔)가 되풀이된다. A①(`force=1` 로그)·A②(`loading-skeleton` 렌더 검사)는 S 이고 스키마가 없으며 테스트 먼저 할 수 있다. 대화형이 먼저 하면 0절 4 대로 `[x]` 로 닫는다 |
+| 7 | **사용자 결정에 묶인 후보는 넘침 `[~]` 이다** | 무인 칸은 8개(N·L·M·R·J·P·A①·A②)다. OAuth 토큰 비우기, 계정 삭제 최소안, `content:check` 가격 검사는 결정 전에 집지 않는다(BACKLOG 권고 1). 결정이 오면 `[ ]` 로 바꾼다 |
 | 8 | **육안 확인을 고정 `[~]` 줄로 둔다(회고 4.4).** 화면 목록은 2.8 | 사람·대화형 몫이다. 8주째다 |
 | 9 | **사람 몫은 한 줄 묶음으로 만든다(회고 4.3).** Orca 터미널 확인은 뺐다 | 12-20 점검에서 안티·안티-영상이 모두 재가동됐다(회고 4.5 해결). 이미 풀린 일을 다시 올리지 않는다(회고 3.1). 기존 사람 줄(W51 120행 등)은 이 세션이 바꾸지 않는다 |
 | 10 | E1 1b 는 큐에 올리지 않는다(회고 4.7). W49 7절 표도 고르지 않는다(회고 4.8) | `ADMIN_USER_IDS` 가 선행이다. 이번 주 N 이 끝나야 NAS 에서 그 설정이 의미를 가진다. 스키마 묶음이 없는 주다 |
@@ -33,15 +33,15 @@
 - **compose** (`docker-compose.yml` `app.environment`): `ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}` 한 줄을 `CRON_SECRET` 아래에 넣는다. 비어 있으면 아무도 운영자가 아니다. 이것은 `operator.ts:1~3` 의 fail closed 와 같은 동작이다.
 - **반영 절차** (`DEPLOY_NAS.md`): 새 절 "업데이트할 때(스키마가 바뀐 버전 포함)"를 "백업과 복구" 절 앞에 둔다. compose 흐름은 `migrate` 가 `app` 보다 먼저 자동 실행되는 구조다(`docker-compose.yml:37~39`). 그래서 백업은 `up` 전에 한다.
   1. `sudo docker compose stop app` → 기존 "백업" 명령으로 `lifipedia-<날짜>.db` 복사
-  2. `git pull` → `sudo docker compose up -d --build` (`migrate` 가 `db push` 를 하고 끝난 뒤 `app` 이 뜬다)
-  3. `Item.sources` 빈 문자열 확인: `sudo docker compose run --rm migrate sh -c "echo \"select count(*) from Item where sources='';\" | npx prisma db execute --stdin --schema prisma/schema.prisma"`. 행 수를 직접 보는 명령이 아니므로, 결과가 0인지 판정하기 어려우면 `update Item set sources='[]' where sources='';` 를 같은 방식으로 실행한다(멱등). 근거: 12-10 사고(`PROGRESS.md:119`)
-  4. 운영자 지정: `.env` 에 `ADMIN_USER_IDS=<내 User.id>` (쉼표로 여럿). 내 id 는 로그인 뒤 `npx prisma studio` 의 `User` 표에서 본다
-  5. 확인: 로그인한 브라우저로 글쓰기 1회(Origin 검사가 프록시 뒤에서 같은 출처를 막지 않는지, `middleware.ts`), `/admin/cases` 가 403 이 아닌지
+  2. `git pull` → `sudo docker compose up --build migrate` (`db push` 만 하고 끝난다. `app` 은 아직 띄우지 않는다)
+  3. `Item.sources` 빈 문자열 정리: `sudo docker compose run --rm migrate sh -c "echo \"update Item set sources='[]' where sources='';\" | npx prisma db execute --stdin --schema prisma/schema.prisma"`. 멱등이라 늘 실행한다. `app` 보다 먼저 해야 문서 화면이 P2023 으로 죽는 구간이 없다. 근거: 12-10 사고(`PROGRESS.md:119`)
+  4. 운영자 지정: `.env` 에 `ADMIN_USER_IDS=<내 User.id>` (쉼표로 여럿). 내 id 는 로그인 뒤 `npx prisma studio` 의 `User` 표에서 본다(첫 배포면 5단계 뒤에 로그인해서 id 를 얻고 4·5단계를 한 번 더 한다)
+  5. `sudo docker compose up -d --build app` → 로그인한 브라우저로 글쓰기 1회(Origin 검사가 프록시 뒤에서 같은 출처를 막지 않는지, `middleware.ts`), `/admin/cases` 가 403 이 아닌지
   - `migrate` 가 데이터 손실 변경으로 멈추면 기존 "문제 해결" 절로 연결한다.
-- **`.env.docker.example`·`.env.example` 에 `ADMIN_USER_IDS=` 줄 추가는 대화형 몫이다**(0절 6).
+- **`.env.docker.example`·`.env.example` 에 `ADMIN_USER_IDS=` 줄이 없으면 추가하는 일은 대화형 몫이다**(0절 6). 이 세션은 권한 설정 때문에 두 파일을 읽지 못했다.
 - **테스트(먼저)** `tests/compose-env.test.ts`: `src/**/*.{ts,tsx}` 에서 `process.env.([A-Z_]+)` 를 모은다. `NODE_ENV` 와 `NEXT_PUBLIC_` 로 시작하는 키는 뺀다. 남은 키가 모두 `docker-compose.yml` 에 `KEY:` 로 있는지 본다. 지금은 `ADMIN_USER_IDS` 하나가 빠져 실패한다. 다음에 환경변수를 새로 만들 때도 같은 누락을 막는다. YAML 파서는 쓰지 않는다(의존성 없음, 문자열 포함 검사).
 - **데이터**: 없음. **API**: 없음. **화면**: 없음.
-- **위험**: 3단계의 `prisma db execute` 는 결과 행을 출력하지 않는다. 그래서 확인 단계를 멱등 `update` 로 대신하게 했다. 대화형이 NAS 에서 한 번 실행해 보고 문구를 고친다. compose 를 바꾸면 사용자는 다음 `up -d --build` 때 반영된다.
+- **위험**: 3단계의 `prisma db execute` 는 결과 행을 출력하지 않는다. 그래서 확인 대신 멱등 `update` 를 늘 실행한다. 대화형이 NAS 에서 한 번 실행해 보고 문구를 고친다. compose 를 바꾸면 사용자는 다음 `up -d --build` 때 반영된다.
 
 ### 2.2 L 라이선스 고지 (S, 월 칸 2, 무인 가능)
 - **컴포넌트**: `layout.tsx:74~83` 의 `<footer>` 를 `src/components/SiteFooter.tsx` 로 옮긴다(훅 없음, 서버 컴포넌트). `layout.tsx` 는 `<SiteFooter />` 만 부른다. 기존 링크 3개와 문구는 그대로 둔다.
@@ -68,8 +68,9 @@
   - 헤더 높이 `h-16` 안에 들어가는지는 375px 육안 확인 항목이다.
 
 ### 2.4 R 검색 요청 제한 (S, 화 칸 2, 무인 가능)
-- **한도기** (`src/lib/search-limit.ts`, 새 파일 1개): `export const SEARCH_IP_LIMIT_PER_MINUTE = 30;`, `export const allowSearch = createIpLimiter(SEARCH_IP_LIMIT_PER_MINUTE, 60_000);`, `export function clientIp(headers: Headers): string`. `clientIp` 는 `api/views/route.ts:16` 과 같은 규칙이다(`x-forwarded-for` 첫 값, 없으면 `'unknown'`). views 라우트도 이 함수를 쓰게 바꾼다(복사 1곳 제거).
-  - 모듈 전역 인스턴스이므로 라우트와 페이지가 한 예산을 같이 쓴다. 문서 첨부 검색(`PostThread.tsx:177`, 300ms 디바운스, 글자마다 호출)도 같은 예산이다. 그래서 분당 30회로 잡았다. 빠르게 타이핑하면 10~15회다.
+- **한도기** (`src/lib/search-limit.ts`, 새 파일 1개): `export const SEARCH_IP_LIMIT_PER_MINUTE = 30;`, `allowSearch`, `export function clientIp(headers: Headers): string`. `clientIp` 는 `api/views/route.ts:16` 과 같은 규칙이다(`x-forwarded-for` 첫 값, 없으면 `'unknown'`). views 라우트도 이 함수를 쓰게 바꾼다(복사 1곳 제거).
+  - Next 는 라우트 핸들러와 서버 컴포넌트에서 같은 모듈을 따로 만들 수 있다. 그러면 예산이 30+30 으로 갈린다. 한 예산을 보장하려고 `db.ts:3~9` 처럼 `globalThis` 에 한도기를 둔다: `const g = globalThis as unknown as { searchLimiter?: ReturnType<typeof createIpLimiter> }; export const allowSearch = (g.searchLimiter ??= createIpLimiter(SEARCH_IP_LIMIT_PER_MINUTE, 60_000));`(`db.ts` 와 달리 production 에서도 저장한다).
+  - 문서 첨부 검색(`PostThread.tsx:177`, 300ms 디바운스, 글자마다 호출)도 같은 예산이다. 그래서 분당 30회로 잡았다. 빠르게 타이핑하면 10~15회다.
 - **라우트** (`api/search/route.ts`): 파싱 전에 `if (!allowSearch(clientIp(request.headers))) return fail(429, '검색 요청이 너무 잦습니다. 잠시 뒤 다시 시도해 주세요.')`.
 - **페이지** (`search/page.tsx`): `headers()` 로 같은 검사를 한다. 막히면 prisma 를 부르지 않고 같은 문장을 본문에 보인다. 상태 코드는 200 그대로다(서버 컴포넌트).
 - **테스트(먼저)** `tests/remaining-routes.test.ts` 의 search 블록에 1건을 더한다. 같은 `x-forwarded-for` 로 31번째 호출이 429 이고, 다른 IP 는 200 이다. 한도기의 창 동작은 `views` 테스트가 이미 덮는다. 페이지는 테스트하지 않는다(같은 함수 호출 한 줄).
@@ -99,8 +100,8 @@
 - **화면**: 만들지 않는다(1절 #5). **데이터·API**: 없음. **테스트**: 없음(문서).
 - **위험**: 법률 문서가 아니다. 공개 전 법률 검토는 ROADMAP 보상 3단계와 같이 한다. 문서 머리에 이 점을 적는다.
 
-### 2.7 A 12-20 수용분 (대화형만, 요일표 밖)
-근거: `inbox/gemini/2026-12-20-feedback-response.md` 1·2·4. 대화형이 테스트 먼저 구현한다.
+### 2.7 A 12-20 수용분 (A① 목 칸 1, A② 목 칸 2, 무인 가능. A③ 넘침 `[~]`)
+근거: `inbox/gemini/2026-12-20-feedback-response.md` 1·2·4. 테스트 먼저 구현한다. 대화형이 먼저 하면 그 칸을 `[x]` 로 닫는다.
 1. **`force=1` 구조화 로그** (`snapshot.ts:53~70`): `force` 일 때 가드가 `count` 를 건너뛴다. 그래서 "기존 행 수"를 남기려면 `force` 분기에서 `count` 를 따로 한 번 부른다. `console.info(JSON.stringify({ event: 'snapshot.force', periodType, periodKey, existingRows, at }))`. 테스트: `snapshot-guard.test.ts` 에 `console.info` spy 1건.
 2. **`loading-skeleton.test.ts`**: `renderToStaticMarkup(Loading())` 로 바꾼다. 검사 내용(`role="status"`, `sr-only`, `motion-safe:animate-pulse` 만)은 그대로다.
 3. **누락분 채우기 모드** (`fill=1`): 끝난 기간에 행이 있어도, (갤러리, 가격대) 쌍 가운데 행이 **하나도 없는 쌍만** 기록한다. 있는 행은 덮어쓰지 않는다(과거 순위 재현 원칙과 충돌 없음). `force` 와 같이 오면 400. 테스트 먼저: 행이 있는 쌍은 `upsert` 를 부르지 않는다. 우선순위 낮음(월 1회 cron, `force=1` 복구 경로 있음).
@@ -123,7 +124,8 @@
 | 월 12-21 | N 배포 경로 (무인 가능) | L 라이선스 고지 (무인 가능) |
 | 화 12-22 | M 모바일 메뉴 (무인 가능) | R 검색 제한 (무인 가능) |
 | 수 12-23 | J 작은 것 (무인 가능) | P 처리방침 초안 문서 (무인 가능) |
-| 목 12-24 | 넘침 칸 | 넘침 칸 (사용자 결정이 오면 OAuth 토큰 비우기 → `content:check` 가격 검사 순) |
+| 목 12-24 | A① `force=1` 로그 (무인 가능) | A② `loading-skeleton` 렌더 검사 (무인 가능) |
+| 넘침 | A③ 채우기 모드 → (사용자 결정이 오면) OAuth 토큰 비우기 → `content:check` 가격 검사 | |
 | 금 12-25 | 회고 | |
 | 토 12-26 | 격차 분석·BACKLOG | |
 
@@ -136,6 +138,7 @@
 | R | `src/app/api/search/route.ts`, `src/app/search/page.tsx`, `src/app/api/views/route.ts`, `tests/remaining-routes.test.ts` | `src/lib/search-limit.ts` |
 | J | 주석 10파일(2.5) | 없음 |
 | P | `docs/README.md` | `docs/legal/privacy-draft.md` |
+| A①·A② | `src/lib/snapshot.ts`, `tests/snapshot-guard.test.ts`, `tests/loading-skeleton.test.ts` | 없음 |
 
 ## 5. 용어 (GLOSSARY)
 새 용어는 없다. J 는 기존 용어("상황 갤러리"·"분류 갤러리"·"문서")만 쓴다. "라이선스"는 화면 문구일 뿐 도메인 용어가 아니다.
@@ -164,4 +167,4 @@
 | 대화형이 또 요일표를 앞당겨 무인 칸이 빈다 | 전체 | 0절 4. 앞당기면 비는 날의 할 일을 PROGRESS 에 새로 적는다 |
 
 ## 9. 약어
-N 배포 경로, L 라이선스 고지, M 모바일 메뉴, R 검색 제한, J 작은 것, P 처리방침 초안, A 12-20 수용분(대화형). 앞 주 약어(E1, K, O, Q, S, T, W3, W5-6)는 W52 설계서 9절과 같다.
+N 배포 경로, L 라이선스 고지, M 모바일 메뉴, R 검색 제한, J 작은 것, P 처리방침 초안, A 12-20 수용분(①②는 목요일 무인 칸, ③은 넘침). 앞 주 약어(E1, K, O, Q, S, T, W3, W5-6)는 W52 설계서 9절과 같다.
