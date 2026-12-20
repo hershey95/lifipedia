@@ -50,7 +50,7 @@
 | 11 | **Ep14** | 캠핑 코펠·취사도구 | `cookware/cookware-shorts.mp4` (`51.06s`, `14.8MB`) | `ep14-cookware/shorts-upload-kit.md` | 완료 (새 기준 재렌더 대기) | 조리·식기 (Ep19와 4편 간격) |
 | 12 | **Ep11** | 알루미늄 롤 테이블 | `roll-tables/roll-tables-shorts.mp4` *(중단 전 초안 `51.83s` 보존)* | `ep11-roll-tables/shorts-upload-kit.md` *(미커밋 초안 보존)* | 중단·대기 (가격 불명 제품 정기 처리 후 반영) | 오토캠핑 테이블 |
 | 13 | **Ep7** | 경량 백패킹 에어 매트리스 | `air-pads/air-pads-shorts.mp4` (`53.72s`, `17.0MB`) | `ep7-air-pads/shorts-upload-kit.md` | 완료 (새 기준 반영) | 백패킹 수면 (Ep18과 8편 간격) |
-| 14 | **Ep9** | 3~4인 오토캠핑 돔 텐트 | `family-tents/family-tents-shorts.mp4` *(예정)* | `ep9-family-tents/shorts-upload-kit.md` *(예정)* | 대기 (렌더 중단 중) | 초봄 가족 캠핑 선점 |
+| 14 | **Ep9** | 3~4인 오토캠핑 돔 텐트 | `family-tents/family-tents-shorts.mp4` (`57.66s`, `17.5MB`) | `ep9-family-tents/shorts-upload-kit.md` | 완료 (새 기준 반영) | 초봄 가족 캠핑 선점 |
 | 15 | **Ep6** | 백패킹 소형 버너 | `stoves/stoves-shorts.mp4` (`55.73s`, `17.1MB`) | `ep6-stoves/shorts-upload-kit.md` | 완료 (새 기준 반영) | 백패킹 화기 (Ep13과 12편, Ep14와 4편 간격) |
 | 16 | **Ep5** | 초경량 패킹 폴딩 체어 | `camping-chairs/camping-chairs-shorts.mp4` *(예정)* | `ep5-chairs/shorts-upload-kit.md` *(예정)* | 대기 (렌더 중단 중) | 백패킹 의자 (Ep10과 6편 간격) |
 | 17 | **Ep16** | 3계절 합성 사각 침낭 | `synthetic-sleeping-bags/synthetic-sleeping-bags-shorts.mp4` *(예정)* | `ep16-synthetic-sleeping-bags/shorts-upload-kit.md` *(예정)* | 대기 (렌더 중단 중) | 봄·가을 차박·사각 침낭 (Ep8과 11편 간격) |
