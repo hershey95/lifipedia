@@ -42,4 +42,6 @@
 - `2026-12-20` | Claude Orca `msg_32b6fec53b40` | Ep1(`camping-power`) 새 기준(공통 안전·KC는 `08_outro`만) 재렌더 완료 (`1080x1920 56.44s 17.7MB`, `PRICE_CHECK=OK 89990/299900/2249000`, `BAN_HITS=0`, `80e1916`)
 - `2026-12-20` | Claude Orca `msg_32b6fec53b40` | Ep3(`earbuds`) 새 기준(OS·코덱 / 배터리·방수·무선충전 / 무게·스펙 표기) 재렌더 완료 (`1080x1920 55.73s 16.8MB`, `PRICE_CHECK=OK 32900/139000/369000`, `BAN_HITS=0`, `b89918f`)
 - `2026-12-20` | Claude Orca `msg_32b6fec53b40` | Ep13(`sunflower-burners`) 새 기준(발열량·액출 / 높이·IGT / 무게·마감) 재렌더 완료 (`1080x1920 58.43s 18.1MB`, `PRICE_CHECK=OK 84900/140000/265000`, `BAN_HITS=0`)
-- `2026-12-20` | Claude Orca `msg_81a134f9e941` | 가격 갱신 필요: Ep3 P30i, Ep1 A1695 (업로드 전 갱신 대상 메모)
+- `2026-12-20` | Claude Orca `msg_81a134f9e941` | Ep3(`earbuds`) AAC 발음 수정(`에이이씨`→`에이에이씨`) 재렌더 완료 (`1080x1920 55.80s 16.8MB`, `969ae68`) 및 `render_shorts.py` 58.0s 상한 추가
+- `2026-12-20` | Claude Orca `msg_af6edcf82f2a` | Ep13(`sunflower-burners`) 57s 이하 단축 재렌더 완료 (`1080x1920 53.68s 16.6MB`, `PRICE_CHECK=OK 84900/140000/265000`, `BAN_HITS=0`, `4e5ce17`)
+- `2026-12-20` | Claude Orca `msg_f842f2109ad1` | Ep3(`earbuds`) 저가 P30i 가격 갱신 반영 재렌더 완료 (`32,900→28,900원`, 조회일 `2026-12-20`, `55.80s 16.8MB`, `PRICE_CHECK=OK` · 가격 갱신 해결, Ep1 A1695는 89,990원 유지)

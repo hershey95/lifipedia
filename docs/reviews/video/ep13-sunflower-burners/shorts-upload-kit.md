@@ -1,6 +1,6 @@
 # Ep13 — 해바라기·고화력 버너 쇼츠 업로드 키트 (`shorts-upload-kit.md`)
 
-> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/sunflower-burners/sunflower-burners-shorts.mp4` (`1080×1920`, `30fps`, `58.43s`, `18.1 MB`)
+> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/sunflower-burners/sunflower-burners-shorts.mp4` (`1080×1920`, `30fps`, `53.68s`, `16.6 MB`)
 > **기준 문서**: `content/sunflower-high-output-burners.json` (조회일 `2026-12-13`) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #3
 
 ## 1. 제목 후보 (40자 안팎)
