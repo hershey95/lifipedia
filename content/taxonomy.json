@@ -800,7 +800,8 @@
             },
             {
               "slug": "sonic-electric-toothbrushes",
-              "name": "음파 전동칫솔"
+              "name": "음파 전동칫솔",
+              "description": "고를 때 먼저 볼 3가지: ① 분당 진동수와 단수·W음파 등 구동 방식 ② 과압 감지 센서·화면·타이머 제어 ③ 충전 규격·사용 일수·리필 칫솔모 구성"
             },
             {
               "slug": "bldc-hair-dryers",
