@@ -1,7 +1,7 @@
 # Ep4 — 노이즈캔슬링 헤드폰 쇼츠 업로드 키트 (`shorts-upload-kit.md`)
 
 > **상태**: 완료 (새 기준 · Q45 127,300원·전종 12-20 조회일 반영)
-> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-shorts.mp4` (`1080×1920`, `30fps`, `55.14s`, `17.7 MB`)
+> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/headphones/headphones-shorts.mp4` (`1080×1920`, `30fps`, `55.57s`, `17.9 MB`)
 > **기준 문서**: `content/anc-headphones.json` (`전종 조회일 2026-12-20`) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #2
 
 ## 1. 제목 후보 (40자 안팎)
