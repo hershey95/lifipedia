@@ -1,13 +1,13 @@
 # Ep17 — 원터치 팝업·피크닉 텐트 쇼츠 대본 (`shorts-script.md`)
 
-> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `54.03s`, `'먼저 볼 3가지'` 구조 — 12-14 새 기준 반영)
+> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `53.60s`, `'먼저 볼 3가지'` 구조 — 12-20 내수압 측정 기준 고지 반영)
 > **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #19 · `content/pop-up-picnic-tents.json` (조회일 `2026-12-14`)
-> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/popup-tents/popup-tents-shorts.mp4` (`17.8 MB`)
+> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/popup-tents/popup-tents-shorts.mp4` (`17.6 MB`)
 
 | 카드 | 길이 | 화면 핵심 카드 | 내레이션 (음성 가격 미언급) |
 |---|---|---|---|
 | `01_hook` | `4.15s` | **원터치 팝업 텐트 고를 때 딱 3가지만 보면 됩니다** · 대표 3종 미리보기 | 원터치 팝업 텐트 고를 때 딱 세 가지만 보면 됩니다. |
-| `02_crit1` | `7.84s` | **01 플라이·플로어 내수압 차이** · `미공개 · 800~3,000mm` | 첫째, 내수압입니다. 아이두젠 미공개, 팝허브 이천, 와우 골드 삼천 밀리미터로 나뉩니다. |
+| `02_crit1` | `7.41s` | **01 플라이·플로어 내수압 차이** · `측정 기준이 달라 수치끼리 직접 비교하지 않습니다` | 첫째, 내수압입니다. 아이두젠은 미공개이며 측정 기준이 달라 수치끼리 직접 비교하지 않습니다. |
 | `03_crit2` | `7.39s` | **02 유형 구분·면적·계절·구성** · `그늘막·팝업 · 높이 115~150cm` | 둘째, 유형과 계절입니다. 그늘막과 팝업 텐트를 구분하고 공식 안내 봄~초가을용을 보세요. |
 | `04_crit3` | `7.41s` | **03 중량(5~7kg)·트렁크 적재** · `5~7kg · 수납 100~130cm` | 셋째, 무게와 수납입니다. 오에서 칠 킬로그램 무게와 최대 백삼십 센티미터 길이를 재세요. |
 | `05_tier_low` | `6.31s` | **저가 대표 · 아이두젠 패스트캠프 오페라반타 플러스 원터치 텐트** (`64,900원`) | 저가 오페라반타 플러스, 오점삼 킬로그램 그늘막형이지만 내수압 수치가 미공개입니다. |
