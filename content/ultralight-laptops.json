@@ -1,6 +1,6 @@
 {
   "gallery": "작업용 노트북 갤러리",
-  "generatedAt": "2026-12-14",
+  "generatedAt": "2026-12-20",
   "items": [
     {
       "name": "레노버 아이디어패드 Slim 5 14AKP10 (83HX00A1KR)",
@@ -8,7 +8,7 @@
       "priceKrw": 1249000,
       "specSummary": "Ryzen AI 7 350, 24GB RAM, 512GB SSD, Windows 11 Home, 14형 WUXGA(1920x1200) OLED 60Hz 400nits, 60Wh, 크기 313.4x222x16.9mm, 무게 1.39kg",
       "description": "## 이 제품을 고르는 이유\n- **24GB 메모리와 WUXGA OLED 패널**: AMD 라이젠 7(Ryzen AI 7 350), 24GB RAM, 512GB SSD, Windows11 Home 구성에 14형 WUXGA(1920x1200) OLED 60Hz 400nits, 100% DCI-P3, 100,000:1 명암비를 갖췄습니다 [1][2].\n- **60Wh 배터리·포트 구성과 MIL-STD 테스트**: 60Wh 배터리(Rapid Charge Boost 지원)와 HDMI·DisplayPort·USB 3.2·USBType-C(USB PD 3.0)·SD CARD 슬롯을 제공하며, MIL-STD 규격(21개 항목) 테스트 통과 및 크기 313.4x222x16.9mm·무게 1.39kg 사양이 확인됩니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **60Hz 글로시 비터치 OLED 및 무게 1.39kg**: OLED 패널이 Glossy(광택)·Non-touch(비터치)·60Hz 규격이며, 동일 14형대 휴대 노트북 중 무게가 1.39kg으로 가벼운 편이 아닙니다 [1][2].\n\n## 대안\n- 120Hz 패널 주사율과 인텔 코어 울트라 5 루나레이크 구성을 원하면 **에이서 스위프트 GO 14 AI**가 낫습니다. 단, AMD 라이젠·OLED 패널에서 인텔 플랫폼으로 화면·프로세서 구성이 바뀝니다.\n- 더 가벼운 본체 무게와 안티글레어 화면을 원하면 **LG 그램 AI 2026 14**가 낫습니다. 단, 글로시 OLED·Windows 11 기본 포함에서 안티글레어 패널(기본 FreeDOS 모델 계열)로 화면·OS 구성이 바뀝니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델 / 프로세서 | 83HX00A1KR / Ryzen AI 7 350 (내장 Radeon Graphics) | [1] |\n| 메모리 / 저장 / OS | 24GB RAM / 512GB M.2(NVMe) / Windows11 Home | [1] |\n| 디스플레이 | 14형 1920x1200 (WUXGA) OLED, 60Hz, 400nits, Glossy, 100% DCI-P3, Non-touch | [1][2] |\n| 배터리 / 포트 | 60Wh (Rapid Charge Boost), PD 충전, HDMI, DisplayPort, USB 3.2, USBType-C, SD CARD | [1][2] |\n| 크기 / 무게 / 내구성 | 313.4x222x16.9mm / 1.39kg / MIL-STD 규격 (21 test items) | [1][2] |\n| 정격·KC / A/S | 정격전압 220V, 소비전력 65W / R-R-LVK-TCNU-13BG / 1670-0088 | [1] |\n\n## 안전·관리\n- 정격전압 220V, 소비전력 65W 규격이며 전파적합성 인증번호 R-R-LVK-TCNU-13BG가 확인됩니다 [1].\n- 출시년월은 2025.08이며 A/S 문의는 레노버 서비스센터(1670-0088)를 통해 안내받을 수 있습니다 [1].\n\n## 출처\n- [1] 컴퓨존 — 레노버 아이디어패드 Slim5 14AKP10 83HX00A1KR\n- [2] Lenovo PSREF 공식 — IdeaPad Slim 5 14AKP10 사양서\n\n가격 기준: 컴퓨존 1,249,000원, 2026-12-14 확인",
-      "recommendReason": "24GB RAM, 512GB SSD, Windows11 Home, 14형 1920x1200 OLED, 60Wh 배터리와 313.4x222x16.9mm·1.39kg·R-R-LVK-TCNU-13BG 규격을 찾는 사용자께 맞습니다. 120Hz 패널이나 더 가벼운 무게가 우선이면 에이서 스위프트 GO 14 AI 또는 LG 그램 AI 2026 14가 낫습니다(단, 프로세서·패널·OS 구성이 바뀝니다).",
+      "recommendReason": "24GB RAM·512GB SSD 구성의 14형 1920x1200 OLED(60Hz)와 60Wh 배터리·1.39kg 규격을 갖춘 입문 휴대용 노트북을 찾는 분께 맞습니다. 120Hz 패널이나 더 가벼운 무게가 우선이면 에이서 스위프트 GO 14 AI 또는 LG 그램 AI 2026 14가 낫습니다.",
       "sources": [
         {
           "title": "컴퓨존 — 레노버 아이디어패드 Slim5 14AKP10 83HX00A1KR",
@@ -79,9 +79,9 @@
       "name": "에이서 스위프트 GO 14 AI (SFG14-75-508U)",
       "tier": "BUDGET",
       "priceKrw": 1259000,
-      "specSummary": "Ultra5-226V(루나레이크), 16GB RAM, 512GB SSD, Windows 11 Home, 14형 1920x1200, 120Hz, 15.9mm, 무게 구간 1.1~1.5kg, KC ZU101596-26001",
-      "description": "## 이 제품을 고르는 이유\n- **루나레이크 Ultra5-226V와 120Hz·알루미늄 섀시**: 인텔 코어 울트라 5(Ultra5-226V 루나레이크), 16GB RAM, 512GB SSD, Windows11 Home에 14형 1920x1200(120Hz 지원), 15.9mm 두께 알루미늄 섀시가 확인됩니다 [1][2].\n- **포트 확장성과 KC 인증·출시 시기**: DisplayPort, HDMI, THUNDERBOLT, USB 3.2, Micro SD, 이어폰잭, 켄싱턴락, 숫자키보드를 갖추고 출시년월 2026.03과 KC 인증정보(ZU101596-26001)가 명시돼 있습니다 [1].\n\n## 사기 전 꼭 걸리는 점\n- **정확한 무게·정격전압·배터리(Wh) 텍스트 미표기**: 컴퓨존 상세 표에서 무게 구간(1.1~1.5kg)만 분류 태그로 확인되며 정확한 무게(kg)·크기·정격전압·소비전력·배터리 용량(Wh)은 '상세페이지 참조'로 빠져 있습니다 [1].\n\n## 대안\n- 정확한 치수·무게·배터리(Wh) 표기와 더 큰 메모리가 필요하면 **레노버 아이디어패드 Slim 5**가 낫습니다. 단, 인텔 120Hz 환경에서 AMD 라이젠·OLED 구성으로 바뀝니다.\n- macOS 기반 본체와 배터리 시간·해상도 고지 확인을 원하면 **애플 맥북에어**가 낫습니다. 단, Windows 11에서 macOS로 운영체제가 바뀝니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델 / 프로세서 | SFG14-75-508U / 인텔 코어 울트라 5 (Ultra5-226V, 내장 Arc) | [1] |\n| 메모리 / 저장 / OS | 16GB RAM / 512GB SSD / Windows11 Home | [1] |\n| 디스플레이 / 두께 | 14형 1920x1200 (WUXGA), 120Hz 지원 / 15.9mm 알루미늄 섀시 | [1][2] |\n| 포트·편의 | DisplayPort, HDMI, THUNDERBOLT, USB 3.2, Micro SD, 이어폰잭, 켄싱턴락, 숫자키보드 | [1] |\n| 무게 / 정격·배터리 | 1.1~1.5kg 구간 표기 (정확한 무게·전압·Wh 텍스트 미표기) | [1] |\n| KC 인증 / 보증·A/S | ZU101596-26001 / 1년, ACER 1644-2225 | [1] |\n\n## 안전·관리\n- KC 인증번호 ZU101596-26001이 확인되나 정격전압·소비전력은 판매 페이지 텍스트에 빠져 있어 수령 후 동봉 어댑터·본체 라벨에서 확인합니다 [1].\n- 구매일로부터 1년 A/S 보증이며 문의는 ACER 고객센터(1644-2225)로 접수합니다 [1].\n\n## 출처\n- [1] 컴퓨존 — 에이서 스위프트 GO 14 AI SFG14-75-508U\n- [2] 뉴스탭 — 에이서 스위프트 GO 14 AI 루나레이크 출시 보도\n\n가격 기준: 컴퓨존 1,259,000원, 2026-12-14 확인",
-      "recommendReason": "인텔 Ultra5-226V(루나레이크), 16GB RAM, 512GB SSD, Windows11 Home, 14형 1920x1200(120Hz)·15.9mm 알루미늄 섀시와 ZU101596-26001 인증을 찾는 사용자께 맞습니다. 구매 전 정확한 무게·배터리 용량(Wh) 확인이 우선이면 레노버 아이디어패드 Slim 5가 낫습니다(단, AMD·OLED 구성으로 바뀝니다).",
+      "specSummary": "Ultra5-226V(루나레이크), 16GB RAM, 512GB SSD, Windows 11 Home, 14형 1920x1200, 120Hz, 15.9mm, 공식 무게·Wh 미표기",
+      "description": "## 이 제품을 고르는 이유\n- **루나레이크 Ultra5-226V와 120Hz·알루미늄 섀시**: 인텔 코어 울트라 5(Ultra5-226V 루나레이크), 16GB RAM, 512GB SSD, Windows11 Home에 14형 1920x1200(120Hz 지원), 15.9mm 두께 알루미늄 섀시가 확인됩니다 [1][2].\n- **포트 확장성과 KC 인증·출시 시기**: DisplayPort, HDMI, THUNDERBOLT, USB 3.2, Micro SD, 이어폰잭, 켄싱턴락, 숫자키보드를 갖추고 출시년월 2026.03과 KC 인증정보(ZU101596-26001)가 명시돼 있습니다 [1].\n\n## 사기 전 꼭 걸리는 점\n- **공식 무게 미확인**: 판매 페이지는 크기·무게를 상세페이지 참조로만 표기합니다. 에이서 공식 사양에서 무게를 확인한 뒤 구매합니다 [1].\n- **정격전압·배터리 용량(Wh) 미표기**: 판매 페이지 텍스트에 정격전압·소비전력과 배터리 용량(Wh) 수치가 빠져 있으며, 출시 보도에서는 시리즈 최대 26시간 사용을 소개합니다 [1][2].\n\n## 대안\n- 정확한 치수·무게·배터리(Wh) 표기와 더 큰 메모리가 필요하면 **레노버 아이디어패드 Slim 5**가 낫습니다. 단, 인텔 120Hz 환경에서 AMD 라이젠·OLED 구성으로 바뀝니다.\n- macOS 기반 본체와 배터리 시간·Wh·해상도 고지 확인을 원하면 **애플 맥북에어**가 낫습니다. 단, Windows 11에서 macOS로 운영체제가 바뀝니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델 / 프로세서 | SFG14-75-508U / 인텔 코어 울트라 5 (Ultra5-226V, 내장 Arc) | [1] |\n| 메모리 / 저장 / OS | 16GB RAM / 512GB SSD / Windows11 Home | [1] |\n| 디스플레이 / 두께 | 14형 1920x1200 (WUXGA), 120Hz 지원 / 15.9mm 알루미늄 섀시 | [1][2] |\n| 포트·편의 | DisplayPort, HDMI, THUNDERBOLT, USB 3.2, Micro SD, 이어폰잭, 켄싱턴락, 숫자키보드 | [1] |\n| 무게 / 배터리 | 공식 무게 미확인(상세페이지 참조) / 배터리 용량 미표기 (시리즈 최대 26시간 보도) | [1][2] |\n| KC 인증 / 보증·A/S | ZU101596-26001 / 1년, ACER 1644-2225 | [1] |\n\n## 안전·관리\n- KC 인증번호 ZU101596-26001이 확인되나 정격전압·소비전력은 판매 페이지 텍스트에 빠져 있어 수령 후 동봉 어댑터·본체 라벨에서 확인합니다 [1].\n- 구매일로부터 1년 A/S 보증이며 문의는 ACER 고객센터(1644-2225)로 접수합니다 [1].\n\n## 출처\n- [1] 컴퓨존 — 에이서 스위프트 GO 14 AI SFG14-75-508U\n- [2] 뉴스탭 — 에이서 스위프트 GO 14 AI 루나레이크 출시 보도\n\n가격 기준: 컴퓨존 1,259,000원, 2026-12-14 확인",
+      "recommendReason": "인텔 Ultra5-226V(루나레이크)·16GB RAM·512GB SSD에 14형 1920x1200(120Hz)·15.9mm 알루미늄 섀시 구성을 찾는 분께 맞습니다. 구매 전 정확한 무게·배터리 용량(Wh) 확인이 우선이면 레노버 아이디어패드 Slim 5가 낫습니다.",
       "sources": [
         {
           "title": "컴퓨존 — 에이서 스위프트 GO 14 AI SFG14-75-508U",
@@ -106,7 +106,7 @@
           "quote": "[ACER] 에이서 스위프트 GO 14 AI SFG14-75-508U (Ultra5-226V/16GB/512GB/Win11Home)"
         },
         {
-          "claim": "루나레이크 코어 울트라 5, 14형 1920x1200, 120Hz, 1.1~1.5kg, 숫자키보드·THUNDERBOLT·HDMI·Micro SD 등을 지원한다",
+          "claim": "루나레이크 코어 울트라 5, 14형 1920x1200, 120Hz, 숫자키보드·THUNDERBOLT·HDMI·Micro SD 등을 지원한다",
           "source": 1,
           "quote": "루나레이크 (S2)/인텔 코어 울트라 5/16GB RAM/512GB SSD 이하/Windows11 Home/14형/Arc (내장그래픽)/1920x1200 (WUXGA/FHD+)/1.1~1.5kg/블루/키보드라이트/숫자키보드/RGB라이트/M.2(NVMe)/120Hz 지원/DisplayPort/HDMI/THUNDERBOLT/USB 3.2/Micro SD/이어폰잭/켄싱턴락/블루투스/무선랜"
         },
@@ -119,6 +119,11 @@
           "claim": "15.9mm 두께의 알루미늄 섀시 디자인을 채택했다",
           "source": 2,
           "quote": "15.9mm의 슬림 디자인과 알루미늄 섀시를 채택해 휴대성과 내구성을 함께 고려했다"
+        },
+        {
+          "claim": "스위프트 Go 14 AI 시리즈 배터리 지속 시간은 최대 26시간으로 소개된다",
+          "source": 2,
+          "quote": "스위프트 Go 14 AI는 최대 26시간"
         }
       ],
       "purchaseLinks": [
@@ -133,8 +138,8 @@
       "tier": "MID",
       "priceKrw": 2220000,
       "specSummary": "Ultra5-325, 16GB RAM, 256GB SSD, FreeDOS(컴퓨존 Win11Home FPP 설치 옵션), 14형 WUXGA(1920x1200) 안티글레어 DCI-P3 99%, 크기 312x214x15.7mm, 무게 1.12kg(약 1,120g)",
-      "description": "## 이 제품을 고르는 이유\n- **1.12kg(약 1,120g) 무게와 15.7mm 슬림 규격**: 인텔 코어 울트라 5(Ultra5-325), 16GB RAM, 256GB M.2(NVMe) 구성에 크기 312 x 214mm, 두께 15.7mm, 무게 1.12kg(약 1,120g)으로 휴대 중량 부담을 줄였습니다 [1][2].\n- **안티글레어 DCI-P3 99% 패널과 포트·얼굴인식**: 14형 1920x1200(WUXGA) 안티글레어 패널(밝기 350nit Typ., DCI-P3 99% Typ./95% Min.)에 HDMI, USB 3.2, USBType-C, THUNDERBOLT, 얼굴인식, 키보드라이트를 지원합니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **FreeDOS 본 모델·256GB 기본 저장용량 및 배터리(Wh) 미표기**: 14ZD90U-GX56K 기본 사양은 Freedos(운영체제미포함)이며 컴퓨존 기본 상품은 새상품을 개봉해 Win11Home FPP 설치를 진행하는 옵션으로 주문취소·변심반품 불가 안내가 붙습니다 [1]. 또한 256GB SSD 기본 용량이며 확인한 텍스트 사양표에 해당 모델 정확한 배터리 용량(Wh) 수치는 따로 표기되지 않았습니다 [1][2].\n\n## 대안\n- 대용량 기본 SSD·고해상도 OLED 패널이 필요하면 **ASUS 젠북 14 OLED**가 낫습니다. 단, 1.12kg 안티글레어 WUXGA 구성에서 고해상도 OLED·고출력 프로세서로 화면·무게 특성이 바뀝니다.\n- macOS 기반 고해상도 IPS와 대용량 기본 저장용량을 원하면 **애플 맥북에어 M5**가 낫습니다. 단, Windows/FreeDOS에서 macOS로 운영체제가 바뀝니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델 / 프로세서 | 14ZD90U-GX56K / 인텔 코어 울트라 5 (Ultra5-325) | [1] |\n| 메모리 / 저장 / OS | 16GB RAM / 256GB M.2(NVMe) / Freedos (컴퓨존 Win11Home FPP 설치 상품) | [1] |\n| 디스플레이 | 14형 1920x1200 WUXGA, 안티글레어, 350nit(Typ.), DCI-P3 99%(Typ.) | [1][2] |\n| 포트·편의 | HDMI, USB 3.2, USBType-C, THUNDERBOLT, 얼굴인식, 키보드라이트 | [1] |\n| 크기 / 무게 / 배터리 | 312 x 214mm, 두께 15.7mm / 1.12kg (약 1,120g) / 배터리 Wh 텍스트 미표기 | [1][2] |\n| 정격·KC / A/S | 100-240 V~ 50/60 Hz / ZU10202-23010 / LG전자서비스센터 1544-7777 | [1] |\n\n## 안전·관리\n- 정격전압 100-240 V~ 50/60 Hz 및 KC 안전인증번호 ZU10202-23010이 판매 페이지에 확인됩니다 [1].\n- 출시년월은 2026년 2월, 보증기간은 구매일로부터 1년(소비자과실 제외)이며 문의는 LG전자서비스센터(1544-7777)로 접수합니다 [1].\n\n## 출처\n- [1] 컴퓨존 — LG 그램 14ZD90U-GX56K Win11Home FPP 설치\n- [2] LG전자 공식 — LG 그램 AI 2026 14ZD90U-GX56K\n\n가격 기준: 컴퓨존(Win11Home FPP 설치 옵션) 2,220,000원, 2026-12-14 확인",
-      "recommendReason": "1.12kg(약 1,120g) 무게와 15.7mm 두께, 14형 1920x1200 안티글레어(DCI-P3 99%·350nit), HDMI·THUNDERBOLT·USB 3.2 포트와 ZU10202-23010 인증을 찾는 사용자께 맞습니다. 대용량 기본 SSD·고해상도 OLED가 우선이면 ASUS 젠북 14 OLED가 낫습니다(단, 패널과 프로세서 구성이 바뀝니다).",
+      "description": "## 이 제품을 고르는 이유\n- **1.12kg(약 1,120g) 무게와 15.7mm 슬림 규격**: 인텔 코어 울트라 5(Ultra5-325), 16GB RAM, 256GB M.2(NVMe) 구성에 크기 312 x 214mm, 두께 15.7mm, 무게 1.12kg(약 1,120g)으로 가벼운 휴대성을 갖췄습니다 [1][2].\n- **안티글레어 DCI-P3 99% 패널과 포트·얼굴인식**: 14형 1920x1200(WUXGA) 안티글레어 패널(밝기 350nit Typ., DCI-P3 99% Typ./95% Min.)에 HDMI, USB 3.2, USBType-C, THUNDERBOLT, 얼굴인식, 키보드라이트를 지원합니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **FreeDOS 본 모델·256GB 기본 저장용량 및 개별 Wh 표기 한계**: 14ZD90U-GX56K 기본 사양은 Freedos(운영체제미포함)이며 컴퓨존 기본 상품은 새상품을 개봉해 Win11Home FPP 설치를 진행하는 옵션으로 주문취소·변심반품 불가 안내가 붙습니다 [1]. 또한 256GB SSD 기본 용량이며 제조사 페이지 세부정보에는 14Z90U 계열(512GB 구성)이 72Wh 배터리·동영상 재생 최대 36.5시간으로 안내되나 14ZD90U-GX56K 단독 상세 텍스트의 Wh 수치는 빠져 있습니다 [1][2].\n\n## 대안\n- 대용량 기본 SSD·고해상도 OLED 패널이 필요하면 **ASUS 젠북 14 OLED**가 낫습니다. 단, 1.12kg 안티글레어 WUXGA 구성에서 고해상도 OLED·고출력 프로세서로 화면·무게 특성이 바뀝니다.\n- macOS 기반 고해상도 IPS와 대용량 기본 저장용량을 원하면 **애플 맥북에어 M5**가 낫습니다. 단, Windows/FreeDOS에서 macOS로 운영체제가 바뀝니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델 / 프로세서 | 14ZD90U-GX56K / 인텔 코어 울트라 5 (Ultra5-325) | [1] |\n| 메모리 / 저장 / OS | 16GB RAM / 256GB M.2(NVMe) / Freedos (컴퓨존 Win11Home FPP 설치 상품) | [1] |\n| 디스플레이 | 14형 1920x1200 WUXGA, 안티글레어, 350nit(Typ.), DCI-P3 99%(Typ.) | [1][2] |\n| 포트·편의 | HDMI, USB 3.2, USBType-C, THUNDERBOLT, 얼굴인식, 키보드라이트 | [1] |\n| 크기 / 무게 / 배터리 | 312 x 214mm, 두께 15.7mm / 1.12kg (약 1,120g) / 시리즈(14Z90U) 72Wh·동영상 최대 36.5시간 (단독 Wh 미표기) | [1][2] |\n| 정격·KC / A/S | 100-240 V~ 50/60 Hz / ZU10202-23010 / LG전자서비스센터 1544-7777 | [1] |\n\n## 안전·관리\n- 정격전압 100-240 V~ 50/60 Hz 및 KC 안전인증번호 ZU10202-23010이 판매 페이지에 확인됩니다 [1].\n- 출시년월은 2026년 2월, 보증기간은 구매일로부터 1년(소비자과실 제외)이며 문의는 LG전자서비스센터(1544-7777)로 접수합니다 [1].\n\n## 출처\n- [1] 컴퓨존 — LG 그램 14ZD90U-GX56K Win11Home FPP 설치\n- [2] LG전자 공식 — LG 그램 AI 2026 14ZD90U-GX56K\n\n가격 기준: 컴퓨존(Win11Home FPP 설치 옵션) 2,220,000원, 2026-12-14 확인",
+      "recommendReason": "1.12kg(약 1,120g) 무게와 15.7mm 두께, 14형 1920x1200 안티글레어(DCI-P3 99%·350nit), HDMI·THUNDERBOLT 포트를 갖춘 휴대용 노트북을 찾는 분께 맞습니다. 대용량 기본 SSD·고해상도 OLED가 우선이면 ASUS 젠북 14 OLED가 낫습니다.",
       "sources": [
         {
           "title": "컴퓨존 — LG 그램 14ZD90U-GX56K Win11Home FPP 설치",
@@ -177,6 +182,16 @@
           "claim": "1920x1200 WUXGA, DCI-P3 99%(Typ.)/95%(Min.), 350nit(Typ.) 안티글레어 패널 사양이다",
           "source": 2,
           "quote": "1920x1200(약 230만 화소) * 색재현율 DCI-P3 99%(Typ.), 95%(Min.) * 밝기: 350nit(Typ.) [안티글레어]"
+        },
+        {
+          "claim": "LG전자 공식 세부정보에 26년 14Z90U 계열 72Wh 배터리가 안내된다",
+          "source": 2,
+          "quote": "14Z90U(인텔 U5, 16GB, 512GB NVMe SSD, 72Wh 배터리"
+        },
+        {
+          "claim": "14Z90U 동영상 재생시간 최대 36.5시간 기준을 명시한다",
+          "source": 2,
+          "quote": "결과: 14Z90U 최대 36.5시간"
         }
       ],
       "purchaseLinks": [
@@ -192,7 +207,7 @@
       "priceKrw": 2399000,
       "specSummary": "인텔 코어 울트라 9 (애로우레이크), 32GB RAM, 1TB SSD, Windows 11 Home, 14형 OLED 2880x1800 120Hz 400nits, 75Wh, 무게 1.28kg, YU10168-25008",
       "description": "## 이 제품을 고르는 이유\n- **코어 울트라 9·32GB RAM·1TB SSD와 75Wh 배터리**: 인텔 코어 울트라 9 (애로우레이크 S2) 프로세서에 32GB RAM, 1TB M.2(NVMe) SSD, Windows11 Home, 75Wh 배터리와 PD 충전을 갖췄습니다 [1][2].\n- **OLED 2880x1800(120Hz)과 1.28kg·다양한 포트**: 14형 2880x1800(WQXGA/3K) OLED 120Hz 400nits 화면에 무게 1.28kg, 썬더볼트 4 x2, USB 3.2 Gen1 Type-A x1, HDMI 2.1 x1, 3.5mm 오디오 잭, 지문인식이 확인됩니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **정격전압·가로세로 치수·A/S 연락처 미기재 및 해상도 태그 혼재**: 컴퓨존 상세 표의 크기·무게·정격전압·A/S 연락처가 '제품 상세정보에서 확인가능'으로 빠져 있고, 태그에 1920x1200과 2880x1800이 함께 들어가 있어 구매 전 실제 패널·정격 표기 확인이 필요합니다 [1].\n\n## 대안\n- 저반사(Anti-Reflective) 터치스크린과 국내 공식 A/S 연락처·상세 치수 확인을 원하면 **삼성전자 갤럭시북5 프로 14**가 낫습니다. 단, H 시리즈 프로세서·대용량 기본 저장에서 저전력 프로세서·슬롯 확장형 구성으로 바뀝니다.\n- macOS 기반 환경과 공식 배터리 시간 표기를 원하면 **애플 맥북에어 M5**가 낫습니다. 단, Windows 11·OLED에서 macOS·IPS 패널 구성으로 바뀝니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델 / 프로세서 | UX3405CA-PZ507W / 인텔 코어 울트라 9 (애로우레이크 S2) | [1] |\n| 메모리 / 저장 / OS | 32GB RAM / 1TB M.2(NVMe) / Windows11 Home | [1] |\n| 디스플레이 | 14형 OLED 2880x1800(WQXGA/3K, 태그 1920x1200 혼재), 120Hz, 400nits | [1] |\n| 배터리 / 포트 | 75Wh (PD 충전) / 썬더볼트 4 x2, USB 3.2 Gen1 Type-A x1, HDMI 2.1 x1, 3.5mm | [1][2] |\n| 무게 / 크기 | 1.28kg / 가로·세로 치수 판매 페이지 미표기 (전작 계열 두께 14.9mm 리뷰 언급) | [1][2] |\n| KC·전파인증 / 보증 | YU10168-25008 / R-R-MSQ-NB-FA608P / 1년 (A/S 연락처 미표기) | [1] |\n\n## 안전·관리\n- KC 안전인증번호 YU10168-25008과 전파인증 R-R-MSQ-NB-FA608P가 판매 페이지에 확인되나 정격전압과 A/S 연락처는 텍스트에 빠져 있어 수령 후 본체·어댑터 라벨과 보증서를 확인합니다 [1].\n- 75Wh 내장 배터리와 PD 충전을 지원하므로 정품 규격 어댑터 사용 및 1년(소비자과실 제외) 보증 조건을 확인합니다 [1][2].\n\n## 출처\n- [1] 컴퓨존 — ASUS 젠북 14 OLED UX3405CA-PZ507W\n- [2] PC사랑 — ASUS Zenbook 14 OLED UX3405CA 리뷰\n\n가격 기준: 컴퓨존 2,399,000원, 2026-12-14 확인",
-      "recommendReason": "인텔 코어 울트라 9, 32GB RAM, 1TB SSD, Windows11 Home, 14형 2880x1800 OLED 120Hz·75Wh 배터리와 1.28kg 무게·YU10168-25008 인증을 찾는 사용자께 맞습니다. 구매 전 저반사(Anti-Reflective) 터치 패널과 상세 외형 치수·국내 공식 A/S 번호 확인이 우선이면 삼성전자 갤럭시북5 프로 14가 낫습니다(단, 프로세서와 저장용량 구성이 바뀝니다).",
+      "recommendReason": "인텔 코어 울트라 9·32GB RAM·1TB SSD 구성에 14형 2880x1800 OLED 120Hz 화면, 75Wh 배터리와 1.28kg 무게를 찾는 분께 맞습니다. 저반사(Anti-Reflective) 터치 패널과 상세 외형 치수·국내 공식 A/S 번호 사전 확인이 우선이면 삼성전자 갤럭시북5 프로 14가 낫습니다.",
       "sources": [
         {
           "title": "컴퓨존 — ASUS 젠북 14 OLED UX3405CA-PZ507W",
@@ -252,27 +267,27 @@
     {
       "name": "애플 맥북에어 13 M5 (16GB / 1TB)",
       "tier": "PREMIUM",
-      "priceKrw": 2484000,
-      "specSummary": "Apple M5(10C CPU·10C GPU·16C Neural Engine), 16GB RAM, 1TB SSD, 13인치(34.5cm) IPS 2560x1664(224ppi)·500 니트, 30.41x21.5x1.13cm, 무게 1.23~1.24kg",
-      "description": "## 이 제품을 고르는 이유\n- **Apple M5 칩(10C GPU)·1TB SSD와 500 니트 IPS 화면**: M5 칩(10C CPU, 10C GPU, 16C Neural Engine), 16GB RAM, 1TB SSD에 13인치(34.5cm) 2560 x 1664(224ppi) LED 백라이트 IPS 디스플레이(500 니트 밝기·P3 넓은 색영역·True Tone)를 탑재했습니다 [1][2].\n- **두께 1.13cm·무게 1.23kg과 공식 배터리 시간 표기**: 두께 1.13cm(가로 30.41cm, 세로 21.5cm), 무게 1.23kg(정보고시 칸 1.24kg)에 동영상 스트리밍 최대 18시간·무선 인터넷 사용 최대 15시간을 표기하며 Thunderbolt 4(USB-C) 포트 2개·MagSafe 3 포트·3.5mm 헤드폰 잭을 갖췄습니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **macOS 호환·포트 제한 및 KC 번호 텍스트 미표기**: macOS 제품이라 Windows 전용 업무·금융 프로그램 호환 확인이 필요하고 HDMI·USB-A 포트가 없으며, 컴퓨존 판매 페이지에 KC 인증번호가 표기되지 않았고('해당없음') 배터리 용량(Wh) 수치도 정적 텍스트에 빠져 있습니다 [1][2].\n\n## 대안\n- Windows 환경과 저반사 터치 Dynamic AMOLED 2X·HDMI·메모리 구성을 원하면 **삼성전자 갤럭시북5 프로 14**가 낫습니다. 단, macOS·IPS에서 Windows 11·AMOLED 터치 구성으로 바뀝니다.\n- Windows 환경에서 내장 HDMI·Type-A 포트와 더 큰 메모리를 원하면 **ASUS 젠북 14 OLED**가 낫습니다. 단, macOS·IPS에서 Windows 11·OLED 구성으로 바뀝니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델 / 칩셋 | MDH84KH/A (실버) / Apple M5 (10C CPU, 10C GPU, 16C Neural Engine) | [1][2] |\n| 메모리 / 저장 / OS | 16GB RAM / 1TB SSD / macOS | [1][2] |\n| 디스플레이 | 13인치(34.5cm) IPS, 2560 x 1664 (224ppi), 500 니트 밝기, P3, True Tone | [1][2] |\n| 배터리·포트 | 동영상 최대 18시간 · 무선 인터넷 최대 15시간 / Thunderbolt 4 2개, MagSafe 3, 3.5mm | [1][2] |\n| 크기 / 무게 | 30.41 x 21.5 x 1.13cm / 1.23kg (정보고시 1.24kg) | [1][2] |\n| 정격·KC / A/S | 100V~240V AC / 판매 페이지 미표기, 본체 라벨 확인 / Apple 080-333-4000 | [1] |\n\n## 안전·관리\n- 100V~240V AC 정격 지원 제품이나 판매 페이지 텍스트에 KC 인증번호가 표기되지 않아 수령 후 제품 본체 및 전원 어댑터 라벨에서 인증번호를 확인합니다 [1].\n- 출시년월은 2026.03이며 A/S 문의는 Apple 고객센터(080-333-4000)로 확인합니다 [1].\n\n## 출처\n- [1] 컴퓨존 — 애플 맥북에어 13 M5 16GB 1TB 실버 MDH84KH/A\n- [2] Apple 공식 — MacBook Air 사양 (한국)\n\n가격 기준: 컴퓨존(MDH84KH/A) 2,484,000원, 2026-12-14 확인",
-      "recommendReason": "Apple M5(10C CPU·10C GPU), 16GB RAM, 1TB SSD, 13인치 2560x1664(500 니트) IPS, 동영상 최대 18시간·무선 인터넷 최대 15시간 표기와 1.13cm·1.23kg 규격의 macOS 노트북을 찾는 사용자께 맞습니다. HDMI·USB Type-A 내장 포트와 Windows 업무 프로그램 호환이 우선이면 ASUS 젠북 14 OLED 또는 삼성전자 갤럭시북5 프로 14가 낫습니다(단, 운영체제와 패널이 바뀝니다).",
+      "priceKrw": 2538000,
+      "specSummary": "Apple M5(10C CPU·10C GPU·16C Neural Engine), 16GB RAM, 1TB SSD, 13인치(34.5cm) IPS 2560x1664(224ppi)·500 니트, 53.8와트시 배터리, 30.41x21.5x1.13cm, 무게 1.23~1.24kg",
+      "description": "## 이 제품을 고르는 이유\n- **Apple M5 칩(10C GPU)·1TB SSD와 500 니트 IPS 화면**: M5 칩(10C CPU, 10C GPU, 16C Neural Engine), 16GB RAM, 1TB SSD에 13인치(34.5cm) 2560 x 1664(224ppi) LED 백라이트 IPS 디스플레이(500 니트 밝기·P3 넓은 색영역·True Tone)를 탑재했습니다 [1][2].\n- **두께 1.13cm·무게 1.23kg과 53.8와트시 공식 배터리**: 두께 1.13cm(가로 30.41cm, 세로 21.5cm), 무게 1.23kg(정보고시 칸 1.24kg)에 53.8와트시 리튬 폴리머 배터리·동영상 스트리밍 최대 18시간·무선 인터넷 사용 최대 15시간을 표기하며 Thunderbolt 4(USB-C) 포트 2개·MagSafe 3 포트·3.5mm 헤드폰 잭을 갖췄습니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **macOS 호환·포트 제한 및 KC 번호 텍스트 미표기**: macOS 제품이라 Windows 전용 업무·금융 프로그램 호환 확인이 필요하고 HDMI·USB-A 포트가 없으며, 컴퓨존 판매 페이지에 KC 인증번호가 표기되지 않았습니다('해당없음') [1][2].\n\n## 대안\n- Windows 환경과 저반사 터치 Dynamic AMOLED 2X·HDMI·메모리 구성을 원하면 **삼성전자 갤럭시북5 프로 14**가 낫습니다. 단, macOS·IPS에서 Windows 11·AMOLED 터치 구성으로 바뀝니다.\n- Windows 환경에서 내장 HDMI·Type-A 포트와 더 큰 메모리를 원하면 **ASUS 젠북 14 OLED**가 낫습니다. 단, macOS·IPS에서 Windows 11·OLED 구성으로 바뀝니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델 / 칩셋 | MDH84KH/A (실버) / Apple M5 (10C CPU, 10C GPU, 16C Neural Engine) | [1][2] |\n| 메모리 / 저장 / OS | 16GB RAM / 1TB SSD / macOS | [1][2] |\n| 디스플레이 | 13인치(34.5cm) IPS, 2560 x 1664 (224ppi), 500 니트 밝기, P3, True Tone | [1][2] |\n| 배터리·포트 | 53.8와트시 리튬 폴리머, 동영상 최대 18시간 · 무선 인터넷 최대 15시간 / Thunderbolt 4 2개, MagSafe 3, 3.5mm | [1][2] |\n| 크기 / 무게 | 30.41 x 21.5 x 1.13cm / 1.23kg (정보고시 1.24kg) | [1][2] |\n| 정격·KC / A/S | 100V~240V AC / 판매 페이지 미표기, 본체 라벨 확인 / Apple 080-333-4000 | [1] |\n\n## 안전·관리\n- 100V~240V AC 정격 지원 제품이나 판매 페이지 텍스트에 KC 인증번호가 표기되지 않아 수령 후 제품 본체 및 전원 어댑터 라벨에서 인증번호를 확인합니다 [1].\n- 출시년월은 2026.03이며 A/S 문의는 Apple 고객센터(080-333-4000)로 확인합니다 [1].\n\n## 출처\n- [1] 컴퓨존 — 애플 맥북에어 13 M5 16GB 1TB 실버 MDH84KH/A\n- [2] Apple 공식 — MacBook Air 사양 (한국)\n\n가격 기준: 컴퓨존(MDH84KH/A) 2,538,000원, 2026-12-20 확인",
+      "recommendReason": "Apple M5(10C CPU·10C GPU), 16GB RAM, 1TB SSD, 13인치 2560x1664(500 니트) IPS, 53.8와트시(동영상 최대 18시간) 배터리와 1.13cm·1.23kg 규격의 macOS 노트북을 찾는 분께 맞습니다. HDMI·USB Type-A 내장 포트와 Windows 업무 프로그램 호환이 우선이면 ASUS 젠북 14 OLED 또는 삼성전자 갤럭시북5 프로 14가 낫습니다.",
       "sources": [
         {
           "title": "컴퓨존 — 애플 맥북에어 13 M5 16GB 1TB 실버 MDH84KH/A",
           "url": "https://www.compuzone.co.kr/product/product_detail.htm?ProductNo=1327181",
-          "accessedAt": "2026-12-14"
+          "accessedAt": "2026-12-20"
         },
         {
           "title": "Apple 공식 — MacBook Air 사양 (한국)",
           "url": "https://www.apple.com/kr/macbook-air/specs/",
-          "accessedAt": "2026-12-14"
+          "accessedAt": "2026-12-20"
         }
       ],
       "evidence": [
         {
-          "claim": "컴퓨존 MDH84KH/A 정상 판매가는 2,484,000원이다",
+          "claim": "컴퓨존 MDH84KH/A 판매가는 2,538,000원이다",
           "source": 1,
-          "quote": "2,484,000 원 할인혜택"
+          "quote": "2,538,000 원 할인혜택"
         },
         {
           "claim": "맥북에어 13 M5(MDH84KH/A)는 10C CPU, 10C GPU, 16C Neural Engine, 16GB RAM, 1TB SSD, 34.5cm 2560x1664(224ppi), Thunderbolt 4 2개, MagSafe 3, 100V~240V AC, 1.23kg 사양이다",
@@ -293,6 +308,11 @@
           "claim": "공식 사양 기준 두께 1.13cm, 가로 30.41cm, 세로 21.5cm, 무게 1.23kg 및 macOS를 명시한다",
           "source": 2,
           "quote": "두께: 1.13cm 가로: 30.41cm 세로: 21.5cm 무게: 1.23kg"
+        },
+        {
+          "claim": "공식 사양 기준 53.8와트시(Wh) 리튬 폴리머 배터리를 내장했다",
+          "source": 2,
+          "quote": "53.8와트시 리튬 폴리머 배터리 내장"
         }
       ],
       "purchaseLinks": [
@@ -308,7 +328,7 @@
       "priceKrw": 3049000,
       "specSummary": "Ultra7-258V, 32GB LPDDR5X(온패키지), 512GB NVMe SSD(슬롯 2개), Windows 11 Home, 35.6cm Dynamic AMOLED 2X Anti-Reflective 2880x1800 120Hz 터치, 63Wh(공식 63.1), 312.3x223.8x11.6mm, 1.23kg",
       "description": "## 이 제품을 고르는 이유\n- **Dynamic AMOLED 2X 저반사 터치 화면과 11.6mm·1.23kg 규격**: 35.6cm(14인치) 2880 x 1800(WQXGA+) Dynamic AMOLED 2X Anti-Reflective 터치스크린(400nit, 120Hz)에 크기 312.3 x 223.8 x 11.6 mm, 무게 1.23kg을 갖췄습니다 [1][2].\n- **Ultra7-258V·32GB RAM·저장 슬롯 2개 및 포트**: 인텔 코어 울트라7 258V(4.8GHz, Arc 140V 8core), 32GB LPDDR5X 메모리, 512GB NVMe SSD(총 저장장치 슬롯 2개), 63Wh(공식 용량 63.1 표기, 최대 21시간) 배터리, Thunderbolt 4 2개·USB3.2 1개·HDMI 2.1 1개·MicroSD가 확인됩니다 [1][2].\n\n## 사기 전 꼭 걸리는 점\n- **메모리 교체 불가 및 판매처 정보고시 오기**: 32GB LPDDR5X 메모리는 On Package 구조로 램 교체가 불가능하며, 컴퓨존 상단 요약과 삼성 공식 스펙은 32GB로 표기되나 컴퓨존 하단 정보고시 주요사양 칸에는 '16GB RAM'으로 다르게 적혀 있습니다 [1][2].\n\n## 대안\n- 더 높은 기본 저장용량과 H 시리즈 프로세서를 원하면 **ASUS 젠북 14 OLED**가 낫습니다. 단, 저반사 터치 패널과 V 시리즈 저전력 구성에서 비터치 3K OLED·H 시리즈로 화면·전력 특성이 바뀝니다.\n- macOS 기반 환경과 공식 배터리 시간 표기를 원하면 **애플 맥북에어 M5**가 낫습니다. 단, 2880x1800 터치 AMOLED·Windows 11에서 IPS 비터치·macOS 구성으로 바뀝니다.\n\n## 상세 사양\n| 항목 | 확인 사양 | 출처 |\n|---|---|---|\n| 모델 / 프로세서 | NT940XHA-K71AR / 인텔 코어 울트라7 258V (4.8GHz, Arc 140V) | [1][2] |\n| 메모리 / 저장 / OS | 32GB LPDDR5X (교체 불가, On Package) / 512GB NVMe SSD (슬롯 2개) / Windows 11 Home | [1][2] |\n| 디스플레이 | 35.6cm(14인치) 2880 x 1800 (WQXGA+) Dynamic AMOLED 2X, Anti-Reflective, 400nit, 120Hz, 터치 | [1][2] |\n| 배터리 / 포트 | 63Wh (공식 용량 (Wh) 63.1, 최대 21시간), 65W USB Type-C / Thunderbolt 4 2개, HDMI 2.1, USB3.2, MicroSD | [1][2] |\n| 크기 / 무게 | 312.3 x 223.8 x 11.6 mm / 1.23kg | [1][2] |\n| 정격·KC / A/S | 100 ~ 240 V, 소비전력 4 kWh / R-R-SEC-NT940XHA / 1년, 삼성전자 1588-3366 | [1][2] |\n\n## 안전·관리\n- 정격 전압 100 ~ 240 V, 소비전력 4 kWh, 동봉 전원 충전기는 65W USB Type-C Adapter 규격이며 전파적합성 인증 R-R-SEC-NT940XHA가 확인됩니다 [1][2].\n- 출시년월은 2025년 1월, 보증은 구매일로부터 1년(소비자과실 제외)이며 문의는 삼성전자 서비스센터(1588-3366)에서 안내받을 수 있습니다 [1].\n\n## 출처\n- [1] 컴퓨존 — 삼성전자 갤럭시북5 프로 NT940XHA-K71AR\n- [2] 삼성전자 공식 지원 — 갤럭시 북5 Pro NT940XHA-K71AR\n\n가격 기준: 컴퓨존 3,049,000원, 2026-12-14 확인",
-      "recommendReason": "35.6cm 2880x1800 Dynamic AMOLED 2X 저반사 터치스크린(120Hz), 32GB RAM, 저장 슬롯 2개(512GB SSD), 63Wh(공식 용량 63.1) 배터리, 11.6mm 두께·1.23kg 무게와 R-R-SEC-NT940XHA 인증을 찾는 사용자께 맞습니다. 대용량 기본 SSD와 H 시리즈 프로세서가 우선이면 ASUS 젠북 14 OLED가 낫습니다(단, 저반사 터치 패널에서 비터치 OLED로 바뀝니다).",
+      "recommendReason": "35.6cm 2880x1800 Dynamic AMOLED 2X 저반사 터치스크린(120Hz), 32GB RAM·저장 슬롯 2개(512GB SSD), 63.1Wh 배터리와 11.6mm·1.23kg 규격을 찾는 분께 맞습니다. 대용량 기본 SSD와 H 시리즈 프로세서가 우선이면 ASUS 젠북 14 OLED가 낫습니다.",
       "sources": [
         {
           "title": "컴퓨존 — 삼성전자 갤럭시북5 프로 NT940XHA-K71AR",
