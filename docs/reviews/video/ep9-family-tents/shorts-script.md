@@ -1,8 +1,8 @@
 # Ep9 — 3~4인 오토캠핑 돔 텐트 쇼츠 대본 (`shorts-script.md`)
 
-> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `52.50s`, `'먼저 볼 3가지'` 구조 — 12-20 내수압 비교 불가 고지·길이 57s 이하 단축 반영)
-> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #14 · `content/family-dome-tents.json` (조회일 `2026-12-13`)
-> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/family-tents/family-tents-shorts.mp4` (`15.7 MB`)
+> **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `53.89s`, `'먼저 볼 3가지'` 구조 — 12-20 고가 대표 교체·판매처 전환 반영)
+> **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #14 · `content/family-dome-tents.json` (조회일 `2026-12-20`)
+> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/family-tents/family-tents-shorts.mp4` (`16.4 MB`)
 
 | 카드 | 길이 | 화면 핵심 카드 | 내레이션 (음성 가격 미언급) |
 |---|---|---|---|
@@ -10,7 +10,7 @@
 | `02_crit1` | `6.19s` | **01 플라이·플로어 내수압 구분** · `측정 기준이 달라 수치끼리 직접 비교하지 않습니다` | 첫째, 내수압입니다. 측정 기준이 달라 수치끼리 직접 비교하지 않습니다. |
 | `03_crit2` | `7.53s` | **02 실내 전고·인원·설치 면적** · `150~180cm · 3~4인 · 505cm` | 둘째, 전고와 면적입니다. 이지 돔 투는 폭 사백이십, 어메니티 돔은 전고 백오십입니다. |
 | `04_crit3` | `7.60s` | **03 무게·패킹·텍스트 기재** · `3.24kg~10kg · 미기재 구분` | 셋째, 무게와 표기입니다. 엘릭서는 삼점이사 킬로그램, 다이거 오스모는 무게가 미기재입니다. |
-| `05_tier_low` | `5.92s` | **저가 대표 · 코베아 이지 돔 II 4인용** (`330,000원`) | 저가 코베아 이지 돔 투, 사인용이지만 십 킬로그램 무게와 넓은 폭을 재야 합니다. |
-| `06_tier_mid` | `6.21s` | **중가 대표 · MSR 엘릭서 3 2025** (`530,000원`) | 중가 엠에스알 엘릭서 쓰리, 삼점이사 킬로그램이지만 삼인용이라 사인 짐엔 좁을 수 있습니다. |
-| `07_tier_high` | `5.66s` | **고가 대표 · MSR 해비튜드 4** (`650,000원`) | 고가 엠에스알 해비튜드 포, 바닥 만 밀리미터에 패킹 오점칠이 킬로그램입니다. |
+| `05_tier_low` | `5.92s` | **저가 대표 · 코베아 이지 돔 II 4인용** (`330,000원` · `아웃도어랜드마크 판매가 · 조회일 2026-12-20`) | 저가 코베아 이지 돔 투, 사인용이지만 십 킬로그램 무게와 넓은 폭을 재야 합니다. |
+| `06_tier_mid` | `6.21s` | **중가 대표 · MSR 엘릭서 3 2025** (`530,000원` · `MSR 코리아 공식 · 조회일 2026-12-20`) | 중가 엠에스알 엘릭서 쓰리, 삼점이사 킬로그램이지만 삼인용이라 사인 짐엔 좁을 수 있습니다. |
+| `07_tier_high` | `7.05s` | **고가 대표 · 니모 다이거 오스모 3P** (`691,200원` · `캠핑코어·에이스아웃도어 · 조회일 2026-12-20`) | 고가 니모 다이거 오스모 쓰리피, 오스모 이천 밀리미터 원단이지만 삼인용에 무게가 텍스트 미기재입니다. |
 | `08_outro` | `8.63s` | **화기 절대 금지 · 팩·가이라인 고정** · 고정 댓글 문서 안내 | 텐트 안 화기 금지, 강풍 시 팩을 고정하세요. 고정 댓글 Lifipedia 문서입니다. Lifipedia였습니다. |
