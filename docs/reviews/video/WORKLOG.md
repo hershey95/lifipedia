@@ -74,7 +74,8 @@
 - `2026-12-20` | Claude Orca `msg_d102f553e8b6` | 완성 23편 즉시 업로드 목록표 [UPLOAD-READY.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/UPLOAD-READY.md) 작성 완료 (업로드 미실행·7일 기준 재확인 필요 13편/유지 가능 10편, `GLOSSARY.md` PASS, `48e3745`)
 - `2026-12-20` | Claude Orca `msg_0c62eba874a8` | 보류 중인 Ep11(`ep11-roll-tables/shorts-{script,upload-kit}.md`) 보관 초안 정리 완료 (`CRITERIA ## 12`·저가 대표 없음·스노우라인 경량롤 `99,000원`·노스피크 3.0 블랙 `157,000원` 반영, 렌더·업로드 금지 및 `UPLOAD-ORDER`/`UPLOAD-READY` 제외 유지, `ef2e05f`)
 - `2026-12-20` | Claude Orca `msg_39d621393af8` | 재확인 필요 13편(39종) 오늘자 가격·재고 점검 보고서 [PRICE-REFRESH-REPORT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/PRICE-REFRESH-REPORT.md) 작성 완료 (`content/*.json` 미수정 — 가격 변동 4건·전 판매처 품절/구매불가 6건·백업 전환 1건·동일 28건, Orca 브라우저 직접 확인, `1488b2f`)
-- `2026-12-20` | Claude Orca `msg_25d855d8464e` | 가격 동일 확인 6편(`Ep5·Ep6·Ep10·Ep13·Ep14·Ep16`) `shorts-script.md` 판매처 표기 현행화 완료 (`Ep6` 중가 `MSR 공식몰(msrgear.co.kr)` 전환 반영, MP4 미재렌더)
+- `2026-12-20` | Claude Orca `msg_25d855d8464e` | 가격 동일 확인 6편(`Ep5·Ep6·Ep10·Ep13·Ep14·Ep16`) `shorts-script.md` 판매처 표기 현행화 완료 (`Ep6` 중가 `MSR 공식몰(msrgear.co.kr)` 전환 반영, MP4 미재렌더, `a2e9684`)
+- `2026-12-20` | Claude Orca `msg_edd2bb93e670` | [ISSUE-SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/ISSUE-SHORTS-FORMAT.md) 부록 A(완성 23편 8개 게이트 적용 판정표) 추가 완료 (`적극 가능 6편 · 조건부 가능 11편 · 불가 6편`, 문서만·렌더/업로드 금지)
 
 ## 가격 조회일 오래된 순 목록 (완성 23편 기준 · 2026-12-20 점검)
 
