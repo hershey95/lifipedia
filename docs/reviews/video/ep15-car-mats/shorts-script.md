@@ -2,12 +2,12 @@
 
 > **포맷**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `54.04s`, `'먼저 볼 3가지'` 구조 — 12-20 TTS 한글 발음 반영)
 > **근거**: [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #1 · `content/self-inflating-car-mats.json` (조회일 `2026-12-13`)
-> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/car-mats/car-mats-shorts.mp4` (`16.5 MB`)
+> **산출물**: `/Users/macmini/Movies/lifipedia-video-assets/car-mats/car-mats-shorts.mp4` (`16.4 MB`)
 
 | 카드 | 길이 | 화면 핵심 카드 | 내레이션 (음성 가격 미언급) |
 |---|---|---|---|
 | `01_hook` | `3.96s` | **차박·자충 매트 고를 때 딱 3가지만 보면 됩니다** · 대표 3종 미리보기 | 차박 자충 매트 고를 때 딱 3가지만 보면 됩니다. |
-| `02_crit1` | `7.53s` | **01 단열지수 측정 기준 확인** · `ASTM 4.3 · 미공개 5.0 · 미표기 (직접 비교 불가)` | 첫째, 단열지수 측정 기준입니다. 에이에스티엠인지, 미공개나 미표기인지 먼저 확인하세요. |
+| `02_crit1` | `7.53s` | **01 단열지수 측정 기준 확인** · `ASTM 4.3 · 미공개 5.0 · 미표기` | 첫째, 단열지수 측정 기준입니다. 에이에스티엠인지, 미공개나 미표기인지 먼저 확인하세요. |
 | `03_crit2` | `7.99s` | **02 차량 폭·매트 두께 대조** · `폭 65~132cm · 두께 3~10cm` | 둘째, 차량 폭과 두께입니다. 싱글 65센티미터부터 슈퍼싱글 110센티미터까지 대조하세요. |
 | `04_crit3` | `7.36s` | **03 무게·펌프 포함 여부** · `1.9kg ~ 4.4kg · 펌프 옵션` | 셋째, 무게와 펌프입니다. 딥슬립처럼 펌프가 별도 구성인 모델이 있어 구성을 확인하세요. |
 | `05_tier_low` | `5.73s` | **저가 대표 · 코베아 허니콤 자충매트 싱글 R-5** (`99,000원`) | 저가 코베아 허니콤 알 파이브, 일점구 킬로그램 싱글에 삼 센티미터 두께입니다. |

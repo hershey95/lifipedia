@@ -1,6 +1,6 @@
 # Ep15 — 차박·자충 매트 쇼츠 업로드 키트 (`shorts-upload-kit.md`)
 
-> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/car-mats/car-mats-shorts.mp4` (`1080×1920`, `30fps`, `54.04s`, `16.5 MB`)
+> **업로드 파일**: `/Users/macmini/Movies/lifipedia-video-assets/car-mats/car-mats-shorts.mp4` (`1080×1920`, `30fps`, `54.04s`, `16.4 MB`)
 > **기준 문서**: `content/self-inflating-car-mats.json` (조회일 `2026-12-13`) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md) #1
 
 ## 1. 제목 후보 (40자 안팎)

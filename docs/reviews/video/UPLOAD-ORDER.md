@@ -1,6 +1,6 @@
-# Lifipedia 21편 유튜브 쇼츠 업로드 순서표 (`UPLOAD-ORDER.md`)
+# Lifipedia 22편 유튜브 쇼츠 업로드 순서표 (`UPLOAD-ORDER.md`)
 
-> **작성 기준일**: 2026-12-20 (쇼츠 21편 완성 · Ep1~10, Ep12~14, Ep16~22 반영 · Ep11 보류 제외)  
+> **작성 기준일**: 2026-12-20 (쇼츠 22편 완성 · Ep1~10, Ep12~14, Ep16~23 반영 · Ep11 보류 제외)  
 > **미디어 루트**: `/Users/macmini/Movies/lifipedia-video-assets/`  
 > **문서 루트**: `/Users/macmini/Lifipedia-video/docs/reviews/video/`  
 > **제작 규격**: [SHORTS-FORMAT.md](file:///Users/macmini/Lifipedia-video/docs/reviews/video/SHORTS-FORMAT.md) (`1080×1920`, `30fps`, `60초 미만`, `'먼저 볼 3가지'` 구조) · [CRITERIA.md](file:///Users/macmini/Lifipedia-video/docs/reviews/CRITERIA.md)
@@ -24,20 +24,20 @@
 
 | 순서 | 에피소드 | 쇼츠 파일 규격 | 편성 이유 |
 |---|---|---|---|
-| **1번** | **Ep15. 차박·자충 매트 3종** | `car-mats/car-mats-shorts.mp4` (`54.04s`, `16.5MB`) | 12월 중순 동계 차박 검색 수요가 높고, 코베아 R-5 `측정 기준 미공개`와 `ASTM`을 구분해 **"숫자를 임의로 비교하지 않는 팩트 기반 채널"** 정체성을 첫 영상부터 각인합니다. |
+| **1번** | **Ep15. 차박·자충 매트 3종** | `car-mats/car-mats-shorts.mp4` (`54.04s`, `16.4MB`) | 12월 중순 동계 차박 검색 수요가 높고, 코베아 R-5 `측정 기준 미공개`와 `ASTM`을 구분해 **"숫자를 임의로 비교하지 않는 팩트 기반 채널"** 정체성을 첫 영상부터 각인합니다. |
 | **2번** | **Ep4. 노이즈캔슬링 헤드폰 3종** | `headphones/headphones-shorts.mp4` (`55.57s`, `17.9MB`) | 겨울 야외 착용·연말 선물 수요가 크며, 2편 만에 IT 카테고리를 교차 편성해 캠핑 장비 반복 느낌을 방지하고 Lifipedia의 카테고리 확장성을 보여줍니다. *(12-20 현행화·한글 발음 반영)* |
 | **3번** | **Ep13. 해바라기·고화력 버너 3종** | `sunflower-burners/sunflower-burners-shorts.mp4` (`53.68s`, `16.6MB`) | 동계 전골·액출 버너 실수요가 크며, 발열량·가스 소모·IGT 호환 차이를 60초 안에 정리합니다. *(12-14 새 기준 반영 완료 · 공통 밀폐 주의는 끝 카드 고지)* |
 
 ---
 
-## 3. 전체 21편 쇼츠 업로드 순서표 (순서 1~21 유지)
+## 3. 전체 22편 쇼츠 업로드 순서표 (순서 1~22 유지)
 
 - **발행 리듬**: 쇼츠 주 N회 (업로드 주기는 사용자가 결정 — 현재 공란)
 - **참고**: 기존 4K 롱폼(`*-3way-longform.mp4`)·구형 숏폼(`*-3way-shortform.mp4`)·`upload-kit.md`는 삭제하지 않고 아카이브 보관합니다.
 
 | 순서 | 편수 | 주제 | 쇼츠 파일 (`lifipedia-video-assets/`) | 쇼츠 업로드 키트 (`docs/reviews/video/`) | 상태 | 편성 포인트 |
 |---|---|---|---|---|---|---|
-| 1 | **Ep15** | 차박·자충 매트 | `car-mats/car-mats-shorts.mp4` (`54.04s`, `16.5MB`) | `ep15-car-mats/shorts-upload-kit.md` | 완료 (검수·TTS 발음 반영) | 동계 차박·수면 |
+| 1 | **Ep15** | 차박·자충 매트 | `car-mats/car-mats-shorts.mp4` (`54.04s`, `16.4MB`) | `ep15-car-mats/shorts-upload-kit.md` | 완료 (검수·TTS 발음·카피 보정) | 동계 차박·수면 |
 | 2 | **Ep4** | 노이즈캔슬링 헤드폰 | `headphones/headphones-shorts.mp4` (`55.57s`, `17.9MB`) | `ep4-headphones/shorts-upload-kit.md` | 완료 (Q45 127,300원·전종 12-20·TTS 발음) | 겨울·연말 IT 교차 |
 | 3 | **Ep13** | 해바라기·고화력 버너 | `sunflower-burners/sunflower-burners-shorts.mp4` (`53.68s`, `16.6MB`) | `ep13-sunflower-burners/shorts-upload-kit.md` | 완료 (새 기준 반영) | 동계 조리·액출 |
 | 4 | **Ep2** | 고광량 메인 캠핑 랜턴 | `camping-lantern/camping-lantern-shorts.mp4` (`55.00s`, `18.4MB`) | `ep2-lantern/shorts-upload-kit.md` | 완료 (새 기준·TTS 발음 반영) | 동계 조명(긴 밤) |
@@ -58,6 +58,7 @@
 | 19 | **Ep17** | 원터치 팝업·피크닉 텐트 | `popup-tents/popup-tents-shorts.mp4` (`53.60s`, `17.6MB`) | `ep17-popup-tents/shorts-upload-kit.md` | 완료 (내수압 비교 불가 고지 반영) | 봄 나들이 그늘막·팝업 (Ep9와 5편 간격) |
 | 20 | **Ep20** | 음파 전동칫솔 | `sonic-electric-toothbrushes/sonic-electric-toothbrushes-shorts.mp4` (`52.13s`, `17.0MB`) | `ep20-sonic-electric-toothbrushes/shorts-upload-kit.md` | 완료 (새 기준 반영) | 40대+ 웰빙·생활가전 (Ep21과 8편 간격) |
 | 21 | **Ep22** | 원룸용 접이식 워킹패드·런닝머신 | `walking-pads-treadmills/walking-pads-treadmills-shorts.mp4` (`56.00s`, `18.4MB`) | `ep22-walking-pads-treadmills/shorts-upload-kit.md` | 완료 (새 기준 반영) | 홈트 & 헬스 첫 편성 |
+| 22 | **Ep23** | 에어프라이어 (바스켓·오븐형) | `air-fryers-ovens/air-fryers-ovens-shorts.mp4` (`54.71s`, `17.9MB`) | `ep23-air-fryers-ovens/shorts-upload-kit.md` | 완료 (새 기준·3구조 대비) | 주방 & 미식 첫 편성 |
 
 > **보류 편 (업로드 순번 제외)**: **Ep11 알루미늄 롤 테이블** (`roll-tables/roll-tables-shorts.mp4` 중단 전 초안 `51.83s` · `ep11-roll-tables/shorts-upload-kit.md` 미커밋 초안 보존 · 가격 불명 제품 정기 처리 후 별도 편성)
 
@@ -78,8 +79,9 @@
 | 텐트 | Ep9(14번) ↔ Ep17(19번) | **5편** |
 | 생활가전·웰빙 | Ep21(12번) ↔ Ep20(20번) | **8편** |
 | 홈트 & 헬스 | Ep22(21번) | **단독 편성** |
+| 주방 & 미식 | Ep23(22번) | **단독 편성** |
 
 ### 발행 전 체크사항
-- **완성 21편 현황 (12-20 Claude `msg_fb2a327de64a`·`msg_7a91a6909fab`·`msg_7722b7d8f6a9`·`msg_2b6b0d9e2956`)**: `Ep1~10, Ep12~14, Ep16~22` 총 21편 완료(20편 전수 품질 점검 + 6편 TTS 한글 발음 재렌더 완료, 신규 `Ep22` 원룸용 워킹패드·런닝머신 `56.00s` 21번 편성). 보류 중인 `Ep11` 롤 테이블은 업로드 순번에서 제외했습니다.
+- **완성 22편 현황 (12-20 Claude `msg_fb2a327de64a`·`msg_7a91a6909fab`·`msg_7722b7d8f6a9`·`msg_2b6b0d9e2956`·`msg_5bd08e307e6b`)**: `Ep1~10, Ep12~14, Ep16~23` 총 22편 완료(21편 전수 품질·업로드 키트·컨택트시트 육안 점검 완료 + 신규 `Ep23` 에어프라이어 바스켓·오븐형 `54.71s` 22번 편성). 보류 중인 `Ep11` 롤 테이블은 업로드 순번에서 제외했습니다.
 - **기존 롱폼·구형 숏폼 아카이브**: `*-3way-longform.mp4`, `*-3way-shortform.mp4`, 기존 `upload-kit.md` 파일은 삭제하지 않고 보관만 합니다.
-- **후속 편(Ep23+)**: 신규 `content/` 문서 추가 및 영상화 시 계절성과 동일 카테고리 4편 이상 간격 원칙을 유지해 배치합니다(세부 점검은 `UPLOAD-CHECKLIST.md` 기준).
+- **후속 편(Ep24+)**: 신규 `content/` 문서 추가 및 영상화 시 계절성과 동일 카테고리 4편 이상 간격 원칙을 유지해 배치합니다(세부 점검은 `UPLOAD-CHECKLIST.md` 기준).
