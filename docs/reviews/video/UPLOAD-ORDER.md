@@ -53,7 +53,7 @@
 | 14 | **Ep9** | 3~4인 오토캠핑 돔 텐트 | `family-tents/family-tents-shorts.mp4` (`57.66s`, `17.5MB`) | `ep9-family-tents/shorts-upload-kit.md` | 완료 (새 기준 반영) | 초봄 가족 캠핑 선점 |
 | 15 | **Ep6** | 백패킹 소형 버너 | `stoves/stoves-shorts.mp4` (`55.73s`, `17.1MB`) | `ep6-stoves/shorts-upload-kit.md` | 완료 (새 기준 반영) | 백패킹 화기 (Ep13과 12편, Ep14와 4편 간격) |
 | 16 | **Ep5** | 초경량 패킹 폴딩 체어 | `camping-chairs/camping-chairs-shorts.mp4` (`53.33s`, `16.5MB`) | `ep5-chairs/shorts-upload-kit.md` | 완료 (새 기준 반영) | 백패킹 의자 (Ep10과 6편 간격) |
-| 17 | **Ep16** | 3계절 합성 사각 침낭 | `synthetic-sleeping-bags/synthetic-sleeping-bags-shorts.mp4` *(예정)* | `ep16-synthetic-sleeping-bags/shorts-upload-kit.md` *(예정)* | 대기 (렌더 중단 중) | 봄·가을 차박·사각 침낭 (Ep8과 11편 간격) |
+| 17 | **Ep16** | 3계절 합성 사각 침낭 | `synthetic-sleeping-bags/synthetic-sleeping-bags-shorts.mp4` (`54.73s`, `17.0MB`) | `ep16-synthetic-sleeping-bags/shorts-upload-kit.md` | 완료 (새 기준 반영) | 봄·가을 차박·사각 침낭 (Ep8과 11편 간격) |
 | 18 | **Ep12** | 경량 접이식·피크닉 테이블 | `compact-tables/compact-tables-shorts.mp4` *(예정)* | `ep12-compact-tables/shorts-upload-kit.md` *(예정)* | 대기 (렌더 중단 중) | 피크닉·테이블 (Ep11과 6편 간격) |
 | 19 | **Ep17** | 원터치 팝업·피크닉 텐트 | `popup-tents/popup-tents-shorts.mp4` *(예정)* | `ep17-popup-tents/shorts-upload-kit.md` *(예정)* | 대기 (렌더 중단 중) | 봄 나들이 그늘막·팝업 (Ep9와 5편 간격) |
 
