@@ -27,6 +27,8 @@ services:
       NEXTAUTH_URL: ${NEXTAUTH_URL:-http://localhost:3000}
       NEXTAUTH_SECRET: ${NEXTAUTH_SECRET:?NEXTAUTH_SECRET 를 .env 에 설정해 주세요}
       CRON_SECRET: ${CRON_SECRET:?CRON_SECRET 를 .env 에 설정해 주세요 (openssl rand -base64 32)}
+      # 운영자(사건 판정) User.id, 쉼표로 여럿. 비어 있으면 아무도 운영자가 아니다(src/lib/operator.ts).
+      ADMIN_USER_IDS: ${ADMIN_USER_IDS:-}
       THEME_PROMOTION_THRESHOLD: ${THEME_PROMOTION_THRESHOLD:-20}
       GITHUB_ID: ${GITHUB_ID:-}
       GITHUB_SECRET: ${GITHUB_SECRET:-}

@@ -108,6 +108,38 @@ GUI로만 하고 싶다면 Container Manager → 프로젝트 → lifipedia 화�
 
 ---
 
+## 업데이트할 때 (스키마가 바뀐 버전 포함)
+
+> 초안(2026-12-21). 3·4단계 명령은 NAS 에서 한 번 실행해 확인하기 전입니다(`[확인 필요]`).
+
+`docker compose up` 은 `migrate` 가 `app` 보다 먼저 자동으로 돌기 때문에, **백업은 `up` 전에** 합니다.
+
+1. **업데이트 전용 백업** — 아래 "백업과 복구"의 명령에서 마지막 `start app` 줄을 뺀 것입니다(그 줄이 2단계 전에 옛 앱을 다시 켭니다).
+   ```bash
+   cd /volume1/docker/lifipedia
+   sudo docker compose stop app
+   sudo docker run --rm -v lifipedia_data:/data -v "$PWD":/backup alpine \
+     cp /data/lifipedia.db /backup/lifipedia-$(date +%Y%m%d).db
+   ```
+2. **스키마 반영** — `app` 은 아직 띄우지 않습니다. 종료 코드 0 이면 성공입니다.
+   ```bash
+   git pull
+   sudo docker compose up --build migrate
+   ```
+   데이터가 지워지는 변경이면 여기서 멈춥니다. 그때는 아래 "문제 해결"을 보세요.
+3. **`Item.sources` 빈 문자열 정리** — 2026-12-10 이전에 `db push` 를 한 DB 에서만 필요합니다(새 DB 는 건너뜀). 여러 번 실행해도 됩니다. `app` 보다 먼저 해야 문서 화면이 오류(P2023)로 죽는 구간이 없습니다. 종료 코드 0 이면 성공입니다. `[확인 필요]`
+   ```bash
+   sudo docker compose run --rm migrate sh -c "echo \"update Item set sources='[]' where sources='';\" | npx prisma db execute --stdin --schema prisma/schema.prisma"
+   ```
+4. **운영자 지정** — `.env` 에 `ADMIN_USER_IDS=<내 User.id>` 를 넣습니다(쉼표로 여럿). 내 `User.id` 를 보는 방법은 NAS 에서 확정되지 않았습니다. `[확인 필요]` `migrate` 컨테이너는 포트가 없어 `prisma studio` 를 브라우저로 열 수 없습니다. **처음 배포하는 경우** 로그인해야 `User` 행이 생기므로, 5단계를 먼저 하고 로그인한 뒤 이 단계를 하고 5단계를 한 번 더 합니다.
+5. **앱 기동과 확인**
+   ```bash
+   sudo docker compose up -d --build app
+   ```
+   로그인한 브라우저에서 글쓰기를 한 번 해 보세요(쓰기 요청의 출처 검사가 역방향 프록시 뒤에서도 정상인지 확인). 운영자로 지정했다면 `/admin/cases` 가 403 이 아닌지도 봅니다. `.env` 만 고치고 `up -d --build` 를 하지 않으면 컨테이너에 값이 전달되지 않습니다.
+
+---
+
 ## 백업과 복구 (SQLite)
 
 데이터는 한 파일이라 복사만 하면 됩니다. 안전하게 하려면 앱을 잠깐 멈추고 복사하세요.
