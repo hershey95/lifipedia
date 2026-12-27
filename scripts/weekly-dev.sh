@@ -26,7 +26,7 @@ MODEL=sonnet
 COMMON="저장소 규칙: docs/reviews/RELAY.md, docs/design/ROADMAP.md, docs/design/PROGRESS.md 를 먼저 읽는다. 사용자 승인을 기다리지 말고 판단·조치하되, 막히면 멈추고 보고서에 사유를 적는다. 금지: push, rm, DB 파일(prisma/*.db) 수정, .env·secrets 수정, scripts/·launchd 수정, 스키마의 파괴적 변경(컬럼·테이블 삭제). 범위 밖 파일을 건드리지 않는다. 오늘 결과는 docs/reviews/daily/$DATE-dev.md 에 '한 일 / 못 한 일 / 사용자 결정 필요'로 적는다. 커밋 메시지 끝에 'Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>' 를 붙인다."
 case $DOW in
   1|2|3|4)
-    TASK="구현일. PROGRESS.md 에서 첫 [ ] 항목부터 최대 2개를 구현한다. 항목마다: 테스트 먼저(또는 함께), npx tsc --noEmit, npx vitest run, npm run build 를 직접 돌려 통과를 확인한 뒤 커밋하고 PROGRESS.md 의 해당 줄을 [x] (커밋 해시)로 바꾼다. 보안·권한 로직은 docs/agents/security-reviewer.md, 화면은 docs/agents/ux-reviewer.md 관점으로 스스로 한 번 검토해 지적을 반영하고 보고서에 남긴다. 해당 주 항목이 모두 끝났으면 BACKLOG.md 의 상위 항목을 집는다." ;;
+    TASK="구현일. PROGRESS.md 에서 첫 [ ] 항목부터 최대 2개를 구현한다. 항목마다: 테스트 먼저(또는 함께), npx tsc --noEmit, npx vitest run, npm run build 를 직접 돌려 통과를 확인한 뒤 커밋하고 PROGRESS.md 의 해당 줄을 [x] (커밋 해시)로 바꾼다. 보안·권한 로직은 docs/agents/security-reviewer.md, 화면은 docs/agents/ux-reviewer.md 관점으로 스스로 한 번 검토해 지적을 반영하고 보고서에 남긴다. 해당 주 항목이 모두 끝났으면 BACKLOG.md 의 상위 항목을 집는다. 레퍼런스 대조(필수): 구현하는 기능마다 docs/design/ref-backend.md·ref-frontend.md·ref-security.md·ref-design-system.md 의 해당 절을 먼저 읽고, 레퍼런스와 어긋나는 점(권한·한도·에러 경로·빈 값·동시성·화면 상태)을 찾아 같은 커밋에서 고치고 테스트로 고정한다. 못 고친 어긋남은 BACKLOG.md 에 파일:줄 근거와 함께 올린다. 안티 리뷰(docs/reviews/inbox/claude/*-gemini-on-claude.md 최신)의 미반영 지적이 있으면 수용/거절 판단을 적고 수용분을 먼저 반영한다." ;;
   5) TASK="회고일. 이번 주(W$WEEK) 계획 대비 실적을 git log 와 PROGRESS.md 로 대조해 docs/reviews/retro/2026-W$WEEK-retro.md 를 쓴다: 계획/실적 표, 계획과 달라진 판단과 이유, 반복된 실패, 다음 주 조정안. 코드는 수정하지 않는다." ;;
   6) TASK="격차 분석일. 현재 코드와 ROADMAP/ref-*.md 의 목표를 대조해 빠진 것·부채를 찾아 BACKLOG.md 를 갱신한다(우선순위·규모 포함, 근거 파일:줄). 코드는 수정하지 않는다." ;;
   7) TASK="설계일. 다음 주(W$((WEEK+1)))의 설계서 docs/design/2026-W$((WEEK+1))-<주제>.md 를 쓴다: 작업별 데이터 모델·API·화면·테스트·위험, 순서와 의존성. ROADMAP.md 해당 주 표가 기준이며, 바꾸면 이유를 적는다. PROGRESS.md 에 다음 주 섹션을 옮겨 적는다. 코드는 수정하지 않는다."; MODEL=opus ;;
@@ -47,7 +47,13 @@ perl -e 'alarm shift; exec @ARGV' 10800 claude -p "$COMMON $TASK" \
     "Bash(npm run:*)" "Bash(npm test:*)" "Bash(npx tsc:*)" "Bash(npx vitest:*)" "Bash(npx prisma generate:*)" "Bash(npx prisma validate:*)" \
     "Bash(git add:*)" "Bash(git commit:*)" "Bash(git status:*)" "Bash(git diff:*)" "Bash(git log:*)" "Bash(ls:*)" "Bash(cat:*)" "Bash(grep:*)" "Bash(head:*)" "Bash(tail:*)" "Bash(wc:*)" "Bash(curl:*)" "Bash(python3 scripts/collect-facts.py:*)" \
   --disallowedTools "Bash(git push:*)" "Bash(git reset:*)" "Bash(git checkout:*)" "Bash(rm:*)" "Edit(scripts/**)" "Edit(prisma/*.db)" "Edit(.env*)" >> "$LOG" 2>&1
-log "claude exit=$?"
+RC=$?
+log "claude exit=$RC"
+if [ "$RC" != 0 ]; then # 2026-12-22~27 로그인 만료로 6일간 조용히 실패했다. 실패는 눈에 띄게 남기고 알림을 보낸다
+  log "경고: 개발 세션 실패(로그인 만료 가능성: 대화형에서 /login). 최근 출력: $(tail -n 3 "$LOG" | tr '\n' ' ' | cut -c1-300)"
+  echo "$DATE claude exit=$RC (로그인 확인)" > "$WORK/docs/reviews/daily/$DATE-dev-FAILED.md"
+  osascript -e 'display notification "Lifipedia 무인 개발 세션 실패: claude /login 확인" with title "Lifipedia"' >/dev/null 2>&1
+fi
 rm -f "/tmp/lifipedia-dev-$DATE.db"; unset DATABASE_URL
 if [ "$DOW" = 7 ]; then # 일요일: 방금 쓴(고친) 다음 주 설계서를 기억 없는 검토자들(EGM Goldfish)에게 맡긴다. 실패해도 나머지 흐름은 계속한다
   EGMDOC=$(ls -t docs/design/2026-W$((WEEK+1))-*.md 2>/dev/null | head -1)
