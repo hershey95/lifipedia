@@ -165,12 +165,12 @@
 - [x] (901b907, tsc·vitest 573·build 통과. N1 만: compose·테스트·`DEPLOY_NAS.md` 초안. 3·4단계 명령은 NAS 미실행, 아래 N2 줄) N 배포 경로 (무인 가능): `docker-compose.yml` `app.environment` 에 `ADMIN_USER_IDS` 전달 + `DEPLOY_NAS.md` "업데이트할 때" 절(백업 → `up --build migrate` → `Item.sources=''` 정리 → 운영자 지정 → `up -d --build app` → 글쓰기 1회·`/admin/cases` 확인) + `tests/compose-env.test.ts`(src 의 `process.env` 키가 compose 에 다 있는지) (2.1) — 월 칸 1
 - [~] **N2 대화형·사람**(12-21 EGM 응답으로 N 을 나눔): NAS 에서 `DEPLOY_NAS.md` "업데이트할 때" 3·4단계 실행 확인(`[확인 필요]` 표시 제거, `User.id` 보는 방법 확정) + `.env.docker.example`·`.env.example` 에 `ADMIN_USER_IDS=` 줄
 - [x] (a97eef0, tsc·vitest 573·build 통과, 육안 미확인. 링크는 모두 `<a>`) L 라이선스 고지 (무인 가능): 푸터를 `SiteFooter.tsx` 로 옮기고 "문서 본문은 CC BY-SA 4.0, 데이터는 CC BY 4.0" 한 줄 + `rel="license"` 링크 + `tests/site-footer.test.ts`(`renderToStaticMarkup`) (2.2) — 월 칸 2
-- [ ] M 모바일 메뉴 (무인 가능): `MobileNav.tsx`(훅 없음, `<details>` `md:hidden`, `<form action="/search">` `name="q"`, 링크 4개) + `Header.tsx` 에 끼우기 + `tests/mobile-nav.test.ts` (2.3) — 화 칸 1
-- [ ] R 검색 제한 (무인 가능): `search-limit.ts`(`createIpLimiter` 분당 30, `clientIp` 공용) → `api/search` 429 · `/search` 페이지 안내 문장 · `api/views` 가 `clientIp` 사용 + `remaining-routes.test.ts` 31번째 429 (2.4) — 화 칸 2
-- [ ] J 작은 것 (무인 가능, R 뒤): `src` 의 "테마" 주석 16건 → GLOSSARY 용어, `abuse.ts:21` "시간당"→"하루", 끝에 `테마` grep 0건 (2.5) — 수 칸 1
-- [ ] P 처리방침 수집 항목 초안 (무인 가능, 문서만): `docs/legal/privacy-draft.md`(수집 항목·보관 기간·제3자·쿠키, 파일:줄 근거, 빈칸 4곳 표시, "법률 검토 전") + `docs/README.md` 한 줄. 화면은 만들지 않는다 (2.6) — 수 칸 2
-- [ ] A① 12-20 수용분 (무인 가능, 테스트 먼저): `snapshot.ts` `force=1` 구조화 로그(`force` 분기에서 기존 행 `count` 를 따로) + `snapshot-guard.test.ts` `console.info` spy (2.7 1) — 목 칸 1
-- [ ] A② 12-20 수용분 (무인 가능): `loading-skeleton.test.ts` 를 `renderToStaticMarkup(Loading())` 로, 검사 내용은 그대로 (2.7 2) — 목 칸 2
+- [x] (8bd3750, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) M 모바일 메뉴 (무인 가능): `MobileNav.tsx`(훅 없음, `<details>` `md:hidden`, `<form action="/search">` `name="q"`, 링크 4개) + `Header.tsx` 에 끼우기 + `tests/mobile-nav.test.ts` (2.3) — 화 칸 1
+- [x] (8bd3750, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) R 검색 제한 (무인 가능): `search-limit.ts`(`createIpLimiter` 분당 30, `clientIp` 공용) → `api/search` 429 · `/search` 페이지 안내 문장 · `api/views` 가 `clientIp` 사용 + `remaining-routes.test.ts` 31번째 429 (2.4) — 화 칸 2
+- [x] (4c2105b, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) J 작은 것 (무인 가능, R 뒤): `src` 의 "테마" 주석 16건 → GLOSSARY 용어, `abuse.ts:21` "시간당"→"하루", 끝에 `테마` grep 0건 (2.5) — 수 칸 1
+- [x] ((이 커밋), tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) P 처리방침 수집 항목 초안 (무인 가능, 문서만): `docs/legal/privacy-draft.md`(수집 항목·보관 기간·제3자·쿠키, 파일:줄 근거, 빈칸 4곳 표시, "법률 검토 전") + `docs/README.md` 한 줄. 화면은 만들지 않는다 (2.6) — 수 칸 2
+- [x] (4c2105b, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) A① 12-20 수용분 (무인 가능, 테스트 먼저): `snapshot.ts` `force=1` 구조화 로그(`force` 분기에서 기존 행 `count` 를 따로) + `snapshot-guard.test.ts` `console.info` spy (2.7 1) — 목 칸 1
+- [x] (4c2105b, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) A② 12-20 수용분 (무인 가능): `loading-skeleton.test.ts` 를 `renderToStaticMarkup(Loading())` 로, 검사 내용은 그대로 (2.7 2) — 목 칸 2
 - [ ] 회고 `reviews/retro/2026-W53-retro.md` — 금 12-25 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 넘침 줄로)
 - [~] 넘침: A③ 스냅샷 `fill=1` 누락 쌍만 채우기(낮음, 2.7 3) → 사용자 결정이 오면 아래 "결정 뒤" 줄. 위 칸이 다 끝나면 `[ ]` 로 바꾼다
 - [~] **대화형만**: `.env.docker.example`·`.env.example` 에 `ADMIN_USER_IDS=` 줄(없으면) · N 의 `sources=''` 확인 명령을 NAS 에서 한 번 실행해 문구 확정 · 콘텐츠 기준 한 줄(KC·직구 경고와 '먼저 볼 3가지' 관계, 회고 4.6) · W52 "대화형만" 줄의 남은 것(`import-taxonomy.ts`, `check-content.ts` 교차링크, RELAY 상태 동기화 문구)
