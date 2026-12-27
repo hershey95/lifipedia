@@ -127,9 +127,9 @@ GUI로만 하고 싶다면 Container Manager → 프로젝트 → lifipedia 화�
    sudo docker compose up --build migrate
    ```
    데이터가 지워지는 변경이면 여기서 멈춥니다. 그때는 아래 "문제 해결"을 보세요.
-3. **`Item.sources` 빈 문자열 정리** — 2026-12-10 이전에 `db push` 를 한 DB 에서만 필요합니다(새 DB 는 건너뜀). 여러 번 실행해도 됩니다. `app` 보다 먼저 해야 문서 화면이 오류(P2023)로 죽는 구간이 없습니다. 종료 코드 0 이면 성공입니다. `[확인 필요]`
+3. **`Item.sources` 빈 문자열 정리** — 2026-12-10 이전에 `db push` 를 한 DB 에서만 필요합니다(새 DB 는 건너뜀). 여러 번 실행해도 됩니다. `app` 보다 먼저 해야 문서 화면이 오류(P2023)로 죽는 구간이 없습니다. 종료 코드 0 이면 성공입니다. 끝의 `chown` 은 필수입니다: `run` 은 `docker-compose.yml` 의 기본 명령(소유권 정리 포함)을 덮어쓰고 root 로 돌아서, 빼면 root 소유 파일이 생겨 5단계에서 앱(uid 1001)이 DB 에 쓰지 못합니다. `[확인 필요]`
    ```bash
-   sudo docker compose run --rm migrate sh -c "echo \"update Item set sources='[]' where sources='';\" | npx prisma db execute --stdin --schema prisma/schema.prisma"
+   sudo docker compose run --rm migrate sh -c "echo \"update Item set sources='[]' where sources='';\" | npx prisma db execute --stdin --schema prisma/schema.prisma && chown -R 1001:1001 /data"
    ```
 4. **운영자 지정** — `.env` 에 `ADMIN_USER_IDS=<내 User.id>` 를 넣습니다(쉼표로 여럿). 내 `User.id` 를 보는 방법은 NAS 에서 확정되지 않았습니다. `[확인 필요]` `migrate` 컨테이너는 포트가 없어 `prisma studio` 를 브라우저로 열 수 없습니다. **처음 배포하는 경우** 로그인해야 `User` 행이 생기므로, 5단계를 먼저 하고 로그인한 뒤 이 단계를 하고 5단계를 한 번 더 합니다.
 5. **앱 기동과 확인**
