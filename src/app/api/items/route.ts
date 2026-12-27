@@ -66,7 +66,7 @@ export async function POST(request: Request) {
       select: { slug: true, priceKrw: true },
     });
 
-    // 가격대 태깅 검증: 같은 테마의 가격 분포와 크게 어긋나면 한 번 되묻는다.
+    // 가격대 태깅 검증: 같은 소분류의 가격 분포와 크게 어긋나면 한 번 되묻는다.
     if (body.priceKrw !== undefined && !body.confirmTier) {
       const peers = siblings.map((s) => s.priceKrw).filter((p): p is number => p !== null);
       const check = validateTierAgainstPeers(body.priceKrw, body.tier, peers);

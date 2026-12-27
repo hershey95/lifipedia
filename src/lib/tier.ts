@@ -21,7 +21,7 @@ export function tierFromSlug(slug: string): Tier | null {
 
 /**
  * 유저가 입력한 가격이 선택한 가격대와 크게 어긋나는지 검증한다.
- * 테마마다 절대 금액 기준이 다르므로(캠핑 vs 0세 인생템), 같은 테마 안의
+ * 소분류마다 절대 금액 기준이 다르므로(캠핑 vs 0세 인생템), 같은 소분류 안의
  * 기존 항목 가격 분포를 기준으로 상대 판정한다. 기준 삼을 표본이 적으면 통과시킨다.
  */
 export function validateTierAgainstPeers(

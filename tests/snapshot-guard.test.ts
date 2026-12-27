@@ -35,6 +35,14 @@ describe('generateSnapshots 과거 기간 가드', () => {
     expect(r.skipped).toBe(false);
     expect(db.rankingSnapshot.upsert).toHaveBeenCalled();
   });
+  it('끝난 기간을 force 로 덮어쓰면 기존 행 수를 구조화 로그로 남긴다', async () => {
+    db.rankingSnapshot.count.mockResolvedValue(3);
+    const info = vi.spyOn(console, 'info').mockImplementation(() => {});
+    await generateSnapshots({ periodType: 'MONTHLY', periodKey: '2020-01', force: true });
+    expect(info).toHaveBeenCalledWith(expect.stringContaining('"event":"snapshot.force_overwrite"'));
+    expect(info.mock.calls[0][0]).toContain('"existing":3');
+    info.mockRestore();
+  });
   it('끝난 기간이어도 행이 없으면 만든다', async () => {
     db.rankingSnapshot.count.mockResolvedValue(0);
     const r = await generateSnapshots({ periodType: 'YEARLY', periodKey: '2020' });

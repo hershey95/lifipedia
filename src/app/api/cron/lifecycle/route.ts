@@ -8,9 +8,9 @@ import { THEME_LIFECYCLE, promotionThreshold } from '@/lib/theme-lifecycle';
 export const dynamic = 'force-dynamic';
 
 /**
- * 테마 생애주기 정리 배치.
- *  - 임계치를 넘겼는데 아직 PROPOSED 인 테마를 승격한다(팔로우 시 승격이 누락된 경우 대비).
- *  - 장기간 활동 없는 ACTIVE 테마를 휴면 처리한다.
+ * 상황 갤러리 생애주기 정리 배치.
+ *  - 임계치를 넘겼는데 아직 PROPOSED 인 상황 갤러리를 승격한다(팔로우 시 승격이 누락된 경우 대비).
+ *  - 장기간 활동 없는 ACTIVE 상황 갤러리를 휴면 처리한다.
  * 어느 쪽도 콘텐츠 판단이 아니라 활동량만 본다.
  */
 async function run(request: Request) {

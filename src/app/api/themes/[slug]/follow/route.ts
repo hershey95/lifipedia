@@ -6,7 +6,7 @@ import { shouldPromote, promotionProgress, promotionThreshold } from '@/lib/them
 export const dynamic = 'force-dynamic';
 
 /**
- * 팔로우/언팔로우. 팔로워가 임계치에 도달하는 순간 테마는 자동으로 정식 승격된다.
+ * 팔로우/언팔로우. 팔로워가 임계치에 도달하는 순간 상황 갤러리는 자동으로 정식 승격된다.
  * 운영자 승인 단계는 없다.
  */
 export async function POST(_request: Request, ctx: { params: Promise<{ slug: string }> }) {

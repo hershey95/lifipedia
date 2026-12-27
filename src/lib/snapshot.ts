@@ -47,7 +47,7 @@ export type SnapshotReport = {
 };
 
 /**
- * 기간 전체에 대해 모든 ACTIVE 테마 x 가격대의 상위 topN 을 기록한다.
+ * 기간 전체에 대해 모든 ACTIVE 상황 갤러리 x 가격대의 상위 topN 을 기록한다.
  * 이미 끝난 기간에 행이 있으면 force 없이는 건너뛴다(과거 순위 재현 원칙).
  */
 export async function generateSnapshots(params: {
@@ -60,6 +60,13 @@ export async function generateSnapshots(params: {
   const { from, until } =
     params.periodType === 'MONTHLY' ? monthRange(params.periodKey) : yearRange(params.periodKey);
 
+  if (params.force && until.getTime() <= Date.now()) {
+    // 과거 순위를 덮어쓰는 드문 작업이라 기존 행 수를 로그로 남긴다(복구·감사용)
+    const existing = await prisma.rankingSnapshot.count({
+      where: { periodType: params.periodType, periodKey: params.periodKey },
+    });
+    console.info(JSON.stringify({ event: 'snapshot.force_overwrite', periodType: params.periodType, periodKey: params.periodKey, existing }));
+  }
   if (!params.force && until.getTime() <= Date.now()) {
     const existing = await prisma.rankingSnapshot.count({
       where: { periodType: params.periodType, periodKey: params.periodKey },

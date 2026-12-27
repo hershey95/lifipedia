@@ -10,7 +10,7 @@ const query = z.object({
   take: z.coerce.number().int().min(1).max(30).default(10),
 });
 
-/** 테마명 + 제품명 통합 검색. */
+/** 상황 갤러리명 + 문서명 통합 검색. */
 export async function GET(request: Request) {
   try {
     if (!allowSearch(request.headers)) return fail(429, '검색 요청이 너무 잦습니다. 잠시 뒤 다시 시도해 주세요.');

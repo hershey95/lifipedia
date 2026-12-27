@@ -18,10 +18,10 @@ export const ABUSE_LIMITS = {
   COMMENT_VOTES_PER_HOUR: 120,
   /** 하루 신고 상한 */
   REPORTS_PER_DAY: 20,
-  /** 시간당 테마 제안 상한 */
+  /** 하루 상황 갤러리 제안 상한 */
   THEME_PROPOSALS_PER_DAY: 3,
   /**
-   * 한 유저가 짧은 시간에 같은 테마의 항목들에 몰아서 투표하면
+   * 한 유저가 짧은 시간에 같은 상황 갤러리의 문서들에 몰아서 투표하면
    * 조작 가능성으로 표시한다(차단이 아니라 검토 큐 적재용).
    */
   BURST_WINDOW_MINUTES: 5,

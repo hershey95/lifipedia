@@ -43,7 +43,7 @@ export type RankedEntry = {
 };
 
 /**
- * 한 테마 x 가격대의 현재 순위.
+ * 한 소분류 x 가격대의 현재 순위.
  * 기간을 주면 그 기간에 들어온 표만으로 계산한다(스냅샷용).
  */
 export async function rankTier(params: {

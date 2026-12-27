@@ -46,7 +46,7 @@ const createBody = z.object({
   description: z.string().trim().max(500).optional(),
 });
 
-/** 누구나 테마를 제안할 수 있다. 승격은 팔로워 수가 결정한다. */
+/** 누구나 상황 갤러리를 제안할 수 있다. 승격은 팔로워 수가 결정한다. */
 export async function POST(request: Request) {
   try {
     const user = await currentUser();
