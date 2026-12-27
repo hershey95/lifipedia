@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
-import { ok, handleError } from '@/lib/api';
+import { ok, fail, handleError } from '@/lib/api';
+import { allowSearch } from '@/lib/search-limit';
 
 export const dynamic = 'force-dynamic';
 
@@ -12,6 +13,7 @@ const query = z.object({
 /** 테마명 + 제품명 통합 검색. */
 export async function GET(request: Request) {
   try {
+    if (!allowSearch(request.headers)) return fail(429, '검색 요청이 너무 잦습니다. 잠시 뒤 다시 시도해 주세요.');
     const { q, take } = query.parse(Object.fromEntries(new URL(request.url).searchParams));
     const contains = { contains: q };
 

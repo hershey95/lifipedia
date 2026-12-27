@@ -85,3 +85,14 @@ describe('themes 생성', () => {
     expect((await call({ name: 'a' })).status).toBe(400);
   });
 });
+
+describe('search 요청 제한', () => {
+  it('같은 x-forwarded-for 의 61번째 호출은 429, 다른 IP 는 200, 헤더 없는 요청은 계속 200', async () => {
+    const req = (ip?: string) =>
+      search(new Request('http://x/api/search?q=랜턴', { headers: ip ? { 'x-forwarded-for': ip } : {} }));
+    for (let i = 0; i < 60; i++) expect((await req('198.51.100.9')).status).toBe(200);
+    expect((await req('198.51.100.9')).status).toBe(429);
+    expect((await req('198.51.100.10')).status).toBe(200);
+    for (let i = 0; i < 65; i++) expect((await req()).status).toBe(200);
+  });
+});

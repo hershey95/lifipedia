@@ -1,6 +1,8 @@
 import Link from 'next/link';
+import { headers } from 'next/headers';
 import type { Metadata } from 'next';
 import { prisma } from '@/lib/db';
+import { allowSearch } from '@/lib/search-limit';
 import { itemNameExists } from '@/lib/wikilinks';
 import { TierBadge } from '@/components/TierBadge';
 import type { Tier } from '@/lib/tier';
@@ -18,6 +20,10 @@ export default async function SearchPage({
 
   if (!query) {
     return <p className="card text-sm text-fg-muted">검색어를 입력해 주세요.</p>;
+  }
+
+  if (!allowSearch(await headers())) {
+    return <p role="status" className="card text-sm">검색 요청이 너무 잦습니다. 잠시 뒤 다시 시도해 주세요.</p>;
   }
 
   const contains = { contains: query };

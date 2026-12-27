@@ -1,0 +1,23 @@
+import { describe, expect, it, vi } from 'vitest';
+import { createElement } from 'react';
+import { renderToStaticMarkup } from 'react-dom/server';
+
+vi.mock('next/navigation', () => ({ usePathname: () => '/' }));
+const { MobileNav } = await import('@/components/MobileNav');
+const html = renderToStaticMarkup(createElement(MobileNav));
+
+describe('MobileNav', () => {
+  it('lg 미만에서만 보이는 details 메뉴다', () => {
+    expect(html).toContain('<details');
+    expect(html).toContain('lg:hidden');
+    expect(html).toContain('aria-label="메뉴 열기"');
+  });
+  it('JS 없이 동작하는 검색 폼(action=/search, name=q)이 있고 sm 이상에서는 숨긴다', () => {
+    expect(html).toContain('action="/search"');
+    expect(html).toContain('name="q"');
+    expect(html).toContain('sm:hidden');
+  });
+  it('링크 4개', () => {
+    for (const href of ['/recent', '/contribute', '/how-ranking-works', '/themes/new']) expect(html).toContain(`href="${href}"`);
+  });
+});

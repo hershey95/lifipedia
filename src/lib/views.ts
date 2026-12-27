@@ -25,7 +25,7 @@ export function markHash(vid: string, day: string, targetType: ViewTargetType, t
 }
 
 /** IP 별 분당 한도. ponytail: 프로세스 메모리라 인스턴스가 늘면 인스턴스마다 따로 센다. 그때 DB 카운트로 */
-export function createIpLimiter(limit: number, windowMs: number) {
+export function createIpLimiter(limit: number, windowMs: number, maxEntries = 10_000) {
   const hits = new Map<string, number[]>();
   let lastSweep = -Infinity;
   const allow = (ip: string, now: number = Date.now()): boolean => {
@@ -35,6 +35,8 @@ export function createIpLimiter(limit: number, windowMs: number) {
       for (const [k, ts] of hits) if (ts.every((t) => now - t >= windowMs)) hits.delete(k);
     }
     const recent = (hits.get(ip) ?? []).filter((t) => now - t < windowMs);
+    // 키 수 상한: 한 창 안에 위조 IP 가 쏟아져도 메모리가 자라지 않게 가장 오래된 키(Map 삽입 순서)부터 버린다
+    if (!hits.has(ip) && hits.size >= maxEntries) hits.delete(hits.keys().next().value as string);
     if (recent.length >= limit) {
       hits.set(ip, recent);
       return false;

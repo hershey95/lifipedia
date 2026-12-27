@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { useState } from 'react';
 import { AuthButton } from './AuthButton';
+import { MobileNav } from './MobileNav';
 
 export function Header({ unreadCount = 0 }: { unreadCount?: number }) {
   const router = useRouter();
@@ -62,6 +63,7 @@ export function Header({ unreadCount = 0 }: { unreadCount?: number }) {
           <Link href="/how-ranking-works" className="nav-link hidden md:inline-flex no-underline">
             순위 산정 방식
           </Link>
+          <MobileNav />
           <AuthButton />
         </div>
       </div>
