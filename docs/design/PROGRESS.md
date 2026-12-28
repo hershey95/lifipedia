@@ -171,7 +171,7 @@
 - [x] ((이 커밋), tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) P 처리방침 수집 항목 초안 (무인 가능, 문서만): `docs/legal/privacy-draft.md`(수집 항목·보관 기간·제3자·쿠키, 파일:줄 근거, 빈칸 4곳 표시, "법률 검토 전") + `docs/README.md` 한 줄. 화면은 만들지 않는다 (2.6) — 수 칸 2
 - [x] (4c2105b, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) A① 12-20 수용분 (무인 가능, 테스트 먼저): `snapshot.ts` `force=1` 구조화 로그(`force` 분기에서 기존 행 `count` 를 따로) + `snapshot-guard.test.ts` `console.info` spy (2.7 1) — 목 칸 1
 - [x] (4c2105b, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) A② 12-20 수용분 (무인 가능): `loading-skeleton.test.ts` 를 `renderToStaticMarkup(Loading())` 로, 검사 내용은 그대로 (2.7 2) — 목 칸 2
-- [ ] 회고 `reviews/retro/2026-W53-retro.md` — 금 12-25 (금요일 회고 세션만 집는다. 구현 세션은 건너뛰고 넘침 줄로)
+- [x] (12-29 대화형, 12-25 회고 세션 실패로 늦게 씀) 회고 `reviews/retro/2026-W53-retro.md`
 - [x] (1809020, tsc·vitest 585·build 통과, 육안 미확인, 12-28 무인 세션) BACKLOG P2 `clientIp` 공용 헬퍼(`views.ts`): `api/views`·`search-limit` 의 IP 읽기 규칙 한 곳. 없을 때 처리(조회 'unknown' 공용 키 / 검색 건너뜀)는 호출 쪽 유지
 - [~] 넘침: A③ 스냅샷 `fill=1` 누락 쌍만 채우기(낮음, 2.7 3) → 사용자 결정이 오면 아래 "결정 뒤" 줄. 위 칸이 다 끝나면 `[ ]` 로 바꾼다
 - [~] **대화형만**: `.env.docker.example`·`.env.example` 에 `ADMIN_USER_IDS=` 줄(없으면) · N 의 `sources=''` 확인 명령을 NAS 에서 한 번 실행해 문구 확정 · 콘텐츠 기준 한 줄(KC·직구 경고와 '먼저 볼 3가지' 관계, 회고 4.6) · W52 "대화형만" 줄의 남은 것(`import-taxonomy.ts`, `check-content.ts` 교차링크, RELAY 상태 동기화 문구)
