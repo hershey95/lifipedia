@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { prisma } from '@/lib/db';
 import { ok, fail, handleError } from '@/lib/api';
-import { VIEW_RULES, VIEW_TARGETS, createIpLimiter, isBotUa, markHash, viewDay } from '@/lib/views';
+import { VIEW_RULES, VIEW_TARGETS, clientIp, createIpLimiter, isBotUa, markHash, viewDay } from '@/lib/views';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +13,7 @@ const allow = createIpLimiter(VIEW_RULES.IP_LIMIT_PER_MINUTE, 60_000);
 export async function POST(request: Request) {
   try {
     const { targetType, targetId } = bodySchema.parse(await request.json());
-    const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+    const ip = clientIp(request.headers) ?? 'unknown';
     if (isBotUa(request.headers.get('user-agent'))) return ok({ counted: false }, { status: 202 });
     if (!allow(ip)) return fail(429, '요청이 너무 잦습니다.');
 

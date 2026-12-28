@@ -1,8 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import { allowSearch, SEARCH_IP_LIMIT_PER_MINUTE } from '@/lib/search-limit';
-import { createIpLimiter } from '@/lib/views';
+import { clientIp, createIpLimiter } from '@/lib/views';
 
 const h = (ip?: string) => new Headers(ip ? { 'x-forwarded-for': ip } : {});
+
+describe('clientIp', () => {
+  it('x-forwarded-for 의 첫 값을 공백 없이 돌려준다', () => {
+    expect(clientIp(h(' 203.0.113.7 , 10.0.0.1'))).toBe('203.0.113.7');
+  });
+  it('헤더가 없거나 비어 있으면 null(호출 쪽이 건너뛸지 공용 키를 쓸지 정한다)', () => {
+    expect(clientIp(h())).toBeNull();
+    expect(clientIp(h(' , 10.0.0.1'))).toBeNull();
+  });
+});
 
 describe('allowSearch', () => {
   it('같은 IP 는 분당 한도 뒤부터 막고 다른 IP 는 통과한다', () => {

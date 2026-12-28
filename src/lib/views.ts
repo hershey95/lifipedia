@@ -24,6 +24,14 @@ export function markHash(vid: string, day: string, targetType: ViewTargetType, t
   return createHash('sha256').update([vid, day, targetType, targetId].join('\u0000')).digest('hex');
 }
 
+/**
+ * 클라이언트 IP 를 읽는 규칙은 여기 한 곳이다. 없으면 null: 조회는 'unknown' 공용 키로 세고, 검색은 한도를 건너뛴다.
+ * ponytail: x-forwarded-for 는 위조할 수 있다. 신뢰 프록시가 덮어쓰는 헤더 우선은 배포 방식 확정 뒤(BACKLOG).
+ */
+export function clientIp(headers: Headers): string | null {
+  return headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null;
+}
+
 /** IP 별 분당 한도. ponytail: 프로세스 메모리라 인스턴스가 늘면 인스턴스마다 따로 센다. 그때 DB 카운트로 */
 export function createIpLimiter(limit: number, windowMs: number, maxEntries = 10_000) {
   const hits = new Map<string, number[]>();
