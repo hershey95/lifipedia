@@ -17,6 +17,10 @@ describe('MobileNav', () => {
     expect(html).toContain('name="q"');
     expect(html).toContain('sm:hidden');
   });
+  it('헤더에 이미 보이는 md 구간에서는 앞 3개 링크를 숨겨 중복을 피한다', () => {
+    for (const href of ['/recent', '/contribute', '/how-ranking-works']) expect(html).toMatch(new RegExp(`href="${href}"[^>]*md:hidden|md:hidden[^>]*href="${href}"`));
+    expect(html).not.toMatch(/href="\/themes\/new"[^>]*md:hidden|md:hidden[^>]*href="\/themes\/new"/);
+  });
   it('링크 4개', () => {
     for (const href of ['/recent', '/contribute', '/how-ranking-works', '/themes/new']) expect(html).toContain(`href="${href}"`);
   });

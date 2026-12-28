@@ -301,3 +301,9 @@ W50 순서는 유지하고 끼워 넣기만 한다.
 - 가격 재확인 주기(예: 주 1회)와 다나와 약관 확인 — P1·S
 - 자동 실행 전용 Antigravity 대화 분리 (사용자 채팅과 `ai` 응답 섞임 방지) — P2·S
 - `tools/ai-cli` 브랜치 보존, `content:verify` 통합(선택) — P2·S
+
+## 12-28 안티 리뷰에서 올린 것 (대화형 Claude)
+- P2 `api/views/route.ts:16` 과 `search-limit.ts` 가 클라이언트 IP 읽는 규칙을 따로 갖는다. `clientIp` 공용 헬퍼로 통합(규칙은 한 곳). 위조 가능한 `x-forwarded-for` 대신 신뢰 프록시가 덮어쓰는 헤더 우선은 배포 방식 확정 뒤.
+- P2 `/search` 한도 초과가 HTTP 200 이다(서버 컴포넌트라 상태 코드를 못 바꿈). 크롤러·모니터링 구분이 필요하면 route handler 로 분리.
+- P2 계정 탈퇴·삭제 기능 없음(`docs/legal/privacy-draft.md` 5절), `Account` OAuth 토큰 최소 저장 검토.
+- P3 `MobileNav` `useEffect` 닫힘·바깥 클릭·Esc 는 DOM 이벤트 테스트가 없다(정적 마크업만 검사).

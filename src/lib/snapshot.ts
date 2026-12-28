@@ -60,18 +60,14 @@ export async function generateSnapshots(params: {
   const { from, until } =
     params.periodType === 'MONTHLY' ? monthRange(params.periodKey) : yearRange(params.periodKey);
 
-  if (params.force && until.getTime() <= Date.now()) {
-    // 과거 순위를 덮어쓰는 드문 작업이라 기존 행 수를 로그로 남긴다(복구·감사용)
+  if (until.getTime() <= Date.now()) {
     const existing = await prisma.rankingSnapshot.count({
       where: { periodType: params.periodType, periodKey: params.periodKey },
     });
-    console.info(JSON.stringify({ event: 'snapshot.force_overwrite', periodType: params.periodType, periodKey: params.periodKey, existing }));
-  }
-  if (!params.force && until.getTime() <= Date.now()) {
-    const existing = await prisma.rankingSnapshot.count({
-      where: { periodType: params.periodType, periodKey: params.periodKey },
-    });
-    if (existing > 0) {
+    if (params.force) {
+      // 과거 순위를 덮어쓰는 드문 작업이라 기존 행 수를 로그로 남긴다(복구·감사용)
+      console.info(JSON.stringify({ event: 'snapshot.force_overwrite', periodType: params.periodType, periodKey: params.periodKey, existing }));
+    } else if (existing > 0) {
       return { periodType: params.periodType, periodKey: params.periodKey, themesProcessed: 0, rowsWritten: 0, provisionalTiers: 0, skipped: true };
     }
   }

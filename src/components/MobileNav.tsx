@@ -4,11 +4,12 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useRef } from 'react';
 
+// 헤더에 이미 보이는 구간에서는 숨겨 중복을 피한다: 앞 3개는 md 이상, 상황 갤러리 만들기는 lg 이상에서 헤더에 있다
 const LINKS = [
-  { href: '/recent', label: '최근 변경' },
-  { href: '/contribute', label: '기여할 거리' },
-  { href: '/how-ranking-works', label: '순위 산정 방식' },
-  { href: '/themes/new', label: '상황 갤러리 만들기' },
+  { href: '/recent', label: '최근 변경', hide: 'md:hidden' },
+  { href: '/contribute', label: '기여할 거리', hide: 'md:hidden' },
+  { href: '/how-ranking-works', label: '순위 산정 방식', hide: 'md:hidden' },
+  { href: '/themes/new', label: '상황 갤러리 만들기', hide: '' },
 ];
 
 /** 1024px 미만 헤더 메뉴. 네이티브 details 라 JS 없이도 열리고, 이동하면 닫는다. */
@@ -18,6 +19,22 @@ export function MobileNav() {
   useEffect(() => {
     if (ref.current) ref.current.open = false;
   }, [pathname]);
+  // 바깥 클릭·Esc 로 닫는다
+  useEffect(() => {
+    const close = (e: Event) => {
+      const el = ref.current;
+      if (!el?.open) return;
+      if (e.type === 'keydown' && (e as KeyboardEvent).key !== 'Escape') return;
+      if (e.type === 'pointerdown' && el.contains(e.target as Node)) return;
+      el.open = false;
+    };
+    document.addEventListener('pointerdown', close);
+    document.addEventListener('keydown', close);
+    return () => {
+      document.removeEventListener('pointerdown', close);
+      document.removeEventListener('keydown', close);
+    };
+  }, []);
 
   return (
     <details ref={ref} className="relative lg:hidden">
@@ -35,7 +52,7 @@ export function MobileNav() {
           />
         </form>
         {LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className="nav-link no-underline">
+          <Link key={l.href} href={l.href} className={`nav-link no-underline ${l.hide}`}>
             {l.label}
           </Link>
         ))}

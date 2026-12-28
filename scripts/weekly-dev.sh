@@ -49,10 +49,11 @@ perl -e 'alarm shift; exec @ARGV' 10800 claude -p "$COMMON $TASK" \
   --disallowedTools "Bash(git push:*)" "Bash(git reset:*)" "Bash(git checkout:*)" "Bash(rm:*)" "Edit(scripts/**)" "Edit(prisma/*.db)" "Edit(.env*)" >> "$LOG" 2>&1
 RC=$?
 log "claude exit=$RC"
-if [ "$RC" != 0 ]; then # 2026-12-22~27 로그인 만료로 6일간 조용히 실패했다. 실패는 눈에 띄게 남기고 알림을 보낸다
-  log "경고: 개발 세션 실패(로그인 만료 가능성: 대화형에서 /login). 최근 출력: $(tail -n 3 "$LOG" | tr '\n' ' ' | cut -c1-300)"
-  echo "$DATE claude exit=$RC (로그인 확인)" > "$WORK/docs/reviews/daily/$DATE-dev-FAILED.md"
-  osascript -e 'display notification "Lifipedia 무인 개발 세션 실패: claude /login 확인" with title "Lifipedia"' >/dev/null 2>&1
+if [ "$RC" != 0 ]; then # 2026-12-22~27 로그인 만료로 6일간 조용히 실패했다. 실패는 눈에 띄게 남기고 게이트 없이 끝낸다
+  log "경고: 개발 세션 실패 exit=$RC (로그인 만료 가능성: 대화형에서 /login). 최근 출력: $(tail -n 3 "$LOG" | tr '\n' ' ' | cut -c1-300)"
+  echo "$DATE claude exit=$RC (로그인 확인)" >> "$HOME/.lifipedia-dev-FAILED" # 저장소 밖: 작업트리를 더럽히지 않고 reset 에도 안 지워진다
+  osascript -e 'display notification "Lifipedia 무인 개발 세션 실패: claude /login 확인" with title "Lifipedia"' >/dev/null 2>&1 # launchd 에서는 안 보일 수 있다
+  rm -f "/tmp/lifipedia-dev-$DATE.db"; exit 1
 fi
 rm -f "/tmp/lifipedia-dev-$DATE.db"; unset DATABASE_URL
 if [ "$DOW" = 7 ]; then # 일요일: 방금 쓴(고친) 다음 주 설계서를 기억 없는 검토자들(EGM Goldfish)에게 맡긴다. 실패해도 나머지 흐름은 계속한다

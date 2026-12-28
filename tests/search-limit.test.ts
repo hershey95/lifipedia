@@ -25,4 +25,12 @@ describe('createIpLimiter maxEntries', () => {
     expect(allow('a', now + 1)).toBe(true); // a 는 밀려나 새 키로 다시 센다
     expect(allow('d', now + 1)).toBe(false); // 최근 키는 유지된다
   });
+  it('한도에 걸려 차단 중인 키는 상한 퇴출 때 가장 늦게 밀려난다(위조 IP 로 차단을 풀 수 없다)', () => {
+    const allow = createIpLimiter(1, 60_000, 3);
+    const now = 1_000;
+    for (const ip of ['a', 'b', 'c']) allow(ip, now);
+    expect(allow('a', now + 1)).toBe(false); // a 차단, 최근 사용으로 뒤로 이동
+    allow('x', now + 2); // 새 키: 가장 오래된 b 가 밀려난다
+    expect(allow('a', now + 3)).toBe(false); // a 는 여전히 차단 중
+  });
 });

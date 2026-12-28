@@ -38,10 +38,12 @@ export function createIpLimiter(limit: number, windowMs: number, maxEntries = 10
     // 키 수 상한: 한 창 안에 위조 IP 가 쏟아져도 메모리가 자라지 않게 가장 오래된 키(Map 삽입 순서)부터 버린다
     if (!hits.has(ip) && hits.size >= maxEntries) hits.delete(hits.keys().next().value as string);
     if (recent.length >= limit) {
+      hits.delete(ip);
       hits.set(ip, recent);
       return false;
     }
     recent.push(now);
+    hits.delete(ip); // 삭제 후 재삽입: 최근에 쓰인 키가 Map 뒤로 가서 상한 퇴출 때 가장 늦게 밀려난다(차단 중인 키가 먼저 풀리지 않게)
     hits.set(ip, recent);
     return true;
   };
