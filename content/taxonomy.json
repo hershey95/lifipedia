@@ -155,7 +155,8 @@
           "children": [
             {
               "slug": "learning-note-tablets",
-              "name": "필기·학습용 태블릿"
+              "name": "필기·학습용 태블릿",
+              "description": "고를 때 먼저 볼 3가지: ① 스타일러스 펜 기본 포함·별매 여부와 호환 규격(전용 펜·S펜·Apple Pencil Pro/USB-C/1세대·호버) ② 화면 크기(10.9~13인치)·패널 반사(IPS·전면 라미네이팅·반사 방지 코팅·TFT·AMOLED)와 주사율(90Hz·144Hz)·밝기(니트) ③ RAM(6GB·8GB·12GB)·저장용량(128GB·256GB·MicroSD 최대 2TB 확장)·무게(g)·USB 규격 및 국내 보증 기간(1년·2년·보안 지원 기한)"
             },
             {
               "slug": "flagship-pro-tablets",
