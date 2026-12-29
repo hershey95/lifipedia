@@ -180,3 +180,14 @@
 - [~] 결정 뒤 무인 가능: OAuth 토큰 비우기(`auth.ts` 이벤트, 결정 6절 3) · `content:check` 가격 일치 검사(가격 정책 뒤, 12-20 판정 5) · 계정 삭제 최소안(처리방침 사실 뒤)
 - [~] E1 1b — 사람만 ① 이 끝나야 `[ ]` 로
 - [~] W49 7절 표 — 이번에도 고르지 않음(스키마 묶음 없는 주)
+
+## W54 (12/28~1/3): 레퍼런스 대조 큐
+12-29 대화형 세션이 `ref-security.md` 2.2~2.4·2.6 과 `ref-backend.md` 2.1 표를 현재 코드와 대조해 **남은 어긋남**만 올렸다(이미 구현된 것: 레이트 리밋 대부분·Origin 검사·CSP 헤더·`REVERT`·보호 수준·`AuditLog`/`Sanction`·알림·댓글 투표·`sources`·compose `CRON_SECRET` 필수화). 설계서 없음(12-27 설계일 실패). 하루 최대 2개, 테스트 먼저, 스키마 변경은 추가형만(`db:push` 는 사람). 무인 세션은 구현 전에 아래 근거 절(`ref-security.md` 2.x)을 **열어 읽고** 보고서에 절 제목을 적는다.
+- [ ] 1 편집에서 `tier` 바꿀 때 가격대 검증 (무인 가능, ref-security 2.2 중간): `items/route.ts:72` 의 `validateTierAgainstPeers` 가 생성에만 있고 `items/[id]/edit/route.ts` 에는 없다(`:24` 는 enum 만). 경쟁 제품을 다른 가격대로 옮겨 순위에서 빼낼 수 있다. 생성과 같은 검증·`confirmTier` 흐름을 적용하고, 거절·확인 경로를 `tests/` 에 라우트 테스트로
+- [ ] 2 숨김·방향 제어 문자 검사를 문서 이름·테마명·편집 요약에도 (무인 가능, ref-security 2.2 낮음): `me.ts:4` `HIDDEN` 이 프로필에만 쓰인다. export 해서 `items/route.ts`·`themes/route.ts`·`edit/route.ts` 의 이름·요약·갤러리명 스키마에 refine. 테스트: U+202E 포함 입력은 400
+- [ ] 3 테마 팔로우 라우트 레이트 리밋 (무인 가능, ref-security 2.3 중간): `themes/[slug]/follow/route.ts` 에 `checkRate` 가 없다(다른 쓰기 라우트 12곳은 있음). `abuse.ts` `ABUSE_LIMITS` 에 한도 상수를 더하고 429 테스트. 한도 값은 하루 N 이 아니라 시간당으로, 토글 반복을 막는 값(예 30/시)
+- [ ] 4 `authorizeCron` 상수 시간 비교 (무인 가능, ref-security 2.6 낮음): `api.ts:25-29` 가 `===` 로 비교한다. `crypto.timingSafeEqual`(길이 다르면 false)로 바꾸고 `tests/` 에 맞음·틀림·길이 다름·헤더 없음 4건. `CRON_SECRET` 필수화는 compose 에 이미 있다
+- [ ] 5 사용자 입력 이미지 URL 은 https 만 (무인 가능, ref-security 2.4 중간): `httpUrl` 은 `http:` 도 통과해 `imageUrl` 이 혼합 콘텐츠가 된다. `imageUrl` 전용 `httpsUrl` 을 두고 `items/route.ts:27`·`edit/route.ts:29` 에만 적용(구매 링크는 http 상점이 있을 수 있어 그대로). 먼저 `content/*.json`·`prisma/seed*`·`tests/` 의 `imageUrl` 에 `http://` 가 있는지 grep 해 있으면 그 파일을 같은 커밋에서 고친다
+- [ ] 6 투표 한도가 "취소 후 재투표"로 우회된다 (무인 가능, 추가형 스키마, ref-security 2.3 높음): `items/[id]/vote/route.ts:37` 이 `Vote` 행 수로 세는데 같은 방향을 다시 누르면 행이 삭제돼 카운트가 늘지 않는다. 새 모델 `ActionLog{id,userId,kind,createdAt}`(`@@index([userId,kind,createdAt])`, 90일 보관)에 투표 행위를 쓰고 한도는 이 로그로 센다. 설계 선택: `AuditLog` 를 쓰지 않는다(`/transparency`·감사 용도와 섞임). 스키마 추가는 `db:push` 가 필요하다고 보고서에 적는다(무인 세션은 push 하지 않는다). 테스트: 같은 항목 투표·취소를 한도 횟수 반복하면 429
+- [~] **결정·대화형 대기(7절 Q)**: ① `ref-security.md` 3.1 R1~R3 규칙 기반 투표 이상 탐지(`Vote.heldUntil`, 규모 M, 스키마 추가, 기여 확정 방식 먼저 결정) ② ref-backend E `EditRequest` 검토 큐(코드 0건, P1·M, ROADMAP 에서 채택 여부 확인 필요) ③ ref-backend L 이동·병합·분할(P2·L) ④ 링크 도메인 허용 목록·제휴 라벨(ref-security 3.3, 도메인 목록은 사용자 결정)
+- [~] **육안·대화형**: `ref-frontend.md`·`ref-design-system.md` 대조는 코드 grep 으로 끝낼 수 없다. 12-30 이후 대화형 세션이 로컬 서버(3115)를 띄워 1440·820·375px 다크·라이트로 대조하고 어긋남을 이 절에 `[ ]` 로 더한다
