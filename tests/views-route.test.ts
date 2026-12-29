@@ -92,4 +92,16 @@ describe('POST /api/views', () => {
     for (let i = 0; i < 60; i++) await call({ targetType: 'ITEM', targetId: 'i1' }, {}, ip);
     expect((await call({ targetType: 'ITEM', targetId: 'i1' }, {}, ip)).status).toBe(429);
   });
+
+  it('x-forwarded-for 가 없으면 한도를 적용하지 않는다(공용 키로 서로 막지 않음, 검색과 같은 규칙)', async () => {
+    const noIp = () =>
+      POST(
+        new Request('http://x/api/views', {
+          method: 'POST',
+          body: JSON.stringify({ targetType: 'ITEM', targetId: 'i1' }),
+          headers: { 'user-agent': BROWSER },
+        }),
+      );
+    for (let i = 0; i < 65; i++) expect((await noIp()).status).not.toBe(429);
+  });
 });

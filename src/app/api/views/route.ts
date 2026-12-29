@@ -13,9 +13,10 @@ const allow = createIpLimiter(VIEW_RULES.IP_LIMIT_PER_MINUTE, 60_000);
 export async function POST(request: Request) {
   try {
     const { targetType, targetId } = bodySchema.parse(await request.json());
-    const ip = clientIp(request.headers) ?? 'unknown';
+    const ip = clientIp(request.headers);
     if (isBotUa(request.headers.get('user-agent'))) return ok({ counted: false }, { status: 202 });
-    if (!allow(ip)) return fail(429, '요청이 너무 잦습니다.');
+    // IP 가 없으면 한도를 건너뛴다(검색과 같은 규칙). 공용 키로 묶으면 한 사람이 헤더 없는 모든 이용자를 막는다. 중복은 vid 쿠키 ViewMark 가 막는다
+    if (ip && !allow(ip)) return fail(429, '요청이 너무 잦습니다.');
 
     const cookieVid = /(?:^|;\s*)vid=([\w-]{16,64})/.exec(request.headers.get('cookie') ?? '')?.[1];
     const vid = cookieVid ?? randomUUID();
