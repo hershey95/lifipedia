@@ -52,7 +52,13 @@ export function MobileNav() {
           />
         </form>
         {LINKS.map((l) => (
-          <Link key={l.href} href={l.href} className={`nav-link no-underline ${l.hide}`}>
+          <Link
+            key={l.href}
+            href={l.href}
+            // 같은 경로를 다시 누르면 pathname 이 안 변해 효과가 안 돈다. 클릭에서도 닫는다(안티 12-29 리뷰 3번)
+            onClick={() => ref.current && (ref.current.open = false)}
+            className={`nav-link no-underline ${l.hide}`}
+          >
             {l.label}
           </Link>
         ))}

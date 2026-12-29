@@ -168,7 +168,7 @@
 - [x] (8bd3750, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) M 모바일 메뉴 (무인 가능): `MobileNav.tsx`(훅 없음, `<details>` `md:hidden`, `<form action="/search">` `name="q"`, 링크 4개) + `Header.tsx` 에 끼우기 + `tests/mobile-nav.test.ts` (2.3) — 화 칸 1
 - [x] (8bd3750, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) R 검색 제한 (무인 가능): `search-limit.ts`(`allowSearch` 분당 60, 헤더 없으면 비적용) → `api/search` 429 · `/search` 안내 문장(HTTP 200) + `remaining-routes.test.ts` 61번째 429. `clientIp` 공용 추출·`api/views` 통합은 하지 않음(BACKLOG) (2.4) — 화 칸 2
 - [x] (4c2105b, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) J 작은 것 (무인 가능, R 뒤): `src` 의 "테마" 주석 16건 → GLOSSARY 용어, `abuse.ts:21` "시간당"→"하루", 끝에 `테마` grep 0건 (2.5) — 수 칸 1
-- [x] ((이 커밋), tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) P 처리방침 수집 항목 초안 (무인 가능, 문서만): `docs/legal/privacy-draft.md`(수집 항목·보관 기간·제3자·쿠키, 파일:줄 근거, 빈칸 4곳 표시, "법률 검토 전") + `docs/README.md` 한 줄. 화면은 만들지 않는다 (2.6) — 수 칸 2
+- [x] (3893a27, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) P 처리방침 수집 항목 초안 (무인 가능, 문서만): `docs/legal/privacy-draft.md`(수집 항목·보관 기간·제3자·쿠키, 파일:줄 근거, 빈칸 4곳 표시, "법률 검토 전") + `docs/README.md` 한 줄. 화면은 만들지 않는다 (2.6) — 수 칸 2
 - [x] (4c2105b, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) A① 12-20 수용분 (무인 가능, 테스트 먼저): `snapshot.ts` `force=1` 구조화 로그(`force` 분기에서 기존 행 `count` 를 따로) + `snapshot-guard.test.ts` `console.info` spy (2.7 1) — 목 칸 1
 - [x] (4c2105b, tsc·vitest 581·build 통과, 육안 미확인, 12-27 대화형) A② 12-20 수용분 (무인 가능): `loading-skeleton.test.ts` 를 `renderToStaticMarkup(Loading())` 로, 검사 내용은 그대로 (2.7 2) — 목 칸 2
 - [x] (12-29 대화형, 12-25 회고 세션 실패로 늦게 씀) 회고 `reviews/retro/2026-W53-retro.md`

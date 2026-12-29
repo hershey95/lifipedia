@@ -55,7 +55,7 @@ if [ "$RC" != 0 ]; then # 2026-12-22~27 로그인 만료로 6일간 조용히 �
   osascript -e 'display notification "Lifipedia 무인 개발 세션 실패: claude /login 확인" with title "Lifipedia"' >/dev/null 2>&1 # launchd 에서는 안 보일 수 있다
   rm -f "/tmp/lifipedia-dev-$DATE.db"; exit 1
 fi
-rm -f "/tmp/lifipedia-dev-$DATE.db"; unset DATABASE_URL
+rm -f "/tmp/lifipedia-dev-$DATE.db" "$HOME/.lifipedia-dev-FAILED"; unset DATABASE_URL # claude 가 exit 0 이면 로그인이 살아 있다: 지난 실패 기록이 거짓 경보가 되지 않게 비운다
 if [ "$DOW" = 7 ]; then # 일요일: 방금 쓴(고친) 다음 주 설계서를 기억 없는 검토자들(EGM Goldfish)에게 맡긴다. 실패해도 나머지 흐름은 계속한다
   EGMDOC=$(ls -t docs/design/2026-W$((WEEK+1))-*.md 2>/dev/null | head -1)
   [ -n "$EGMDOC" ] && { "$WORK/scripts/egm-review.sh" "$EGMDOC" >> "$LOG" 2>&1 && log "EGM 검토 완료 $EGMDOC" || log "EGM 검토 실패/불완전 $EGMDOC"; }
