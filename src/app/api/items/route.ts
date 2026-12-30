@@ -11,6 +11,7 @@ import { recordCreate } from '@/lib/contribution';
 import { checkEdit } from '@/lib/edit-filter';
 import { canHoldItems } from '@/lib/taxonomy';
 import { sourcesSchema } from '@/lib/sources';
+import { noHiddenChars, HIDDEN_CHARS_MESSAGE } from '@/lib/me';
 
 export const dynamic = 'force-dynamic';
 
@@ -18,7 +19,7 @@ const purchaseLink = z.object({ label: z.string().trim().min(1).max(40), url: ht
 
 const createBody = z.object({
   themeSlug: z.string().trim().min(1),
-  name: z.string().trim().min(1).max(80),
+  name: z.string().trim().min(1).max(80).refine(noHiddenChars, HIDDEN_CHARS_MESSAGE),
   tier: z.enum(['BUDGET', 'MID', 'PREMIUM']),
   priceKrw: z.number().int().min(0).max(1_000_000_000).optional(),
   description: z.string().trim().min(10).max(20_000),

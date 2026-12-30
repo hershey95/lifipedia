@@ -11,16 +11,20 @@ import { canEditAt, protectionMessage, userLevel } from '@/lib/protection';
 import { loadProtection } from '@/lib/protection-service';
 import { checkEdit } from '@/lib/edit-filter';
 import { sourcesSchema } from '@/lib/sources';
+import { validateTierAgainstPeers, type Tier } from '@/lib/tier';
+import { noHiddenChars, HIDDEN_CHARS_MESSAGE } from '@/lib/me';
 
 export const dynamic = 'force-dynamic';
 
 const body = z.object({
   /** 편집자가 폼을 열 때 본 리비전. 동시 편집 감지의 기준. */
   baseRevision: z.number().int().min(1),
-  summary: z.string().trim().max(200).optional(),
+  summary: z.string().trim().max(200).refine(noHiddenChars, HIDDEN_CHARS_MESSAGE).optional(),
   /** 편집 필터의 confirm 사유를 확인하고 그대로 저장할 때 true */
   confirmed: z.boolean().default(false),
-  name: z.string().trim().min(1).max(80),
+  /** 가격대 검증 경고를 확인하고 그대로 저장할 때 true (생성의 confirmTier 와 같다) */
+  confirmTier: z.boolean().default(false),
+  name: z.string().trim().min(1).max(80).refine(noHiddenChars, HIDDEN_CHARS_MESSAGE),
   tier: z.enum(['BUDGET', 'MID', 'PREMIUM']),
   priceKrw: z.number().int().min(0).max(1_000_000_000).nullable().optional(),
   description: z.string().trim().min(10).max(20_000),
@@ -95,6 +99,23 @@ export async function POST(request: Request, ctx: { params: Promise<{ id: string
     if (filter.block.length) return fail(422, 'blocked', { block: filter.block });
     if (filter.confirm.length && !payload.confirmed) {
       return fail(422, 'confirm', { confirm: filter.confirm, hint: filter.hint });
+    }
+
+    // 가격대 검증(ref-security 2.2): 생성과 같은 규칙. tier 를 바꿀 때만 한다(경쟁 제품을 다른 가격대로 빼돌리는 우회).
+    // priceKrw 를 안 보내거나 null 로 지우면 기존 가격으로 검사한다(가격을 비워 검증을 건너뛰는 우회 방지, 안티 12-30 3번).
+    const merged = resolution.merged as { tier: Tier; priceKrw?: number | null };
+    const checkedPrice = merged.priceKrw ?? item.priceKrw;
+    if (merged.tier !== item.tier && checkedPrice != null && !payload.confirmTier) {
+      const peers = await prisma.item.findMany({
+        where: { themeId: item.themeId, id: { not: itemId }, isRemoved: false },
+        select: { priceKrw: true },
+      });
+      const check = validateTierAgainstPeers(
+        checkedPrice,
+        merged.tier,
+        peers.map((s) => s.priceKrw).filter((p): p is number => p !== null),
+      );
+      if (!check.ok) return fail(409, check.message, { needsTierConfirmation: true, suggestion: check.suggestion });
     }
 
     const nextRevision = item.revision + 1;

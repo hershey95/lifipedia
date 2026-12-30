@@ -3,6 +3,9 @@ import { z } from 'zod';
 // 제어 문자·줄/문단 구분자·보이지 않는 문자·양방향 제어 문자(표시 방향 스푸핑). ZWJ(U+200D) 이모지 조합은 허용.
 const HIDDEN = /[\p{Cc}\p{Zl}\p{Zp}\u200B\u2060\uFEFF\u202A-\u202E\u2066-\u2069]/u;
 // 소개는 줄바꿈·탭을 허용하되 NUL 등 나머지 제어/숨김 문자는 거부한다.
+/** 이름·요약 스키마의 refine 용: 숨김·방향 제어 문자가 없으면 true. */
+export const noHiddenChars = (s: string) => !HIDDEN.test(s);
+export const HIDDEN_CHARS_MESSAGE = '제어·숨김 문자를 쓸 수 없습니다.';
 const BIO_HIDDEN = /[\p{Zl}\p{Zp}\u200B\u2060\uFEFF\u202A-\u202E\u2066-\u2069]|(?![\n\r\t])\p{Cc}/u;
 
 /** PATCH /api/me 본문. strictObject: 모르는 키(trustScore 등)를 몰래 넣는 대량 할당을 400 으로 막는다. */

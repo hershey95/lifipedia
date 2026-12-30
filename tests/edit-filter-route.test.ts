@@ -60,6 +60,62 @@ describe('edit 라우트의 편집 필터', () => {
   });
 });
 
+describe('edit 라우트의 가격대 검증 (W54-1)', () => {
+  // 같은 분류의 다른 문서 6개: 1만~6만원 → 하위 1/3 컷 3만, 상위 컷 5만
+  const peers = [10, 20, 30, 40, 50, 60].map((n) => ({ priceKrw: n * 1000 }));
+  beforeEach(() => db.item.findMany.mockResolvedValue(peers));
+
+  it('priceKrw 를 안 보내고 tier 만 바꿔도 기존 가격으로 검사해 409', async () => {
+    db.item.findUnique.mockResolvedValue({
+      id: 'i1', themeId: 't1', isRemoved: false, revision: 1, theme: { id: 't1', status: 'ACTIVE' },
+      ...stored, tier: 'PREMIUM', priceKrw: 10_000,
+    });
+    db.editHistory.findUnique.mockResolvedValue({ snapshot: { ...stored, tier: 'PREMIUM', priceKrw: 10_000 } });
+    // priceKrw 를 빼면 가격 삭제로 보여 편집 필터가 먼저 되묻는다. 그 확인(confirmed)을 넘겨도 tier 검증은 남는다.
+    const res = await send({ priceKrw: undefined, tier: 'MID', confirmed: true });
+    expect(res.status).toBe(409);
+    const json = await res.json();
+    expect(json.needsTierConfirmation).toBe(true);
+    expect(json.suggestion).toBe('BUDGET');
+    expect(db.$transaction).not.toHaveBeenCalled();
+  });
+  it('confirmTier 면 저장한다', async () => {
+    const res = await send({ tier: 'PREMIUM', confirmTier: true });
+    expect(res.status).toBe(200);
+  });
+  it('가격 분포에 맞는 tier 변경은 통과한다', async () => {
+    const res = await send({ tier: 'BUDGET', priceKrw: 10_000 });
+    expect(res.status).toBe(200);
+  });
+  it('tier 를 안 바꾸면 검사하지 않는다(다른 필드 편집)', async () => {
+    db.item.findUnique.mockResolvedValue({
+      id: 'i1', themeId: 't1', isRemoved: false, revision: 1, theme: { id: 't1', status: 'ACTIVE' },
+      ...stored, tier: 'PREMIUM', priceKrw: 10_000,
+    });
+    db.editHistory.findUnique.mockResolvedValue({ snapshot: { ...stored, tier: 'PREMIUM', priceKrw: 10_000 } });
+    const res = await send({ tier: 'PREMIUM', priceKrw: 10_000, description: '0123456789 바뀐 본문' });
+    expect(res.status).toBe(200);
+  });
+  it('자기 자신은 피어에서 뺀다', async () => {
+    await send({ tier: 'BUDGET', priceKrw: 10_000 });
+    expect(db.item.findMany.mock.calls[0][0].where).toMatchObject({ themeId: 't1', id: { not: 'i1' }, isRemoved: false });
+  });
+});
+
+describe('숨김·방향 제어 문자 (W54-2)', () => {
+  it('edit: 이름의 U+202E 는 400', async () => {
+    expect((await send({ name: 'ab‮cd' })).status).toBe(400);
+  });
+  it('edit: 요약의 U+200B 는 400', async () => {
+    expect((await send({ summary: 'a​b' })).status).toBe(400);
+  });
+  it('create: 이름의 U+202E 는 400', async () => {
+    const body = { themeSlug: 's', name: 'ab‮cd', tier: 'MID', description: '0123456789' };
+    const res = await create(new Request('http://x', { method: 'POST', body: JSON.stringify(body) }));
+    expect(res.status).toBe(400);
+  });
+});
+
 describe('문서 생성 라우트', () => {
   it('차단 링크로 새 문서를 만들어 우회할 수 없다', async () => {
     db.theme.findUnique.mockResolvedValue({ id: 't1', status: 'ACTIVE' });

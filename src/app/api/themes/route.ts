@@ -5,6 +5,7 @@ import { ok, fail, handleError, countSince } from '@/lib/api';
 import { slugify } from '@/lib/slug';
 import { ABUSE_LIMITS, checkRate } from '@/lib/abuse';
 import { promotionProgress } from '@/lib/theme-lifecycle';
+import { noHiddenChars, HIDDEN_CHARS_MESSAGE } from '@/lib/me';
 
 export const dynamic = 'force-dynamic';
 
@@ -42,7 +43,7 @@ export async function GET(request: Request) {
 }
 
 const createBody = z.object({
-  name: z.string().trim().min(2).max(40),
+  name: z.string().trim().min(2).max(40).refine(noHiddenChars, HIDDEN_CHARS_MESSAGE),
   description: z.string().trim().max(500).optional(),
 });
 

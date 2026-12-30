@@ -114,7 +114,7 @@ export function ItemForm(props: Props) {
     const payload =
       props.mode === 'create'
         ? { ...values, themeSlug: props.themeSlug, priceKrw: values.priceKrw ?? undefined, confirmTier }
-        : { ...values, baseRevision, summary: summary || undefined, confirmed };
+        : { ...values, baseRevision, summary: summary || undefined, confirmed, confirmTier };
 
     const response = await fetch(endpoint, {
       method: 'POST',
