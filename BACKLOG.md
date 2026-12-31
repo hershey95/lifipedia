@@ -310,3 +310,7 @@ W50 순서는 유지하고 끼워 넣기만 한다.
 - P2 `/search` 한도 초과가 HTTP 200 이다(서버 컴포넌트라 상태 코드를 못 바꿈). 크롤러·모니터링 구분이 필요하면 route handler 로 분리.
 - P2 계정 탈퇴·삭제 기능 없음(`docs/legal/privacy-draft.md` 5절), `Account` OAuth 토큰 최소 저장 검토.
 - P3 `MobileNav` `useEffect` 닫힘·바깥 클릭·Esc 는 DOM 이벤트 테스트가 없다(정적 마크업만 검사).
+
+## 12-31 구현 세션(W54-3·4)에서 올린 것
+- P2 팔로우 한도(`src/lib/follow-limit.ts:4`)는 프로세스 메모리 창이라 재시작·다중 인스턴스에서 초기화/비공유된다. W54-6 `ActionLog` 가 들어오면 `kind=FOLLOW` 로 옮긴다.
+- P3 `src/lib/api.ts` 는 `sources.ts`→`ItemForm`(클라이언트)로 번들되어 서버 전용 코드(`node:*`)를 둘 수 없다. `httpUrl` 만 클라이언트가 쓰므로 분리하면 `api.ts` 를 서버 전용으로 둘 수 있다.
