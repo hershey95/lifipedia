@@ -62,6 +62,19 @@ describe('themes/[slug]/follow', () => {
     expect(db.theme.update.mock.calls[0][0].data.followerCount).toBe(7);
     expect((await res.json()).following).toBe(true);
   });
+  it('토글을 반복해도(행 수가 안 늘어도) 시간당 30회를 넘으면 429, 다른 사용자는 영향 없음', async () => {
+    db.theme.findUnique.mockResolvedValue({ id: 't1', status: 'ACTIVE' });
+    db.themeFollow.findUnique.mockResolvedValue(null);
+    db.themeFollow.count.mockResolvedValue(1);
+    db.theme.update.mockResolvedValue({ slug: 's', status: 'ACTIVE', followerCount: 1, promotedAt: null });
+    auth.user = { id: 'u-spam' };
+    for (let i = 0; i < 30; i++) expect((await call()).status).toBe(200);
+    const blocked = await call();
+    expect(blocked.status).toBe(429);
+    expect((await blocked.json()).retryAfterSeconds).toBe(3_600);
+    auth.user = { id: 'u-other' };
+    expect((await call()).status).toBe(200);
+  });
 });
 
 describe('search', () => {

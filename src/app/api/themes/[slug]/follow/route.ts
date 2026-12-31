@@ -1,6 +1,8 @@
 import { prisma } from '@/lib/db';
 import { currentUser, isSuspended } from '@/lib/auth';
 import { ok, fail, handleError } from '@/lib/api';
+import { ABUSE_LIMITS } from '@/lib/abuse';
+import { allowFollow } from '@/lib/follow-limit';
 import { shouldPromote, promotionProgress, promotionThreshold } from '@/lib/theme-lifecycle';
 
 export const dynamic = 'force-dynamic';
@@ -15,6 +17,10 @@ export async function POST(_request: Request, ctx: { params: Promise<{ slug: str
     const user = await currentUser();
     if (!user) return fail(401, '로그인이 필요합니다.');
     if (isSuspended(user)) return fail(403, '제재 중인 계정입니다.');
+
+    if (!allowFollow(user.id)) {
+      return fail(429, `요청이 너무 잦습니다. 1시간 내 최대 ${ABUSE_LIMITS.FOLLOWS_PER_HOUR}회까지 가능합니다.`, { retryAfterSeconds: 3_600 });
+    }
 
     const theme = await prisma.theme.findUnique({ where: { slug }, select: { id: true, status: true } });
     if (!theme) return fail(404, '분류·상황 갤러리를 찾을 수 없습니다.');
