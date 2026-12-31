@@ -1,5 +1,6 @@
 import { z } from 'zod';
-import { ok, fail, handleError, authorizeCron } from '@/lib/api';
+import { ok, fail, handleError } from '@/lib/api';
+import { authorizeCron } from '@/lib/cron-auth';
 import { generateSnapshots, previousMonthKey, previousYearKey } from '@/lib/snapshot';
 
 export const dynamic = 'force-dynamic';

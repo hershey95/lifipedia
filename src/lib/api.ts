@@ -20,14 +20,6 @@ export function handleError(error: unknown) {
   return fail(500, '서버 오류가 발생했습니다.');
 }
 
-/** 배치(cron) 엔드포인트 보호 */
-export function authorizeCron(request: Request): boolean {
-  const secret = process.env.CRON_SECRET;
-  if (!secret) return false;
-  const header = request.headers.get('authorization');
-  return header === `Bearer ${secret}`;
-}
-
 export async function countSince(
   model: { count: (args: { where: Record<string, unknown> }) => Promise<number> },
   where: Record<string, unknown>,

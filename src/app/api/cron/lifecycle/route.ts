@@ -1,5 +1,6 @@
 import { prisma } from '@/lib/db';
-import { ok, fail, handleError, authorizeCron } from '@/lib/api';
+import { ok, fail, handleError } from '@/lib/api';
+import { authorizeCron } from '@/lib/cron-auth';
 import { resolveCase } from '@/lib/moderation-service';
 import { VIEW_RULES } from '@/lib/views';
 import { NOTIFICATION_RULES } from '@/lib/notify';
