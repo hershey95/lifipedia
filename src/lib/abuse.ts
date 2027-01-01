@@ -16,7 +16,7 @@ export const ABUSE_LIMITS = {
   NEW_ACCOUNT_POSTS_PER_DAY: 3,
   /** 게시판 글·댓글 투표 합계 시간당 상한 */
   COMMENT_VOTES_PER_HOUR: 120,
-  /** 시간당 갤러리 팔로우·언팔로우 토글 상한 */
+  /** 시간당 상황 갤러리 팔로우·언팔로우 토글 상한 */
   FOLLOWS_PER_HOUR: 30,
   /** 하루 신고 상한 */
   REPORTS_PER_DAY: 20,
