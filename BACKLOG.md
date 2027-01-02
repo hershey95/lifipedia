@@ -1,7 +1,54 @@
 # BACKLOG (Claude 관리, 토요일 격차 분석으로 갱신)
 > 4주 통합 로드맵: `docs/design/ROADMAP.md` (W43~W46), 진행: `docs/design/PROGRESS.md`. 아래는 로드맵 밖 항목과 격차 분석 결과.
 > 우선순위 P0 즉시 / P1 2주 / P2 분기. 규모 S<½일, M 1~2일, L 3일+.
-> 최종 갱신: 2026-12-19 (격차 분석, 코드 미수정. 근거는 파일:줄). **12-19 절이 최신이다.** 12-12 이전 절은 이력이며, 낡은 항목은 최신 절 "이전 항목 상태"에서 정정한다.
+> 최종 갱신: 2027-01-02 (격차 분석, 코드 미수정. 근거는 파일:줄). **2027-01-02 절이 최신이다.** 12-19 이전 절은 이력이며, 낡은 항목은 최신 절 "이전 항목 상태"에서 정정한다. 파일 아래쪽의 "12-28 안티 리뷰"·"12-31 구현 세션" 절은 12-30 절과 같은 종류의 무인 세션 기록이다(W54-8 이 순서 정리를 요구함).
+
+## 격차 분석 2027-01-02 (W54 토요일)
+Read/Grep/Glob 으로 대조했다. `tsc`·`vitest`·`build` 는 이 세션에서 돌리지 않았다(PROGRESS W54 기록: 1~4번 커밋 a41e7aac·67422c6a·9f102f0b, vitest 599건). 화면·`dev.db` 는 보지 못했다(01-02 육안 대조 1차 기록은 PROGRESS:197). `ref-*.md` 는 12-29 대조와 W54 큐를 이어받고 본문 전체를 다시 읽지 않았다(`ref-frontend.md` 목차, `ref-design-system.md` 3.2 위치만 확인).
+
+### 이전 항목 상태 (12-19 대비 정정)
+- **해결:** 모바일 진입점(`MobileNav`, 8bd3750), 검색 요청 제한(`search-limit.ts`), "테마" 주석 16건(4c2105b), 라이선스 푸터(a97eef0), 처리방침 **초안 문서**(`docs/legal/privacy-draft.md`, 화면은 없음), `clientIp` 헬퍼(`views.ts:31`), compose `ADMIN_USER_IDS` 전달(`docker-compose.yml:31`), `DEPLOY_NAS.md` 업데이트 절(`:134`), 접근성: `aria-live`/`role="status"` 19파일 26곳(`src` grep, 11-28 에는 0건), `text-[9~11px]` 3곳으로 감소(`MarkdownEditor.tsx` 1, `Sidebar.tsx` 2. 11-28 의 34줄), 편집 티어 검증 1차(`edit/route.ts:104~119`), 숨김 문자 검사(`items/route.ts:22`, `edit/route.ts:22,27`), `authorizeCron` 상수 시간 비교(W54-4).
+- **그대로:** 처리방침·약관·투명성 라우트 0(`src/app/{privacy,terms,policy,legal,transparency}*` Glob 0건, 9주째). 계정 삭제·내보내기 0(`api/me/route.ts` 는 `PATCH` 만). OAuth 토큰 비우는 코드 0건(`src` grep `linkAccount|access_token|refresh_token|id_token` 0건, 컬럼은 `schema.prisma:62` `Account`). `ink` 브리지(`tailwind.config.ts:10~11`). CSP `'unsafe-inline'`(`next.config.mjs:19~20`). `docker-compose.yml:17` `prisma db push`. Playwright·axe 의존성 0(`package.json` grep 0건). `content-check.ts` 에 다나와·1% 검사 0. 백업 자동화 0.
+- **새로 확인한 부재:** 테마 토글(시스템/라이트/다크) 없음 — `data-theme` 는 CSS 변수(`globals.css:8,46`)뿐이고 `src` 에 토글·`setTheme` 0건(`ref-design-system.md` 3.2, PROGRESS:197). `ADMIN_USER_IDS=` 줄이 `.env.example`·`.env.docker.example` 에 있는지는 **확인 못 했다**(이 세션은 `.env*` 읽기가 거부됨. PROGRESS:166·177 은 "없으면 추가"로 적음). compose 는 값을 전달하고(`docker-compose.yml:31`) 사용자가 알 단서는 `DEPLOY_NAS.md:134` 다.
+
+### P0 (사람 몫, 변화 없음)
+- **[P0·S·사용자] 처리방침·약관 화면 없음(9주째).** 초안 문서는 있으나 운영자 사실 4가지가 비어 화면을 못 만든다. OAuth 로 개인정보 수집(`auth.ts:25`). 공개 전 필수. 사실 없이 **빈칸 표시 틀**을 먼저 만들지 사용자가 정하면 무인 세션이 집는다.
+- **[P0·S·사용자] `ADMIN_USER_IDS` 설정 + 사건 1건 실측.** 미설정이면 `/admin/cases` 403(`operator.ts`). E1 1b 착수 조건.
+
+### P1
+- **[P1·S·무인] W54-7 대기 중: 편집 티어 우회가 남아 있다.** `edit/route.ts:108` 은 `merged.tier !== item.tier` 일 때만 검사해, 티어는 두고 `priceKrw` 만 올리거나 null→가격으로 채우면 통과한다. `PROGRESS:194` 와 같은 항목. 큐 5번 다음이 아니라 **5번과 같은 날 앞 칸**이 낫다(둘 다 `edit/route.ts` 를 건드려 충돌 줄임).
+- **[P1·M·무인·`db:push`는 사람] W54-6 ActionLog(투표 한도 우회).** `items/[id]/vote/route.ts:37` 이 `prisma.vote` 행 수로 센다. 같은 방향을 다시 눌러 행이 지워지면 카운트가 안 늘어 한도가 무력하다. `schema.prisma` 에 `ActionLog` 없음(Glob 0건). 스키마가 추가형이라 집을 수 있으나 운영 DB 반영은 N 절차(백업 → `db push` → `sources=''` 확인)를 따른다. 규모 M: 모델 + 투표 라우트 + `cron/lifecycle` 정리 + 테스트. **한 칸에 안 들어가면 모델·기록(1칸), 한도 전환·정리(2칸)로 나눈다.**
+- **[P1·S·무인] W54-5 `imageUrl` https 한정 대기.** `items/route.ts:28` `imageUrl: httpUrl.optional()`, `edit/route.ts:33` 이 `http:` 를 허용해 혼합 콘텐츠가 된다. 착수 전 `content/*.json`·`prisma/seed*`·`tests/` 에 `http://` 이미지가 있는지 grep(PROGRESS:190).
+- **[P1·S·무인] W54-8·8-보강 팔로우 동시성.** `themes/[slug]/follow/route.ts:28~36` 이 `existing` 조회를 트랜잭션 밖에서 하고 `delete`(`:36`)라 동시 언팔로우가 P2025 500 이 된다. 테스트 선행.
+- **[P1·S] 테마 토글 없음(위 "새로 확인").** 라이트 기본은 끝났고 다크는 `data-theme="dark"` 로만 켜진다(`globals.css:46`). 사용자가 다크를 고를 수단이 없어 `ink` 브리지 삭제·다크 육안 확인이 모두 이 토글에 기댄다. 규모 S(`Header` 컴포넌트 1개 + `localStorage` + 깜빡임 방지 인라인 스크립트, CSP `'unsafe-inline'` 로 가능). 대화형 육안 확인과 한 묶음.
+- **[P1·S·대화형] `.env.example`·`.env.docker.example` 에 `ADMIN_USER_IDS=` 줄이 없으면 추가.** `.env*` 는 무인 세션 금지(PROGRESS:177 "대화형만"). 결정이 아니라 **대화형이 확인 후 한 줄 넣으면 끝**이다.
+- **[P1·M·사용자] 육안 확인 7주째.** 01-02 1차(`/`·`/theme/...` 라이트)만 봤다. 남음: `?tab=rank`·문서 페이지·`/recent`·`/protected`·다크·820px. 콘텐츠 임시 DB 선행(PROGRESS:197). 가드 1번·K-삭제·`ink` 브리지 삭제가 막혀 있다.
+- **[P1·M·사용자] NAS 반영 절차 실행 확인.** 문서(`DEPLOY_NAS.md:134`)에 `[확인 필요]` 남음. `docker-compose.yml:17` 이 시작 때마다 `db push` 한다.
+- **[P1·S·사용자] OAuth 토큰 비우기.** 결정 대기(`schema.prisma:62` 근처 `Account` 컬럼, 코드 0건). 비우면 이후 OAuth 토큰 재사용 불가.
+- **[P1·M·사용자 뒤] 계정 삭제·내보내기.** `api/me/route.ts` 는 `PATCH` 뿐. 처리방침이 "삭제 요청"을 약속하면 최소 수동 절차가 필요하다.
+
+### P2
+- **[P2·S] 팔로우 한도가 프로세스 메모리**(`follow-limit.ts:4`). 재시작·다중 인스턴스에서 초기화. W54-6 `ActionLog` 가 들어오면 `kind=FOLLOW` 로 옮긴다(12-31 절과 같은 항목, 중복 등재 아님).
+- **[P2·S] `clientIp` 가 `x-forwarded-for` 첫 값**(`views.ts:31~32`). 위조 가능. 신뢰 프록시 헤더 우선은 NAS 프록시 구성 확정 뒤.
+- **[P2·S] `/search` 한도 초과가 HTTP 200**(서버 컴포넌트). 크롤러·모니터링 구분이 필요하면 route handler 로 분리.
+- **[P2·S] `content:check` 가격 검사**(`content-check.ts` 다나와 0건). 가격 정책 한 줄이 먼저.
+- **[P2·S] 숨김 문자 검사 범위**: 갤러리 설명(`api/themes/route.ts`)·토론·글·댓글 본문(12-30 절과 동일).
+- **[P2·M] Playwright·axe 자동 점검 0**(`package.json`). 의존성 설치 허용 + 시드 DB 선행. 토글이 생기면 라이트/다크 두 벌 캡처가 값이 커진다.
+- **[P2·S] CSP `'unsafe-inline'`**(`next.config.mjs:19~20`). nonce 는 후속.
+- **[P2·S] `scripts/import-taxonomy.ts` 자체 변환**(대화형 몫). 01-02 육안 대조가 "임시 DB 에만 import" 를 쓰므로 어긋남이 눈에 띌 수 있다.
+- **[P3] `MobileNav` 닫힘·Esc DOM 이벤트 테스트 없음**(정적 마크업만 검사).
+- 이월 유지: 충돌 해결 화면(L), 분류 태그·토론 말머리, 필드별 단어 diff, 성능 예산 미측정, 이동·병합·편집 요청 큐, W49 7절 표, 보상 2단계(ADR 0003), 제휴 구매 링크, SQLite 백업 자동화, `vid` 서명, `/transparency`, 만 14세 확인.
+
+### ref-* 대조 (12-19 이후 변화만)
+- `ref-security`: 2.2(티어·숨김 문자 1차)·2.6(`authorizeCron`)·2.3(팔로우 한도)는 W54 1~4번으로 **해결**. 남음: 2.4 https(5번), 2.3 투표 우회(6번, 높음), 2.2 가격만 변경(7번), 3.1 R1~R3 이상 탐지·3.3 링크 도메인 목록(결정 대기), OAuth 토큰·계정 삭제·`/transparency`.
+- `ref-design-system`: 라이트 기본 완료. **토글(3.2) 미구현**(위). 대비 계산 테스트·Playwright 미해결.
+- `ref-frontend`: 접근성 4.3 의 `aria-live`·작은 글자 항목은 **대체로 해결**(위). 남음: 성능 예산 4.4 미측정, 충돌 해결 화면.
+- `ref-backend`: E `EditRequest`·L 이동·병합·K 태그·H 말머리는 후순위 그대로(채택 여부 결정 대기, PROGRESS:192).
+
+### 권고 (다음 주 W55 설계·구현)
+1. **큐를 5→7→8→6 순으로 정리한다.** 5·7 은 같은 두 파일을 만지고 스키마가 없다. 6 은 `db:push` 가 필요하므로 그 주 마지막에 두고 보고서에 "사람이 반영"을 적는다.
+2. **테마 토글을 W55 에 올린다**(S). 다크 육안 확인·`ink` 삭제가 이것 없이는 사람의 수동 작업이 된다.
+3. **사람 몫 한 줄 묶음**을 일일 보고 맨 위에 한 번: ① `ADMIN_USER_IDS`(+`.env.example` 줄은 대화형) ② 처리방침 사실 4가지 ③ 육안 확인 날짜 ④ NAS 반영 실행 확인 ⑤ OAuth 토큰 결정 ⑥ 가격 정책 한 줄. 9주째 같은 줄이 남아 있으므로 무인 세션이 집을 수 있는 칸(위 P1 무인 4건 + 토글)이 다 끝난 뒤에는 큐가 빈다는 점을 설계일에 미리 알린다.
 
 ## 12-30 무인 구현 세션이 올림 (W54-1·2 레퍼런스 대조에서 남은 것)
 - P2 S: 숨김·방향 제어 문자 검사가 이름·요약에만 들어갔다(`src/lib/me.ts:4` `noHiddenChars`). 갤러리 설명(`api/themes/route.ts:46` `description`)·토론·글·댓글 본문은 아직 없다. 본문은 줄바꿈·탭이 필요해 `me.ts:6` `BIO_HIDDEN` 같은 별도 규칙을 export 해 쓴다(ref-security 2.2 낮음).
